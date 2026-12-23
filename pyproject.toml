@@ -1,0 +1,35 @@
+[project]
+name = "hengseng-sentiment-agent"
+version = "0.1.0"
+description = "Local-language sentiment and next-hour forecasts for Hong Kong and Korean stocks"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "apify-client>=3.6.1",
+    "beautifulsoup4>=4.15.0",
+    "exa-py>=2.31.0",
+    "numpy>=2.5.5",
+    "opencc-python-reimplemented>=0.1.7",
+    "pandas>=3.1.2",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "tzdata>=2026.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "PT", "SIM"]
+ignore = ["SIM108"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

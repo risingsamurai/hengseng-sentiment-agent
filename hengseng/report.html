@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HengSeng sentiment report</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--ink:#191919;--ink2:#666;--line:#e4e4e1;--mid:#e9e9e7;--blue:#257de0;--red:#ec4647;--soft:#f0f0ee}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#2d2d2d;--mid:#383838;--blue:#338ced;--red:#eb6263;--soft:#222}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Segoe UI","Noto Sans KR","Noto Sans TC","Malgun Gothic","Microsoft JhengHei",sans-serif}
+main{max-width:1160px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}h2{font-size:20px;margin:0}h3{font-size:14px;margin:0 0 8px}
+p{margin:0 0 10px;max-width:75ch}.muted{color:var(--ink2)}.small{font-size:13px}
+section{margin-top:36px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sort{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sort button{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer}
+.sort button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button:focus-visible,tr:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:600;color:var(--ink2);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child>td{border-bottom:0}
+tr.row{cursor:pointer}tr.row:hover>td{background:var(--soft)}td.n,th.n{text-align:right}
+.name b{display:block}.name span{color:var(--ink2);font-size:13px}.nw{white-space:nowrap}
+a{color:inherit;text-underline-offset:2px}
+.detail>td{background:var(--soft);padding:20px}.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+.post{border-top:1px solid var(--line);padding:8px 0;font-size:13px;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}.cols>.card{padding:18px}
+svg{display:block;max-width:100%}svg text{fill:var(--ink2);font-size:12px;font-family:inherit}svg text.k{fill:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);font-size:12px;line-height:1.4;padding:6px 9px;border-radius:6px;max-width:260px;opacity:0;z-index:9;white-space:pre-line}
+.note{border-left:3px solid var(--ink2);padding:2px 0 2px 12px;margin:0 0 10px}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="tip" role="tooltip"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=document.getElementById('app'),tip=document.getElementById('tip');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link=u=>/^https?:\/\//.test(u||'')?esc(u):'';
+const pct=(v,d=0)=>v==null?'–':(v*100).toFixed(d)+'%',sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
+const money=(v,ex)=>v==null?'–':ex==='KRX'?Math.round(v).toLocaleString('en'):v.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const when=(t,tz)=>new Date(t).toLocaleString('en-GB',{timeZone:tz,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const SRC={telegram:'Telegram',aastocks:'AAStocks',naver:'Naver Finance board',lihkg:'LIHKG',exa:'Exa news'};
+const arrow={Bullish:'▲ Bullish',Bearish:'▼ Bearish',Neutral:'– Neutral',Up:'▲ Up',Down:'▼ Down'};
+const rank={Bullish:0,Neutral:1,Bearish:2};
+const state={HKEX:'mentions',KRX:'mentions'},open=new Set();
+const t=s=>` data-tip="${esc(s)}"`;
+
+function sentBar(v){const w=110,m=w/2,x=Math.max(-1,Math.min(1,v/0.5))*(m-2);
+ return `<svg width="${w}" height="20" role="img" aria-label="Sentiment ${sg(v)}"><rect x="0" y="6" width="${w}" height="8" rx="4" fill="var(--mid)"/><rect x="${x<0?m+x:m}" y="4" width="${Math.max(2,Math.abs(x))}" height="12" rx="3" fill="var(--${v<0?'red':'blue'})"/><rect x="${m-.5}" y="0" width="1" height="20" fill="var(--ink2)"/></svg>`}
+function ladder(c){const L=D.levels[c],ex=D.assets[c].exchange,a=L.atr,w=170,all=[...L.support,...L.resistance].map(z=>Math.abs(z.price-L.price)),R=Math.max(a,...all)*1.12,x=p=>w/2+(p-L.price)/R*(w/2-4);
+ const z=(q,n)=>`<rect${t(`${n} ${money(q.price,ex)}\nSeen in: ${q.why.map(k=>({traded:'heavy trading',turned:'past turning points',crowd:'prices in posts'}[k])).join(', ')}`)} x="${x(q.price)-2}" y="3" width="4" height="16" rx="1" fill="var(--${n==='Support'?'blue':'red'})"/>`;
+ return `<svg width="${w}" height="22"><line x1="0" x2="${w}" y1="11" y2="11" stroke="var(--line)"/>${L.support.map(q=>z(q,'Support')).join('')}${L.resistance.map(q=>z(q,'Resistance')).join('')}<circle cx="${w/2}" cy="11" r="5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"${t('Price '+money(L.price,ex))}/></svg>`}
+
+function chart(c){const ex=D.assets[c].exchange,L=D.levels[c],f=D.forecast[c],h=D.history[c],W=620,H=250,l=8,r=96,tp=12,b=22,ys=[...h.map(d=>d[1]),f.low,f.high,...L.support.map(z=>z.price),...L.resistance.map(z=>z.price)];
+ let lo=Math.min(...ys),hi=Math.max(...ys);const pad=(hi-lo)*.05;lo-=pad;hi+=pad;
+ const n=h.length+4,x=i=>l+i/(n-1)*(W-l-r),y=v=>tp+(hi-v)/(hi-lo)*(H-tp-b);
+ let used=[];const lab=v=>{let q=y(v);while(used.some(u=>Math.abs(u-q)<13))q+=4;used.push(q);return q+4};
+ const last=h[h.length-1][1];const now=lab(last);
+ const lines=[...L.resistance.map(z=>[z,'Resistance']),...L.support.map(z=>[z,'Support'])].map(([z,k])=>`<line x1="${l}" x2="${W-r}" y1="${y(z.price)}" y2="${y(z.price)}" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4" opacity=".7"/><text x="${W-r+6}" y="${lab(z.price)}">${k==='Support'?'S':'R'} ${money(z.price,ex)}</text>`).join('');
+ const fx=x(n-2);let ticks='',prev='';h.forEach((d,i)=>{const day=new Date(d[0]).toLocaleDateString('en-GB',{timeZone:D.exchanges[ex].tz,day:'numeric',month:'short'});if(day!==prev&&i%14===0){ticks+=`<text x="${x(i)}" y="${H-6}">${day}</text>`}prev=day});
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" class="line" data-c="${c}">${lines}<path d="M${h.map((d,i)=>x(i).toFixed(1)+' '+y(d[1]).toFixed(1)).join('L')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>
+ <line x1="${fx}" x2="${fx}" y1="${y(f.high)}" y2="${y(f.low)}" stroke="var(--blue)" stroke-width="8" stroke-linecap="round" opacity=".25"${t(`Next bar, 80% range\n${money(f.low,ex)} to ${money(f.high,ex)}`)}/><circle cx="${fx}" cy="${y(f.price)}" r="4.5" fill="var(--blue)" stroke="var(--soft)" stroke-width="2"${t('Forecast '+money(f.price,ex))}/>
+ <text class="k" x="${W-r+6}" y="${now}">Last ${money(last,ex)}</text>${ticks}<line class="cross" y1="${tp}" y2="${H-b}" stroke="var(--ink2)" opacity="0"/><rect class="hit" x="${l}" y="0" width="${x(h.length-1)-l}" height="${H-b}" fill="transparent"/></svg>`}
+
+function daily(c){const d=D.summary[c].daily;if(!d.length)return '<p class="muted small">No posts in this window.</p>';const W=360,H=110,b=18,m=Math.max(...d.map(q=>q.n)),bw=Math.min(24,(W/d.length)-2);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%">${d.map((q,i)=>{const h=Math.max(2,q.n/m*(H-b-16)),x=i*(W/d.length),k=q.sentiment>.05?'blue':q.sentiment<-.05?'red':'ink2';return `<g${t(`${q.day}\n${q.n} posts and headlines\nAverage sentiment ${sg(q.sentiment)}`)}><rect x="${x}" y="0" width="${W/d.length}" height="${H}" fill="transparent"/><path d="M${x} ${H-b}v${-h+3}q0-3 3-3h${bw-6}q3 0 3 3v${h-3}z" fill="var(--${k})"/>${q.n===m?`<text class="k" x="${x+bw/2}" y="${H-b-h-4}" text-anchor="middle">${q.n}</text>`:''}${i%2===0?`<text x="${x}" y="${H-4}">${+q.day.slice(8)}/${+q.day.slice(5,7)}</text>`:''}</g>`}).join('')}</svg><p class="small muted"><span class="key" style="background:var(--blue)"></span>positive day <span class="key" style="background:var(--red);margin-left:10px"></span>negative day <span class="key" style="background:var(--ink2);margin-left:10px"></span>mixed</p>`}
+
+function detail(c){const s=D.summary[c],f=D.forecast[c],a=D.assets[c],ex=a.exchange,L=D.levels[c],cr=Object.fromEntries(Object.entries(L.crowd||{}).filter(([,v])=>v.n>=3)),pos=s.position;
+ const names={cost:'Average cost people mention',call:'Price people call for',target:'Targets quoted'};
+ return `<tr class="detail"><td colspan="8"><div class="grid"><div><h3>Price, levels and the next-bar forecast</h3>${chart(c)}
+ <p class="small muted">Last ${D.history[c].length} hourly closes. The bar on the right is the range that should hold the next close 80% of the time.</p>
+ <h3 style="margin-top:16px">Posts with the most weight</h3>${s.examples.map(e=>`<div class="post"><b>${sg(e.sentiment)}</b> <span class="muted">${esc(SRC[e.source]||e.source)}, ${when(e.ts,D.exchanges[ex].tz)}</span><br>${esc(e.text)} ${link(e.url)?`<a href="${link(e.url)}" rel="noopener noreferrer" target="_blank">Open</a>`:''}</div>`).join('')||'<p class="small muted">None.</p>'}</div>
+ <div><h3>Posts and headlines per day</h3>${daily(c)}
+ <h3 style="margin-top:16px">What people hold</h3><p class="small">${pos?`${esc(pos.label)}. ${pos.n} of ${pos.of} board posts say what the writer is doing: ${Object.entries(pos.share).map(([k,v])=>`${({short:'short',trapped:'stuck long',sold:'sold',buying:'buying',holding:'holding',watching:'waiting'})[k]} ${pct(v)}`).join(', ')}.${pos.holders?` Verified holders score ${sg(pos.holders.sentiment)}, everyone else ${sg(pos.others.sentiment)}.`:''}`:'Not enough posts from trader boards to tell.'}</p>
+ ${s.vote_bull_share!=null?`<h3>Reader votes on AAStocks</h3><p class="small">${pct(s.vote_bull_share)} bullish from ${s.votes.toLocaleString('en')} votes. Readers normally vote about ${pct(D.text_model.chinese.crowd_bull_share)} bullish.</p>`:''}
+ ${Object.keys(cr).length?`<h3>Prices named in posts</h3><p class="small">${Object.entries(cr).map(([k,v])=>`${names[k]}: ${money(v.median,ex)} (${v.n})`).join('<br>')}</p>`:''}
+ <h3>Forecast</h3><p class="small">${arrow[f.direction]}, ${pct(f.prob_up,1)} chance of a higher close. Price history moves the estimate by ${sg(f.mu_price_only)} and sentiment by ${sg(f.mu_sentiment)}, in units of a normal move for that hour.</p></div></div></td></tr>`}
+
+function board(ex){const codes=Object.keys(D.assets).filter(c=>D.assets[c].exchange===ex),k=state[ex],S=D.summary,F=D.forecast;
+ const total=c=>S[c].mentions+S[c].news,by={mentions:(a,b)=>total(b)-total(a),sentiment:(a,b)=>S[b].sentiment-S[a].sentiment,direction:(a,b)=>rank[S[a].direction]-rank[S[b].direction]||S[b].sentiment-S[a].sentiment,forecast:(a,b)=>F[b].prob_up-F[a].prob_up};
+ codes.sort(by[k]);const m=Math.max(1,...codes.map(total)),E=D.exchanges[ex],used=[...new Set(codes.flatMap(c=>Object.keys(S[c].by_source)))];
+ return `<section aria-label="${E.name}"><div class="head"><div><h2>${E.name}</h2><span class="small muted">Prices in ${E.currency}. Sources: ${used.map(s=>SRC[s]).join(', ')||'none'}</span></div>
+ <div class="sort"><span class="small muted">Sort by</span>${[['mentions','Mentions'],['sentiment','Sentiment'],['direction','Direction'],['forecast','Chance of rising']].map(([i,n])=>`<button data-ex="${ex}" data-sort="${i}" aria-pressed="${k===i}">${n}</button>`).join('')}</div></div>
+ <div class="card scroll"><table><thead><tr><th>Stock</th><th class="n">Last price</th><th>Posts and headlines</th><th>Sentiment</th><th>Direction</th><th>People hold</th><th><span class="key" style="background:var(--blue)"></span>Support <span class="key" style="background:var(--red);margin-left:8px"></span>Resistance</th><th>Next hourly close</th></tr></thead><tbody>${codes.map(c=>{const s=S[c],f=F[c],a=D.assets[c],n=total(c);
+ return `<tr class="row" tabindex="0" data-c="${c}" aria-expanded="${open.has(c)}"><td class="name nw"><b>${esc(a.name)}</b><span>${c} ${esc(a.local)}</span></td><td class="n nw">${money(D.price_now[c],ex)}</td>
+ <td class="nw"${t(`${s.mentions} social posts, ${s.news} headlines\n${s.mentions_24h} in the last 24 hours\n`+Object.entries(s.by_source).map(([q,v])=>`${SRC[q]}: ${v}`).join('\n'))}><svg width="112" height="18"><rect x="0" y="3" width="${Math.max(3,n/m*74)}" height="12" rx="3" fill="var(--ink2)"/><text class="k" x="${Math.max(3,n/m*74)+6}" y="13" style="font-size:13px">${n}</text></svg></td>
+ <td class="nw"${t(`Sentiment ${sg(s.sentiment)} on a scale of −1 to +1\n${pct(s.bull_share)} of posts positive, ${pct(s.bear_share)} negative`)}>${sentBar(s.sentiment)}<span class="small">${sg(s.sentiment)}</span></td><td class="nw">${arrow[s.direction]}</td>
+ <td class="small">${s.position?esc(s.position.label):'<span class="muted">Too few posts</span>'}</td><td>${ladder(c)}</td>
+ <td class="nw"${t(`80% range ${money(f.low,ex)} to ${money(f.high,ex)}\nConfidence: ${f.confidence}`)}><b>${money(f.price,ex)}</b> ${f.direction==='Up'?'▲':'▼'}<br><span class="small muted">${pct(f.prob_up,1)} chance of rising</span></td></tr>${open.has(c)?detail(c):''}`}).join('')}</tbody></table></div></section>`}
+
+function dots(rows){const W=490,rh=32,l=180,r=52,lo=.35,hi=.65,x=v=>l+(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*(W-l-r),H=rows.length*rh+34;
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%">${[.4,.5,.6].map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="4" y2="${H-24}" stroke="${v===.5?'var(--ink2)':'var(--line)'}" ${v===.5?'stroke-width="1.5" stroke-dasharray="6 4"':''}/><text x="${x(v)}" y="${H-8}" text-anchor="middle">${v===.5?'50% coin flip':pct(v)}</text>`).join('')}${rows.map(([n,m],i)=>{const y=i*rh+20;if(m.accuracy==null)return `<text class="k" x="0" y="${y+4}">${n}</text><text x="${l}" y="${y+4}">not enough bars</text>`;return `<g${t(`${n}\n${pct(m.accuracy,1)} of ${m.n.toLocaleString('en')} bars\n95% range ${pct(m.accuracy_ci[0],1)} to ${pct(m.accuracy_ci[1],1)}`)}><rect x="0" y="${y-14}" width="${W}" height="28" fill="transparent"/><text class="k" x="0" y="${y+4}">${n}</text><line x1="${x(m.accuracy_ci[0])}" x2="${x(m.accuracy_ci[1])}" y1="${y}" y2="${y}" stroke="var(--blue)" stroke-width="2"/><circle cx="${x(m.accuracy)}" cy="${y}" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2"/><text class="k" x="${W}" y="${y+4}" text-anchor="end">${pct(m.accuracy,1)}</text></g>`}).join('')}</svg>`}
+
+function verdict(){const b=D.base_model,out=[];if(b)for(const[e,m]of Object.entries(b)){const n=D.exchanges[e].name;out.push(m.accuracy_ci[0]>.5?`${n}: the price model called ${pct(m.accuracy,1)} of ${m.n.toLocaleString('en')} hourly moves correctly. That is only just clear of chance, and trading costs are not counted.`:`${n}: the price model called ${pct(m.accuracy,1)} of ${m.n.toLocaleString('en')} hourly moves correctly, which is no better than a coin flip.`)}
+ for(const[e,m]of Object.entries(D.ten_day)){const n=D.exchanges[e].name,q=m.shift_test;if(q.p==null)continue;out.push(q.p<=.05?`${n}: the timing of sentiment is linked to the next hour (p = ${q.p.toFixed(3)}).`:`${n}: over ten days, sentiment shows no reliable link with the next hour (p = ${q.p.toFixed(2)}; with ${q.days} trading days the lowest possible is ${q.p_floor.toFixed(2)}).`)}for(const[e,m]of Object.entries(D.ten_day)){const q=m.sentiment_only;if(q.accuracy!=null&&q.accuracy_ci[1]<.5)out.push(`${D.exchanges[e].name}: following the crowd's mood was right only ${pct(q.accuracy)} of the time in this window. Betting against it may be the better idea, but ten days cannot settle that.`)}return out}
+
+function checks(){const td=D.ten_day,b=D.base_model||{},lt=D.long_test,lv=D.level_test,tm=D.text_model,live=D.live||[];
+ const r1=Object.entries(b).map(([e,m])=>[`${D.exchanges[e].name}, price only`,m]);
+ const r2=Object.entries(td).flatMap(([e,m])=>[[`${D.exchanges[e].name}, price only`,m.price_only],[`${D.exchanges[e].name}, with sentiment`,m.with_sentiment],[`${D.exchanges[e].name}, sentiment only`,m.sentiment_only]]);
+ const done=live.filter(x=>x.hit!=null),hits=done.filter(x=>x.hit).length,ins=live.filter(x=>x.inside).length;
+ return `<section><div class="head"><h2>Does it work?</h2></div>${verdict().map(v=>`<p>${v}</p>`).join('')}<div class="cols" style="margin-top:16px">
+ ${r1.length?`<div class="card"><h3>Direction called correctly since ${new Date(Object.values(b)[0].from).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</h3>${dots(r1)}<p class="small muted">Each month is predicted by a model trained only on earlier months. Lines show the 95% range, resampling whole days.</p></div>`:''}
+ <div class="card"><h3>Direction called correctly, last ten days</h3>${dots(r2)}<p class="small muted">Each day's sentiment weight is learned from earlier days only. About 130 bars per market, so the ranges are wide.</p></div>
+ ${lt?`<div class="card"><h3>Longer test: ${lt.headlines.toLocaleString('en')} Hong Kong headlines, ${lt.days} trading days</h3>${dots([['Price only',lt.price_only],['With headline sentiment',lt.with_sentiment]])}<p class="small">The link between headline mood and price is ${sg(lt.same_bar_ic)} in the same hour and ${sg(lt.next_bar_ic)} in the next, on a scale from −1 to +1. ${Math.abs(lt.next_bar_ic)<.03?'The next-hour figure is close to zero, so headline mood alone does not predict it.':''} Chance alone would give a link this strong with p = ${lt.shift_test.p.toFixed(2)}.</p></div>`:''}
+ <div class="card"><h3>Does the text reading work?</h3><table class="small"><tr><td>Korean, labelled finance sentences</td><td class="n">${pct(tm.korean.accuracy)} correct</td></tr><tr><td class="muted">Always guessing the most common label</td><td class="n muted">${pct(tm.korean.majority_accuracy)}</td></tr><tr><td>Chinese, rank correlation with reader votes on unseen headlines</td><td class="n">${tm.chinese.spearman.toFixed(2)} on ${tm.chinese.n_test}</td></tr><tr><td class="muted">Slang rules alone</td><td class="n muted">${sg(tm.chinese.rules_only_spearman)}</td></tr></table></div>
+ ${lv?`<div class="card"><h3>Do the support and resistance levels hold?</h3><p>Price turned back at ${pct(lv.held)} of our levels (${lv.touched} touches), against ${pct(lv.control_held)} of random levels at similar distances.</p><p class="small muted">${lv.held-lv.control_held<.05?'That gap is too small to matter. Read the levels as context, not as a signal.':'Our levels hold more often than random ones.'} Prices named in posts were not part of this test.</p></div>`:''}
+ <div class="card"><h3>Forecasts locked before the outcome</h3>${live.length?`<p>${done.length?`${hits} of ${done.length} directions correct (${pct(hits/done.length)}). `:''}${ins} of ${live.length} closes landed inside the 80% range.</p><div class="scroll" style="max-height:260px;overflow-y:auto"><table class="small"><thead><tr><th>Stock</th><th>Bar closed</th><th class="n">Forecast</th><th class="n">Actual</th><th>Call</th></tr></thead><tbody>${live.map(x=>`<tr><td>${esc(D.assets[x.ticker].name)}</td><td class="nw">${when(x.bar,D.exchanges[x.exchange].tz)}</td><td class="n">${money(x.forecast,x.exchange)}</td><td class="n">${money(x.actual,x.exchange)}</td><td class="nw">${arrow[x.direction]} ${x.hit==null?'(no move)':x.hit?'✓ right':'✗ wrong'}</td></tr>`).join('')}</tbody></table></div>`:'<p>None has an outcome yet.</p>'}<p class="small muted">Every forecast is saved with a time and a hash before its bar closes.</p></div></div></section>`}
+
+function sources(){const by={};D.coverage.forEach(c=>(by[c.source]??=[]).push(c));const cols=Object.keys(SRC).filter(q=>by[q]),need=Object.entries(D.status||{}).filter(([,v])=>v.state!=='ok');
+ return `<section><div class="head"><h2>Where the data came from</h2></div>${need.length?`<div class="note">${need.map(([k,v])=>`${SRC[k]} was not used in this run: ${esc(v.reason)}.`).join('<br>')}</div>`:''}<div class="card scroll"><table class="small"><thead><tr><th>Stock</th>${cols.map(q=>`<th class="n">${SRC[q]}</th>`).join("")}</tr></thead><tbody>${Object.keys(D.assets).map(k=>`<tr><td class="nw">${esc(D.assets[k].name)}</td>${cols.map(q=>{const c=(by[q]||[]).find(x=>x.ticker===k);return `<td class="n nw">${c?`${c.posts} <span class="muted">over ${c.days_covered<1?(c.days_covered*24).toFixed(0)+" h":c.days_covered.toFixed(1)+" d"}</span>`:"–"}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>
+ <p class="small muted" style="margin-top:10px">Busy boards reach the spending cap before ten days. Sources that cover less than six days feed today's picture but not the backtest.</p></section>`}
+
+function draw(){$.innerHTML=`<h1>What Hong Kong and Korean traders are saying, and what the next hour may bring</h1><p class="muted">${when(D.created_at,'Asia/Hong_Kong')} Hong Kong time. Posts from the last ten days. Select a stock for its chart, posts and levels.</p>${board('HKEX')}${board('KRX')}${checks()}${sources()}<p class="small muted" style="margin-top:28px">Research project, not investment advice.</p>`}
+draw();
+$.addEventListener('click',e=>{if(e.target.closest('a'))return;const b=e.target.closest('[data-sort]');if(b){state[b.dataset.ex]=b.dataset.sort;draw();document.querySelector(`[data-ex="${b.dataset.ex}"][data-sort="${b.dataset.sort}"]`).focus();return}const r=e.target.closest('tr.row');if(r)toggle(r.dataset.c)});
+$.addEventListener('keydown',e=>{const r=e.target.closest?.('tr.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(r.dataset.c);document.querySelector(`tr.row[data-c="${r.dataset.c}"]`).focus()}});
+function toggle(c){open.has(c)?open.delete(c):open.add(c);draw()}
+addEventListener('pointermove',e=>{const s=e.target.closest?.('svg.line'),g=e.target.closest?.('[data-tip]');let x='';document.querySelectorAll('.cross').forEach(q=>q.setAttribute('opacity',0));
+ if(g)x=g.dataset.tip;else if(s&&e.target.classList.contains('hit')){const c=s.dataset.c,h=D.history[c],b=e.target.getBoundingClientRect(),i=Math.max(0,Math.min(h.length-1,Math.round((e.clientX-b.left)/b.width*(h.length-1)))),ex=D.assets[c].exchange,k=s.querySelector('.cross'),px=+e.target.getAttribute('x')+i/(h.length-1)*e.target.getAttribute('width');k.setAttribute('x1',px);k.setAttribute('x2',px);k.setAttribute('opacity',.5);x=`${when(h[i][0],D.exchanges[ex].tz)}\n${money(h[i][1],ex)}`}
+ tip.textContent=x;tip.style.opacity=x?1:0;if(x){const w=tip.offsetWidth,q=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';tip.style.top=(e.clientY+16+q>innerHeight?e.clientY-q-10:e.clientY+16)+'px'}});
+</script>
+</body>
+</html>

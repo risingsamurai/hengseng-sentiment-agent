@@ -1,0 +1,4685 @@
+{
+ "created_at": "2026-12-23T20:28:09.334801+00:00",
+ "status": {},
+ "coverage": [
+  {
+   "exchange": "HKEX",
+   "ticker": "0700",
+   "source": "aastocks",
+   "posts": 89,
+   "authors": 0,
+   "first": "2026-12-14T00:16:00.000Z",
+   "last": "2026-12-23T13:57:00.000Z",
+   "days_covered": 9.5897337963
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "0700",
+   "source": "telegram",
+   "posts": 62,
+   "authors": 5,
+   "first": "2026-12-14T11:03:23.000Z",
+   "last": "2026-12-23T14:25:13.000Z",
+   "days_covered": 9.140162037
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "1211",
+   "source": "aastocks",
+   "posts": 40,
+   "authors": 0,
+   "first": "2026-12-14T00:31:00.000Z",
+   "last": "2026-12-23T09:00:00.000Z",
+   "days_covered": 9.5793171296
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "1211",
+   "source": "telegram",
+   "posts": 25,
+   "authors": 5,
+   "first": "2026-12-14T01:39:48.000Z",
+   "last": "2026-12-22T09:38:27.000Z",
+   "days_covered": 9.5315393519
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "1810",
+   "source": "aastocks",
+   "posts": 30,
+   "authors": 0,
+   "first": "2026-12-14T00:33:00.000Z",
+   "last": "2026-12-23T10:25:00.000Z",
+   "days_covered": 9.5779282407
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "1810",
+   "source": "telegram",
+   "posts": 10,
+   "authors": 4,
+   "first": "2026-12-14T02:27:48.000Z",
+   "last": "2026-12-23T10:55:43.000Z",
+   "days_covered": 9.4982060185
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "3690",
+   "source": "aastocks",
+   "posts": 23,
+   "authors": 0,
+   "first": "2026-12-14T01:30:00.000Z",
+   "last": "2026-12-23T08:38:00.000Z",
+   "days_covered": 9.5383449074
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "3690",
+   "source": "telegram",
+   "posts": 22,
+   "authors": 5,
+   "first": "2026-12-14T08:01:32.000Z",
+   "last": "2026-12-23T08:15:21.000Z",
+   "days_covered": 9.2664467593
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "9988",
+   "source": "aastocks",
+   "posts": 79,
+   "authors": 0,
+   "first": "2026-12-14T00:16:00.000Z",
+   "last": "2026-12-23T10:25:00.000Z",
+   "days_covered": 9.5897337963
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "9988",
+   "source": "telegram",
+   "posts": 49,
+   "authors": 5,
+   "first": "2026-12-14T08:09:51.000Z",
+   "last": "2026-12-23T07:58:31.000Z",
+   "days_covered": 9.2606712963
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "000660",
+   "source": "telegram",
+   "posts": 78,
+   "authors": 12,
+   "first": "2026-12-13T22:36:46.000Z",
+   "last": "2026-12-23T08:55:40.000Z",
+   "days_covered": 9.6586458333
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "005380",
+   "source": "telegram",
+   "posts": 65,
+   "authors": 8,
+   "first": "2026-12-13T23:38:02.000Z",
+   "last": "2026-12-23T08:24:59.000Z",
+   "days_covered": 9.616099537
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "005930",
+   "source": "telegram",
+   "posts": 157,
+   "authors": 12,
+   "first": "2026-12-13T22:02:20.000Z",
+   "last": "2026-12-23T13:28:31.000Z",
+   "days_covered": 9.6825578704
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "012450",
+   "source": "telegram",
+   "posts": 39,
+   "authors": 4,
+   "first": "2026-12-13T22:34:19.000Z",
+   "last": "2026-12-23T09:04:58.000Z",
+   "days_covered": 9.6603472222
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "373220",
+   "source": "telegram",
+   "posts": 8,
+   "authors": 3,
+   "first": "2026-12-15T22:54:01.000Z",
+   "last": "2026-12-22T22:33:50.000Z",
+   "days_covered": 7.6466666667
+  }
+ ],
+ "text_model": {
+  "korean": {
+   "n": 4827,
+   "accuracy": 0.7723223534286306,
+   "macro_f1": 0.7269933859133785,
+   "majority_accuracy": 0.5927076859332919
+  },
+  "chinese": {
+   "n": 826,
+   "n_test": 207,
+   "spearman": 0.49764590189770813,
+   "p": 2.3736274162255742e-14,
+   "rules_only_spearman": -0.06964940361834569,
+   "direction_accuracy_on_clear_votes": 0.7790697674418605,
+   "n_clear": 86,
+   "crowd_bull_share": 0.6470588235294118
+  }
+ },
+ "summary": {
+  "0700": {
+   "sentiment": 0.18057893555218782,
+   "direction": "Bullish",
+   "mentions": 62,
+   "news": 89,
+   "mentions_24h": 40,
+   "by_source": {
+    "aastocks": 89,
+    "telegram": 62
+   },
+   "bull_share": 0.7,
+   "bear_share": 0.15,
+   "vote_bull_share": 0.7111111111111111,
+   "votes": 5085,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-14",
+     "n": 11,
+     "sentiment": 0.1758159562342706
+    },
+    {
+     "day": "2026-12-15",
+     "n": 17,
+     "sentiment": 0.1252345366327131
+    },
+    {
+     "day": "2026-12-16",
+     "n": 14,
+     "sentiment": 0.11451194560566713
+    },
+    {
+     "day": "2026-12-17",
+     "n": 15,
+     "sentiment": 0.20189871606845822
+    },
+    {
+     "day": "2026-12-18",
+     "n": 10,
+     "sentiment": 0.14481928145442627
+    },
+    {
+     "day": "2026-12-20",
+     "n": 1,
+     "sentiment": 0.24208211457950327
+    },
+    {
+     "day": "2026-12-21",
+     "n": 18,
+     "sentiment": 0.19733275073748063
+    },
+    {
+     "day": "2026-12-22",
+     "n": 20,
+     "sentiment": 0.15876253130855023
+    },
+    {
+     "day": "2026-12-23",
+     "n": 34,
+     "sentiment": 0.16765066989746094
+    }
+   ],
+   "examples": [
+    {
+     "text": "腾讯云： 随着模型版本升级与迭代，大模型服务平台 TokenHub",
+     "sentiment": 0.5788912602386032,
+     "source": "telegram",
+     "url": "https://t.me/jin10data/1521382",
+     "ts": "2026-12-21T09:58:16+00:00"
+    },
+    {
+     "text": "腾讯混元语音模型Hy ASR 3.0正式版上线：方言错误率较预览版降1.4个百分点，新增两档热词开关",
+     "sentiment": 0.40018835351424376,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/250068",
+     "ts": "2026-12-14T12:21:49+00:00"
+    },
+    {
+     "text": "腾讯发布混元生图模型Hy Image 3.5：原生直出透明底图，改图可直接画框圈选",
+     "sentiment": 0.40340279515796473,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/250956",
+     "ts": "2026-12-17T03:53:50+00:00"
+    }
+   ]
+  },
+  "9988": {
+   "sentiment": 0.1935677161824768,
+   "direction": "Bullish",
+   "mentions": 49,
+   "news": 79,
+   "mentions_24h": 22,
+   "by_source": {
+    "aastocks": 79,
+    "telegram": 49
+   },
+   "bull_share": 0.7,
+   "bear_share": 0.15,
+   "vote_bull_share": 0.7305769230769231,
+   "votes": 5200,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-14",
+     "n": 10,
+     "sentiment": 0.17177759079440777
+    },
+    {
+     "day": "2026-12-15",
+     "n": 19,
+     "sentiment": 0.11934081459981302
+    },
+    {
+     "day": "2026-12-16",
+     "n": 14,
+     "sentiment": 0.07784326460112263
+    },
+    {
+     "day": "2026-12-17",
+     "n": 19,
+     "sentiment": 0.3380492174279096
+    },
+    {
+     "day": "2026-12-18",
+     "n": 7,
+     "sentiment": 0.2090322396491929
+    },
+    {
+     "day": "2026-12-19",
+     "n": 1,
+     "sentiment": 0.291896605827494
+    },
+    {
+     "day": "2026-12-20",
+     "n": 1,
+     "sentiment": 0.05182595633183454
+    },
+    {
+     "day": "2026-12-21",
+     "n": 11,
+     "sentiment": 0.19236682562818147
+    },
+    {
+     "day": "2026-12-22",
+     "n": 18,
+     "sentiment": 0.17566095594852246
+    },
+    {
+     "day": "2026-12-23",
+     "n": 20,
+     "sentiment": 0.18112098540248173
+    }
+   ],
+   "examples": [
+    {
+     "text": "【HappyWan上线一周， #阿里 MaaS ARR #突破 300亿元】\n#阿里巴巴 MaaS ARR（ #AI 模型与应用服务年化经常性收入）已突破300亿元，提前3个月完成本财年目标（至2027年3月底）",
+     "sentiment": 0.5070726842448436,
+     "source": "telegram",
+     "url": "https://t.me/FinanceNewsDaily/497960",
+     "ts": "2026-12-17T06:15:08+00:00"
+    },
+    {
+     "text": "并接入阿里巴巴千问大模型",
+     "sentiment": 0.3731374372115991,
+     "source": "telegram",
+     "url": "https://t.me/xhqcankao/33738",
+     "ts": "2026-12-15T01:25:21+00:00"
+    },
+    {
+     "text": "阿里云HappyWan上线原生4K和HDR直出，仅限Prime版，API每秒最高3.8元",
+     "sentiment": 0.44140473973015365,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/251059",
+     "ts": "2026-12-17T10:04:48+00:00"
+    }
+   ]
+  },
+  "1810": {
+   "sentiment": 0.11061228368464329,
+   "direction": "Bullish",
+   "mentions": 10,
+   "news": 30,
+   "mentions_24h": 11,
+   "by_source": {
+    "aastocks": 30,
+    "telegram": 10
+   },
+   "bull_share": 0.5789473684210527,
+   "bear_share": 0.21052631578947367,
+   "vote_bull_share": 0.7368672397325693,
+   "votes": 2094,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-14",
+     "n": 10,
+     "sentiment": 0.14486895289834395
+    },
+    {
+     "day": "2026-12-15",
+     "n": 5,
+     "sentiment": 0.033771012437368644
+    },
+    {
+     "day": "2026-12-16",
+     "n": 7,
+     "sentiment": 0.11331845947732762
+    },
+    {
+     "day": "2026-12-17",
+     "n": 3,
+     "sentiment": 0.0975759321085995
+    },
+    {
+     "day": "2026-12-18",
+     "n": 2,
+     "sentiment": 0.320897963268595
+    },
+    {
+     "day": "2026-12-21",
+     "n": 1,
+     "sentiment": 0.2515419485967614
+    },
+    {
+     "day": "2026-12-22",
+     "n": 1,
+     "sentiment": -0.16723445676062632
+    },
+    {
+     "day": "2026-12-23",
+     "n": 9,
+     "sentiment": 0.11130395935517069
+    }
+   ],
+   "examples": [
+    {
+     "text": "#小米 汽车，极狐汽车",
+     "sentiment": 0.34606322208853213,
+     "source": "telegram",
+     "url": "https://t.me/FinanceNewsDaily/498354",
+     "ts": "2026-12-23T00:30:21+00:00"
+    },
+    {
+     "text": "传雷军亲自出马为小米MiMo对外募资，旗舰模型MiMo V3已延期",
+     "sentiment": 0.2515419485967614,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/251763",
+     "ts": "2026-12-21T03:12:49+00:00"
+    },
+    {
+     "text": "Michael Burry形容港股「血流成河」建議逢低買入",
+     "sentiment": 0.3502235315046569,
+     "source": "aastocks",
+     "url": "http://www.aastocks.com/tc/stocks/analysis/stock-aafn-con/01810/AAFN/NOW.1559697/hk-stock-news",
+     "ts": "2026-12-15T07:46:00+00:00"
+    }
+   ]
+  },
+  "3690": {
+   "sentiment": 0.16582101871407254,
+   "direction": "Bullish",
+   "mentions": 22,
+   "news": 23,
+   "mentions_24h": 14,
+   "by_source": {
+    "aastocks": 23,
+    "telegram": 22
+   },
+   "bull_share": 0.7142857142857143,
+   "bear_share": 0.16666666666666666,
+   "vote_bull_share": 0.721627408993576,
+   "votes": 1401,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-14",
+     "n": 6,
+     "sentiment": 0.10944447696224081
+    },
+    {
+     "day": "2026-12-15",
+     "n": 9,
+     "sentiment": 0.1775973598102411
+    },
+    {
+     "day": "2026-12-16",
+     "n": 4,
+     "sentiment": -0.16501110422170254
+    },
+    {
+     "day": "2026-12-18",
+     "n": 3,
+     "sentiment": -0.09804935311325762
+    },
+    {
+     "day": "2026-12-19",
+     "n": 1,
+     "sentiment": 0.29223637586450457
+    },
+    {
+     "day": "2026-12-21",
+     "n": 4,
+     "sentiment": 0.22544569179066704
+    },
+    {
+     "day": "2026-12-22",
+     "n": 2,
+     "sentiment": 0.1212015654024395
+    },
+    {
+     "day": "2026-12-23",
+     "n": 13,
+     "sentiment": 0.243859740560668
+    }
+   ],
+   "examples": [
+    {
+     "text": "美团重做独立App「小美」：直连20余项生活业务，推500元封顶AI钱包自动扣款",
+     "sentiment": 0.33443218178795364,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/251833",
+     "ts": "2026-12-21T07:47:48+00:00"
+    },
+    {
+     "text": "美团AI浏览器Tabbit 2.0定名「页问」，塞进Codex CLI让AI直接干本地活",
+     "sentiment": 0.3225388958206668,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/250058",
+     "ts": "2026-12-14T11:22:48+00:00"
+    },
+    {
+     "text": "美团重启Flash系列推出LongCat-2.6-Flash-Preview：支持100万上下文与图文视频输入",
+     "sentiment": 0.29223637586450457,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/251559",
+     "ts": "2026-12-19T04:52:50+00:00"
+    }
+   ]
+  },
+  "1211": {
+   "sentiment": 0.16339168182232444,
+   "direction": "Bullish",
+   "mentions": 25,
+   "news": 40,
+   "mentions_24h": 6,
+   "by_source": {
+    "aastocks": 40,
+    "telegram": 25
+   },
+   "bull_share": 0.6935483870967742,
+   "bear_share": 0.16129032258064516,
+   "vote_bull_share": 0.7107162687395892,
+   "votes": 1801,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-14",
+     "n": 15,
+     "sentiment": 0.2149658988164828
+    },
+    {
+     "day": "2026-12-15",
+     "n": 15,
+     "sentiment": 0.15921788657968147
+    },
+    {
+     "day": "2026-12-16",
+     "n": 13,
+     "sentiment": 0.04002807257083415
+    },
+    {
+     "day": "2026-12-17",
+     "n": 2,
+     "sentiment": -0.16912917582762266
+    },
+    {
+     "day": "2026-12-18",
+     "n": 2,
+     "sentiment": 0.19015519215096613
+    },
+    {
+     "day": "2026-12-19",
+     "n": 1,
+     "sentiment": 0.15607893656653415
+    },
+    {
+     "day": "2026-12-20",
+     "n": 1,
+     "sentiment": 0.04457556915529078
+    },
+    {
+     "day": "2026-12-21",
+     "n": 3,
+     "sentiment": 0.2927120803874213
+    },
+    {
+     "day": "2026-12-22",
+     "n": 4,
+     "sentiment": 0.26566998447679047
+    },
+    {
+     "day": "2026-12-23",
+     "n": 6,
+     "sentiment": 0.08823891331374284
+    }
+   ],
+   "examples": [
+    {
+     "text": "A股汽车整车板块走高，长城汽车涨停，江铃汽车、江淮汽车、长安汽车、比亚迪、北汽蓝谷等纷纷走高",
+     "sentiment": 0.43694905225327973,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/249899",
+     "ts": "2026-12-14T01:39:48+00:00"
+    },
+    {
+     "text": "5. 比亚迪在英国起诉捷豹路虎，请求宣告卫士相关外观设计权无效",
+     "sentiment": 0.34112692060790717,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/250662",
+     "ts": "2026-12-16T06:57:51+00:00"
+    },
+    {
+     "text": "8. 比亚迪首次将兆瓦级闪充引入英国，计划联合当地运营商建设约300座充电站",
+     "sentiment": 0.32311178304378957,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/250336",
+     "ts": "2026-12-15T06:56:49+00:00"
+    }
+   ]
+  },
+  "005930": {
+   "sentiment": 0.1095787897179333,
+   "direction": "Bullish",
+   "mentions": 157,
+   "news": 0,
+   "mentions_24h": 23,
+   "by_source": {
+    "telegram": 157
+   },
+   "bull_share": 0.4,
+   "bear_share": 0.16296296296296298,
+   "vote_bull_share": null,
+   "votes": 0,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-13",
+     "n": 10,
+     "sentiment": -0.03434851623368725
+    },
+    {
+     "day": "2026-12-14",
+     "n": 19,
+     "sentiment": 0.1149359858604724
+    },
+    {
+     "day": "2026-12-15",
+     "n": 13,
+     "sentiment": -0.0050523032333276985
+    },
+    {
+     "day": "2026-12-16",
+     "n": 24,
+     "sentiment": 0.08708970363464134
+    },
+    {
+     "day": "2026-12-17",
+     "n": 10,
+     "sentiment": 0.03918219859425221
+    },
+    {
+     "day": "2026-12-18",
+     "n": 8,
+     "sentiment": 0.08541137426188908
+    },
+    {
+     "day": "2026-12-19",
+     "n": 3,
+     "sentiment": -0.29421629203314414
+    },
+    {
+     "day": "2026-12-20",
+     "n": 9,
+     "sentiment": 0.06900620194701151
+    },
+    {
+     "day": "2026-12-21",
+     "n": 12,
+     "sentiment": 0.10393741244444343
+    },
+    {
+     "day": "2026-12-22",
+     "n": 9,
+     "sentiment": 0.07759796481962958
+    },
+    {
+     "day": "2026-12-23",
+     "n": 18,
+     "sentiment": 0.18826376547705276
+    }
+   ],
+   "examples": [
+    {
+     "text": "테슬라 (TSLA) — 삼성전자가 텍사스 반도체 투자 계획을 기존 370억 달러에서 최대 1,330억 달러로 확대하고 첨단 반도체 공장 3곳을 추가 건설할 계획. 테슬라는 2033년까지 이어지는 165억 달러 규모 계약의 핵심 고객사.\n월풀 (WHR) — 2012년부터 유지해 온 미국 대형 주택건설업체 메리티지 홈스 (MTH)와의 독점 가전 공급 계약을 상실. 삼성전자가 2027년부터 독점 ",
+     "sentiment": 0.4444012521203342,
+     "source": "telegram",
+     "url": "https://t.me/insidertracking/71871",
+     "ts": "2026-12-16T21:16:38+00:00"
+    },
+    {
+     "text": "삼성전자는 미국 주택건설업체 메리티지 홈즈와 가전제품 공급 계약을 체결하고 2027년부터 미국 일부 지역의 신규 주택에 가전제품을 공급할 계획.",
+     "sentiment": 0.3995122369692857,
+     "source": "telegram",
+     "url": "https://t.me/insidertracking/71823",
+     "ts": "2026-12-16T05:11:19+00:00"
+    },
+    {
+     "text": "삼성E&A는 삼성전자로부터 2조 5,700억 원 규모의 건설 계약을 수주.",
+     "sentiment": 0.5413990686285567,
+     "source": "telegram",
+     "url": "https://t.me/insidertracking/71748",
+     "ts": "2026-12-15T04:39:42+00:00"
+    }
+   ]
+  },
+  "000660": {
+   "sentiment": 0.14667896521561208,
+   "direction": "Bullish",
+   "mentions": 78,
+   "news": 0,
+   "mentions_24h": 8,
+   "by_source": {
+    "telegram": 78
+   },
+   "bull_share": 0.4142857142857143,
+   "bear_share": 0.17142857142857143,
+   "vote_bull_share": null,
+   "votes": 0,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-13",
+     "n": 7,
+     "sentiment": 0.013109589210704967
+    },
+    {
+     "day": "2026-12-14",
+     "n": 11,
+     "sentiment": 0.08319109249725569
+    },
+    {
+     "day": "2026-12-15",
+     "n": 12,
+     "sentiment": -0.003755050034281853
+    },
+    {
+     "day": "2026-12-16",
+     "n": 6,
+     "sentiment": 0.05139341727478122
+    },
+    {
+     "day": "2026-12-17",
+     "n": 9,
+     "sentiment": 0.043606197499578135
+    },
+    {
+     "day": "2026-12-18",
+     "n": 2,
+     "sentiment": 0.19898143484423503
+    },
+    {
+     "day": "2026-12-19",
+     "n": 1,
+     "sentiment": -0.8204618972960702
+    },
+    {
+     "day": "2026-12-20",
+     "n": 8,
+     "sentiment": -0.00811756031060502
+    },
+    {
+     "day": "2026-12-21",
+     "n": 4,
+     "sentiment": 0.1958312106605443
+    },
+    {
+     "day": "2026-12-22",
+     "n": 3,
+     "sentiment": 0.21460049505516732
+    },
+    {
+     "day": "2026-12-23",
+     "n": 7,
+     "sentiment": 0.3904466637517049
+    }
+   ],
+   "examples": [
+    {
+     "text": "SK하이닉스는 14개 고객사와 5년 장기 메모리 공급 계약을 체결했습니다",
+     "sentiment": 0.497381243621207,
+     "source": "telegram",
+     "url": "https://t.me/FastStockNews/129403",
+     "ts": "2026-12-14T02:41:45+00:00"
+    },
+    {
+     "text": "AI 기업의 수익화 가능성이 높아지면서 삼성전자·SK하이닉스 등 반도체 기업의 메모리 공급 확대에도 긍정적으로 작용할 것이란 전망이다",
+     "sentiment": 0.5943288693541737,
+     "source": "telegram",
+     "url": "https://t.me/bornlupin/21585",
+     "ts": "2026-12-14T05:03:36+00:00"
+    },
+    {
+     "text": "삼성전자 HBM 점유율 40% 역전 전망…SK하이닉스 동반 성장·파운드리 수혜 주목",
+     "sentiment": 0.5243341355606599,
+     "source": "telegram",
+     "url": "https://t.me/FastStockNews/129792",
+     "ts": "2026-12-21T13:29:35+00:00"
+    }
+   ]
+  },
+  "005380": {
+   "sentiment": 0.13668773449662353,
+   "direction": "Bullish",
+   "mentions": 65,
+   "news": 0,
+   "mentions_24h": 6,
+   "by_source": {
+    "telegram": 65
+   },
+   "bull_share": 0.56,
+   "bear_share": 0.08,
+   "vote_bull_share": null,
+   "votes": 0,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-13",
+     "n": 2,
+     "sentiment": 0.36054116634932704
+    },
+    {
+     "day": "2026-12-14",
+     "n": 12,
+     "sentiment": 0.14095380748278227
+    },
+    {
+     "day": "2026-12-15",
+     "n": 6,
+     "sentiment": 0.11188301416924042
+    },
+    {
+     "day": "2026-12-16",
+     "n": 7,
+     "sentiment": 0.07051689448781652
+    },
+    {
+     "day": "2026-12-17",
+     "n": 6,
+     "sentiment": 0.15069931092834485
+    },
+    {
+     "day": "2026-12-18",
+     "n": 7,
+     "sentiment": 0.13584428578688243
+    },
+    {
+     "day": "2026-12-19",
+     "n": 2,
+     "sentiment": 0.11318882941404662
+    },
+    {
+     "day": "2026-12-21",
+     "n": 2,
+     "sentiment": -0.06073555057894228
+    },
+    {
+     "day": "2026-12-22",
+     "n": 4,
+     "sentiment": 0.3410481179907443
+    },
+    {
+     "day": "2026-12-23",
+     "n": 2,
+     "sentiment": 0.09857763533417464
+    }
+   ],
+   "examples": [
+    {
+     "text": "- 현대차·기아의 HEV 라인업이 준중형에서 SUV·대형 차량으로 확대되면서 배기시스템 공급 증가\n- 현대차·기아의 향후 4년간 약 210억달러 규모 미국 신규 투자에 따른 수혜 기대",
+     "sentiment": 0.5787801834511072,
+     "source": "telegram",
+     "url": "https://t.me/YeouidoStory2/121029",
+     "ts": "2026-12-13T23:38:02+00:00"
+    },
+    {
+     "text": "DYP, 현대차 차세대 수소연료전지 핵심부품 추가 수주…인클로저 등 7종 공급업체 선정",
+     "sentiment": 0.4628179505124136,
+     "source": "telegram",
+     "url": "https://t.me/YeouidoStory2/121315",
+     "ts": "2026-12-18T00:29:59+00:00"
+    },
+    {
+     "text": "현대차와 기아가 2027년부터 도입되는 국내 전기차 생산세액공제 혜택을 활용해 소비자의 전기차 구매 부담을 낮추고 협력사 지원을 확대할 계획. 양사는 산업통상부와 전기차 생태계 경쟁력 강화를 위한 MOU를 체결했으며, 중국산 Tesla 및 BYD 전기차와의 가격 경쟁에 대응할 방침.\n현대차그룹은 2030년까지 약 8.5조원 규모의 상생협력 프로그램을 추진해 부품업체의 전동화 및 미래 모빌리티",
+     "sentiment": 0.4851526175003776,
+     "source": "telegram",
+     "url": "https://t.me/kiwoom_semibat/19192",
+     "ts": "2026-12-14T23:01:04+00:00"
+    }
+   ]
+  },
+  "012450": {
+   "sentiment": 0.0756303487105947,
+   "direction": "Neutral",
+   "mentions": 39,
+   "news": 0,
+   "mentions_24h": 6,
+   "by_source": {
+    "telegram": 39
+   },
+   "bull_share": 0.2571428571428571,
+   "bear_share": 0.02857142857142857,
+   "vote_bull_share": null,
+   "votes": 0,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-13",
+     "n": 3,
+     "sentiment": 0.012899570730360013
+    },
+    {
+     "day": "2026-12-14",
+     "n": 2,
+     "sentiment": 0.005203698682374907
+    },
+    {
+     "day": "2026-12-15",
+     "n": 3,
+     "sentiment": 0.11389941124469942
+    },
+    {
+     "day": "2026-12-16",
+     "n": 4,
+     "sentiment": 0.11376115947374268
+    },
+    {
+     "day": "2026-12-17",
+     "n": 5,
+     "sentiment": -0.02120563736817679
+    },
+    {
+     "day": "2026-12-18",
+     "n": 3,
+     "sentiment": 0.06829053173382099
+    },
+    {
+     "day": "2026-12-21",
+     "n": 7,
+     "sentiment": 0.05470465204827761
+    },
+    {
+     "day": "2026-12-22",
+     "n": 3,
+     "sentiment": 0.18427519793251732
+    },
+    {
+     "day": "2026-12-23",
+     "n": 5,
+     "sentiment": 0.11060454009127799
+    }
+   ],
+   "examples": [
+    {
+     "text": "한화에어로스페이스, 2024년 위다드 비즈니스 그룹과 천무 공급 협력 MOU 체결 등 현지 파트너십 구축으로 수출 경쟁력 확보",
+     "sentiment": 0.36350486655126313,
+     "source": "telegram",
+     "url": "https://t.me/HI_GS/7892",
+     "ts": "2026-12-15T02:47:36+00:00"
+    },
+    {
+     "text": "[방산 한화에어로, 슬로바키아 총리까지 나서 적극 '러브콜'…전차 수주전 힘받나]\n로베르트 피초 슬로바키아 총리, 권기환 주슬로바키아 한국대사 및 서욱 한화에어로스페이스 상근고문과 회동해 현지 투자 및 경제협력 논의\n한화에어로스페이스， 슬로바키아에 중형전차 레드백-120 SK 제안\n❗️ 슬로바키아 정부의 적극적 투자 유치와 고용 창출 요구가 한화에어로스페이스의 현지 전차 수주 경쟁력 강화에 ",
+     "sentiment": 0.3552226808560375,
+     "source": "telegram",
+     "url": "https://t.me/HI_GS/8050",
+     "ts": "2026-12-23T03:43:27+00:00"
+    },
+    {
+     "text": "[특징주] 한화에어로, 국방비 증액 기대ㆍ공급계약에 4%대 강세",
+     "sentiment": 0.5486300980380749,
+     "source": "telegram",
+     "url": "https://t.me/YeouidoStory2/121463",
+     "ts": "2026-12-22T06:34:53+00:00"
+    }
+   ]
+  },
+  "373220": {
+   "sentiment": -0.016574873478539004,
+   "direction": "Neutral",
+   "mentions": 8,
+   "news": 0,
+   "mentions_24h": 1,
+   "by_source": {
+    "telegram": 8
+   },
+   "bull_share": 0.4,
+   "bear_share": 0.2,
+   "vote_bull_share": null,
+   "votes": 0,
+   "position": null,
+   "daily": [
+    {
+     "day": "2026-12-15",
+     "n": 2,
+     "sentiment": 0.2541986536946162
+    },
+    {
+     "day": "2026-12-16",
+     "n": 1,
+     "sentiment": 0.0061413755934034
+    },
+    {
+     "day": "2026-12-20",
+     "n": 1,
+     "sentiment": 0.033684834710003775
+    },
+    {
+     "day": "2026-12-21",
+     "n": 1,
+     "sentiment": -0.15092102517748618
+    }
+   ],
+   "examples": [
+    {
+     "text": "- AI Agent의 확산으로 사이버 해킹과 보안이 새로운 테마를 형성. LG엔솔, 현대캐피탈도 해킹 피해 발생으로 제조업과 현대차그룹도 자유롭지 않음",
+     "sentiment": -0.15092102517748618,
+     "source": "telegram",
+     "url": "https://t.me/YeouidoStory2/121399",
+     "ts": "2026-12-21T22:58:38+00:00"
+    },
+    {
+     "text": "- 양극전극 습식 외부 조달 전환 가능성에 따라 LG에너지솔루션， 삼성SDI\n언급 종목: LG에너지솔루션, 삼성SDI, 엘앤에프, 포스코퓨처엠, Tesla(TSLA)",
+     "sentiment": 0.12199907746245327,
+     "source": "telegram",
+     "url": "https://t.me/butler_works/35171",
+     "ts": "2026-12-15T23:42:47+00:00"
+    },
+    {
+     "text": "CATL의 LFP 시장점유율은 41.05%(+4.48%p MoM)로 상승. LG에너지솔루션의 탑재량은 전월 0.21GWh에서 1.39GWh로 회복됐으며",
+     "sentiment": 0.3863982299267791,
+     "source": "telegram",
+     "url": "https://t.me/kiwoom_semibat/19206",
+     "ts": "2026-12-15T22:54:01+00:00"
+    }
+   ]
+  }
+ },
+ "forecast": {
+  "1810": {
+   "bar_known_at": "2026-12-23T08:10:00+00:00",
+   "last_close": 24.700000762939453,
+   "next_slot": "09:30",
+   "overnight": true,
+   "mu_price_only": -0.020548624441366976,
+   "mu_sentiment": -0.012511676081726496,
+   "sentiment_signal": 0.5990576966991509,
+   "sigma": 0.02579364037124386,
+   "price": 24.68,
+   "low": 23.94,
+   "high": 25.44,
+   "raw_price": 24.678946926441096,
+   "prob_up": 0.4879827495896802,
+   "direction": "Down",
+   "confidence": "Low"
+  },
+  "9988": {
+   "bar_known_at": "2026-12-23T08:10:00+00:00",
+   "last_close": 83.8499984741211,
+   "next_slot": "09:30",
+   "overnight": true,
+   "mu_price_only": -0.008715966385731199,
+   "mu_sentiment": -0.016125071452606336,
+   "sentiment_signal": 0.7720666759920314,
+   "sigma": 0.024256558938583455,
+   "price": 83.8,
+   "low": 81.3,
+   "high": 86.35,
+   "raw_price": 83.799489197403,
+   "prob_up": 0.49048091467231353,
+   "direction": "Down",
+   "confidence": "Low"
+  },
+  "0700": {
+   "bar_known_at": "2026-12-23T08:10:00+00:00",
+   "last_close": 360.6000061035156,
+   "next_slot": "09:30",
+   "overnight": true,
+   "mu_price_only": 0.09227550099932022,
+   "mu_sentiment": -0.01841708459014965,
+   "sentiment_signal": 0.8818080169612287,
+   "sigma": 0.020070451052893255,
+   "price": 361.2,
+   "low": 352.0,
+   "high": 370.6,
+   "raw_price": 361.1349457506485,
+   "prob_up": 0.5280838380446476,
+   "direction": "Up",
+   "confidence": "Medium"
+  },
+  "3690": {
+   "bar_known_at": "2026-12-23T08:10:00+00:00",
+   "last_close": 70.94999694824219,
+   "next_slot": "09:30",
+   "overnight": true,
+   "mu_price_only": -0.011080093175408888,
+   "mu_sentiment": -0.02835952317161495,
+   "sentiment_signal": 1.35785090020725,
+   "sigma": 0.02485079583071311,
+   "price": 70.9,
+   "low": 68.5,
+   "high": 73.3,
+   "raw_price": 70.88049250734727,
+   "prob_up": 0.48628069871265733,
+   "direction": "Down",
+   "confidence": "Low"
+  },
+  "1211": {
+   "bar_known_at": "2026-12-23T08:10:00+00:00",
+   "last_close": 56.54999923706055,
+   "next_slot": "09:30",
+   "overnight": true,
+   "mu_price_only": -0.01648172008549943,
+   "mu_sentiment": -0.006269146541753895,
+   "sentiment_signal": 0.30016605793188805,
+   "sigma": 0.0248554564953465,
+   "price": 56.5,
+   "low": 54.55,
+   "high": 58.55,
+   "raw_price": 56.51803020373413,
+   "prob_up": 0.49178147676488526,
+   "direction": "Down",
+   "confidence": "Low"
+  },
+  "012450": {
+   "bar_known_at": "2026-12-23T06:30:00+00:00",
+   "last_close": 742000.0,
+   "next_slot": "09:00",
+   "overnight": true,
+   "mu_price_only": 0.11507793666020552,
+   "mu_sentiment": -0.013143489073563441,
+   "sentiment_signal": 0.40748883506956046,
+   "sigma": 0.036212829055332164,
+   "price": 745000,
+   "low": 711000,
+   "high": 780000,
+   "raw_price": 744744.0318203126,
+   "prob_up": 0.5383688992928846,
+   "direction": "Up",
+   "confidence": "Medium"
+  },
+  "000660": {
+   "bar_known_at": "2026-12-23T06:30:00+00:00",
+   "last_close": 1177000.0,
+   "next_slot": "09:00",
+   "overnight": true,
+   "mu_price_only": 0.03406381029598597,
+   "mu_sentiment": -0.02754559173339122,
+   "sentiment_signal": 0.8539985862139216,
+   "sigma": 0.04547897437124936,
+   "price": 1177000,
+   "low": 1112000,
+   "high": 1247000,
+   "raw_price": 1177348.9638315556,
+   "prob_up": 0.5025573380822108,
+   "direction": "Up",
+   "confidence": "Low"
+  },
+  "005930": {
+   "bar_known_at": "2026-12-23T06:30:00+00:00",
+   "last_close": 180800.0,
+   "next_slot": "09:00",
+   "overnight": true,
+   "mu_price_only": 0.026755537284714814,
+   "mu_sentiment": -0.05301954890532443,
+   "sentiment_signal": 1.6437700901505574,
+   "sigma": 0.034022064590299814,
+   "price": 180600,
+   "low": 173600,
+   "high": 188000,
+   "raw_price": 180638.51725100007,
+   "prob_up": 0.48973089825313637,
+   "direction": "Down",
+   "confidence": "Low"
+  },
+  "005380": {
+   "bar_known_at": "2026-12-23T06:30:00+00:00",
+   "last_close": 316500.0,
+   "next_slot": "09:00",
+   "overnight": true,
+   "mu_price_only": 0.046555255394928184,
+   "mu_sentiment": -0.009272979175077141,
+   "sentiment_signal": 0.28749105055192326,
+   "sigma": 0.02913153785332016,
+   "price": 317000,
+   "low": 306000,
+   "high": 328000,
+   "raw_price": 316843.93423592846,
+   "prob_up": 0.5136332289704837,
+   "direction": "Up",
+   "confidence": "Low"
+  },
+  "373220": {
+   "bar_known_at": "2026-12-23T06:30:00+00:00",
+   "last_close": 349500.0,
+   "next_slot": "09:00",
+   "overnight": true,
+   "mu_price_only": 0.04788425996977046,
+   "mu_sentiment": -0.00010174958286982005,
+   "sentiment_signal": 0.003154551942819552,
+   "sigma": 0.023735347506626075,
+   "price": 350000,
+   "low": 340500,
+   "high": 359500,
+   "raw_price": 349896.6048629411,
+   "prob_up": 0.5182330149345735,
+   "direction": "Up",
+   "confidence": "Low"
+  }
+ },
+ "levels": {
+  "0700": {
+   "support": [
+    {
+     "price": 350.238086518787,
+     "strength": 3.7395814394652414,
+     "why": [
+      "crowd",
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -1.001843560520821
+    },
+    {
+     "price": 343.3428519112722,
+     "strength": 2.58468677055088,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -1.6685102271874792
+    }
+   ],
+   "resistance": [
+    {
+     "price": 382.99045090448226,
+     "strength": 1.4328081377657051,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 2.164823106145806
+    },
+    {
+     "price": 386.43806820823966,
+     "strength": 1.5622553421659506,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 2.498156439479135
+    }
+   ],
+   "atr": 10.342851911272321,
+   "price": 360.6000061035156,
+   "crowd": {
+    "call": {
+     "n": 1,
+     "median": 350.0
+    }
+   }
+  },
+  "9988": {
+   "support": [
+    {
+     "price": 81.19999694824219,
+     "strength": 1.2828022974836366,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": -0.9345096056409107
+    },
+    {
+     "price": 80.30000305175781,
+     "strength": 1.9741408495324047,
+     "why": [
+      "crowd",
+      "turned"
+     ],
+     "distance_atr": -1.251887891302046
+    }
+   ],
+   "resistance": [
+    {
+     "price": 85.64404596601206,
+     "strength": 2.9,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 0.6326617542576847
+    },
+    {
+     "price": 89.30000305175781,
+     "strength": 1.5842468010405173,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 1.9219164890477802
+    }
+   ],
+   "atr": 2.8357135227748325,
+   "price": 83.8499984741211,
+   "crowd": {
+    "call": {
+     "n": 1,
+     "median": 80.0
+    }
+   }
+  },
+  "1810": {
+   "support": [
+    {
+     "price": 24.223095008305133,
+     "strength": 2.8074267705547773,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -0.599342684131407
+    },
+    {
+     "price": 23.719999313354492,
+     "strength": 1.490156554816165,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": -1.2315991022110682
+    }
+   ],
+   "resistance": [
+    {
+     "price": 25.814524309975734,
+     "strength": 2.604792979694284,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 1.40065731586857
+    },
+    {
+     "price": 27.008096286228685,
+     "strength": 1.9421500873731494,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 2.900657315868553
+    }
+   ],
+   "atr": 0.7957146508353097,
+   "price": 24.700000762939453,
+   "crowd": {
+    "call": {
+     "n": 1,
+     "median": 25.0
+    }
+   }
+  },
+  "3690": {
+   "support": [
+    {
+     "price": 70.19999694824219,
+     "strength": 1.5,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": -0.27741084341599354
+    },
+    {
+     "price": 68.25,
+     "strength": 2.658072076044178,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -0.9986779075099651
+    }
+   ],
+   "resistance": [
+    {
+     "price": 71.86428451538092,
+     "strength": 2.6884753666486794,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 0.33817771349961534
+    },
+    {
+     "price": 73.4000015258789,
+     "strength": 1.4012109696698414,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": 0.9062104483403295
+    }
+   ],
+   "atr": 2.703571319580078,
+   "price": 70.94999694824219,
+   "crowd": {}
+  },
+  "1211": {
+   "support": [
+    {
+     "price": 55.730952853248255,
+     "strength": 2.373477278904605,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -0.33284906789976304
+    },
+    {
+     "price": 54.5,
+     "strength": 1.358889314658608,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": -0.8330912006165526
+    }
+   ],
+   "resistance": [
+    {
+     "price": 57.150001525878906,
+     "strength": 1.3734772789046052,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": 0.2438325918018882
+    },
+    {
+     "price": 59.422023954845656,
+     "strength": 2.3448715079267104,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 1.167150932100247
+    }
+   ],
+   "atr": 2.4607140677315846,
+   "price": 56.54999923706055,
+   "crowd": {}
+  },
+  "005930": {
+   "support": [
+    {
+     "price": 178338.09523809515,
+     "strength": 4.132802297483637,
+     "why": [
+      "crowd",
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -0.2820512820512922
+    },
+    {
+     "price": 175900.0,
+     "strength": 1.8496153009338792,
+     "why": [
+      "crowd",
+      "turned"
+     ],
+     "distance_atr": -0.5613747954173486
+    }
+   ],
+   "resistance": [
+    {
+     "price": 185700.0,
+     "strength": 2.252097692835678,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 0.5613747954173486
+    },
+    {
+     "price": 192885.7142857141,
+     "strength": 2.3535605640773136,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 1.3846153846153617
+    }
+   ],
+   "atr": 8728.57142857143,
+   "price": 180800.0,
+   "crowd": {
+    "call": {
+     "n": 5,
+     "median": 178900.0
+    }
+   }
+  },
+  "000660": {
+   "support": [
+    {
+     "price": 1101000.0,
+     "strength": 1.2241408495324047,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": -0.9478841870824053
+    },
+    {
+     "price": 1022000.0,
+     "strength": 0.6931856744727498,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": -1.9331848552338529
+    }
+   ],
+   "resistance": [
+    {
+     "price": 1222446.428571429,
+     "strength": 2.7256408693445864,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 0.5668151447661536
+    },
+    {
+     "price": 1289261.9047619053,
+     "strength": 2.367352578508956,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 1.400148478099487
+    }
+   ],
+   "atr": 80178.57142857143,
+   "price": 1177000.0,
+   "crowd": {}
+  },
+  "005380": {
+   "support": [
+    {
+     "price": 276833.3333333335,
+     "strength": 2.7012109696698414,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -2.5474006116207852
+    },
+    {
+     "price": 271642.8571428573,
+     "strength": 2.8621056392774613,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -2.88073394495412
+    }
+   ],
+   "resistance": [
+    {
+     "price": 327000.0,
+     "strength": 1.286577786034686,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": 0.6743119266055047
+    },
+    {
+     "price": 343500.0,
+     "strength": 0.5809737770079406,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": 1.7339449541284404
+    }
+   ],
+   "atr": 15571.42857142857,
+   "price": 316500.0,
+   "crowd": {
+    "call": {
+     "n": 3,
+     "median": 250000.0
+    },
+    "target": {
+     "n": 1,
+     "median": 420000.0
+    }
+   }
+  },
+  "012450": {
+   "support": [
+    {
+     "price": 691000.0,
+     "strength": 2.003324964985311,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -1.3173431734317342
+    },
+    {
+     "price": 657333.3333333333,
+     "strength": 2.5499751068115075,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -2.186961869618698
+    }
+   ],
+   "resistance": [
+    {
+     "price": 765000.0,
+     "strength": 1.086577786034686,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": 0.5940959409594095
+    },
+    {
+     "price": 905000.0,
+     "strength": 1.4700159661570513,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 4.210332103321033
+    }
+   ],
+   "atr": 38714.28571428572,
+   "price": 742000.0,
+   "crowd": {}
+  },
+  "373220": {
+   "support": [
+    {
+     "price": 342500.0,
+     "strength": 1.2884753666486792,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": -0.4206008583690988
+    },
+    {
+     "price": 327607.1428571429,
+     "strength": 2.7758490052698312,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": -1.3154506437768216
+    }
+   ],
+   "resistance": [
+    {
+     "price": 355345.23809523816,
+     "strength": 2.586577786034686,
+     "why": [
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 0.3512160228898468
+    },
+    {
+     "price": 360500.0,
+     "strength": 1.2606907678633708,
+     "why": [
+      "turned"
+     ],
+     "distance_atr": 0.6609442060085837
+    }
+   ],
+   "atr": 16642.85714285714,
+   "price": 349500.0,
+   "crowd": {}
+  }
+ },
+ "ten_day": {
+  "HKEX": {
+   "price_only": {
+    "n": 129,
+    "accuracy": 0.5038759689922481,
+    "accuracy_ci": [
+     0.42857142857142855,
+     0.5757575757575758
+    ],
+    "ic": -0.05692084078711987,
+    "r2_vs_random_walk": -0.014542652561838398,
+    "always_up_accuracy": 0.4573643410852713
+   },
+   "with_sentiment": {
+    "n": 129,
+    "accuracy": 0.5038759689922481,
+    "accuracy_ci": [
+     0.42857142857142855,
+     0.5757575757575758
+    ],
+    "ic": -0.05692084078711987,
+    "r2_vs_random_walk": -0.014542652561838398,
+    "always_up_accuracy": 0.4573643410852713
+   },
+   "sentiment_only": {
+    "n": 129,
+    "accuracy": 0.49612403100775193,
+    "accuracy_ci": [
+     0.4146341463414634,
+     0.5606060606060606
+    ],
+    "ic": -0.0892330053667263,
+    "r2_vs_random_walk": -0.7671577978404924,
+    "always_up_accuracy": 0.4573643410852713
+   },
+   "shift_test": {
+    "ic": -0.04241456600898794,
+    "p": 0.625,
+    "p_floor": 0.125,
+    "n": 275,
+    "days": 8
+   },
+   "same_bar_ic": 0.09323299517706997,
+   "next_bar_ic": -0.05338130368325834,
+   "overlay": {
+    "beta": -0.056602592516957144,
+    "t": -1.2588694266387837,
+    "shrink": 0.3689865336858762,
+    "n": 275
+   }
+  },
+  "KRX": {
+   "price_only": {
+    "n": 127,
+    "accuracy": 0.5590551181102362,
+    "accuracy_ci": [
+     0.452991452991453,
+     0.6176470588235294
+    ],
+    "ic": 0.04433820772403449,
+    "r2_vs_random_walk": 0.00986269249019367,
+    "always_up_accuracy": 0.5196850393700787
+   },
+   "with_sentiment": {
+    "n": 127,
+    "accuracy": 0.5590551181102362,
+    "accuracy_ci": [
+     0.452991452991453,
+     0.6176470588235294
+    ],
+    "ic": 0.04433820772403449,
+    "r2_vs_random_walk": 0.00986269249019367,
+    "always_up_accuracy": 0.5196850393700787
+   },
+   "sentiment_only": {
+    "n": 127,
+    "accuracy": 0.4094488188976378,
+    "accuracy_ci": [
+     0.36764705882352944,
+     0.4576271186440678
+    ],
+    "ic": -0.23511318897637795,
+    "r2_vs_random_walk": -0.6404622399773348,
+    "always_up_accuracy": 0.5196850393700787
+   },
+   "shift_test": {
+    "ic": -0.1346331611898099,
+    "p": 0.125,
+    "p_floor": 0.125,
+    "n": 275,
+    "days": 8
+   },
+   "same_bar_ic": 0.013977786604296216,
+   "next_bar_ic": -0.10593265916430397,
+   "overlay": {
+    "beta": -0.07394619676431118,
+    "t": -1.331787489646167,
+    "shrink": 0.43619342259328264,
+    "n": 275
+   }
+  }
+ },
+ "locked": null,
+ "price_now": {
+  "0700": 360.6,
+  "9988": 83.85,
+  "1810": 24.7,
+  "3690": 70.95,
+  "1211": 56.55,
+  "005930": 180800.0,
+  "000660": 1177000.0,
+  "005380": 316500.0,
+  "012450": 742000.0,
+  "373220": 349500.0,
+  "^HSI": 22593.49,
+  "^KS11": 5223.44
+ },
+ "history": {
+  "0700": [
+   [
+    "2026-12-10 02:30:00+00:00",
+    352.0
+   ],
+   [
+    "2026-12-10 03:30:00+00:00",
+    351.20001220703125
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    351.6000061035156
+   ],
+   [
+    "2026-12-10 05:30:00+00:00",
+    350.20001220703125
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    350.20001220703125
+   ],
+   [
+    "2026-12-10 07:30:00+00:00",
+    351.3999938964844
+   ],
+   [
+    "2026-12-10 08:10:00+00:00",
+    349.3999938964844
+   ],
+   [
+    "2026-12-11 02:30:00+00:00",
+    343.6000061035156
+   ],
+   [
+    "2026-12-11 03:30:00+00:00",
+    343.6000061035156
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    344.3999938964844
+   ],
+   [
+    "2026-12-11 05:30:00+00:00",
+    346.0
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    346.79998779296875
+   ],
+   [
+    "2026-12-11 07:30:00+00:00",
+    346.6000061035156
+   ],
+   [
+    "2026-12-11 08:10:00+00:00",
+    347.20001220703125
+   ],
+   [
+    "2026-12-14 02:30:00+00:00",
+    353.20001220703125
+   ],
+   [
+    "2026-12-14 03:30:00+00:00",
+    351.0
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    350.3999938964844
+   ],
+   [
+    "2026-12-14 05:30:00+00:00",
+    351.0
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    352.3999938964844
+   ],
+   [
+    "2026-12-14 07:30:00+00:00",
+    351.3999938964844
+   ],
+   [
+    "2026-12-14 08:10:00+00:00",
+    351.20001220703125
+   ],
+   [
+    "2026-12-15 02:30:00+00:00",
+    345.6000061035156
+   ],
+   [
+    "2026-12-15 03:30:00+00:00",
+    344.3999938964844
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    344.6000061035156
+   ],
+   [
+    "2026-12-15 05:30:00+00:00",
+    343.79998779296875
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    344.79998779296875
+   ],
+   [
+    "2026-12-15 07:30:00+00:00",
+    345.20001220703125
+   ],
+   [
+    "2026-12-15 08:10:00+00:00",
+    345.3999938964844
+   ],
+   [
+    "2026-12-16 02:30:00+00:00",
+    338.3999938964844
+   ],
+   [
+    "2026-12-16 03:30:00+00:00",
+    340.79998779296875
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    341.79998779296875
+   ],
+   [
+    "2026-12-16 05:30:00+00:00",
+    343.20001220703125
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    343.20001220703125
+   ],
+   [
+    "2026-12-16 07:30:00+00:00",
+    342.3999938964844
+   ],
+   [
+    "2026-12-16 08:10:00+00:00",
+    342.3999938964844
+   ],
+   [
+    "2026-12-17 02:30:00+00:00",
+    340.79998779296875
+   ],
+   [
+    "2026-12-17 03:30:00+00:00",
+    340.20001220703125
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    341.20001220703125
+   ],
+   [
+    "2026-12-17 05:30:00+00:00",
+    341.79998779296875
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    342.6000061035156
+   ],
+   [
+    "2026-12-17 07:30:00+00:00",
+    342.6000061035156
+   ],
+   [
+    "2026-12-17 08:10:00+00:00",
+    342.0
+   ],
+   [
+    "2026-12-18 02:30:00+00:00",
+    343.0
+   ],
+   [
+    "2026-12-18 03:30:00+00:00",
+    340.79998779296875
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    340.79998779296875
+   ],
+   [
+    "2026-12-18 05:30:00+00:00",
+    340.0
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    340.3999938964844
+   ],
+   [
+    "2026-12-18 07:30:00+00:00",
+    339.79998779296875
+   ],
+   [
+    "2026-12-18 08:10:00+00:00",
+    341.0
+   ],
+   [
+    "2026-12-21 02:30:00+00:00",
+    348.6000061035156
+   ],
+   [
+    "2026-12-21 03:30:00+00:00",
+    349.6000061035156
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    349.20001220703125
+   ],
+   [
+    "2026-12-21 05:30:00+00:00",
+    347.79998779296875
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    350.0
+   ],
+   [
+    "2026-12-21 07:30:00+00:00",
+    349.79998779296875
+   ],
+   [
+    "2026-12-21 08:10:00+00:00",
+    349.3999938964844
+   ],
+   [
+    "2026-12-22 02:30:00+00:00",
+    351.3999938964844
+   ],
+   [
+    "2026-12-22 03:30:00+00:00",
+    349.6000061035156
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    348.0
+   ],
+   [
+    "2026-12-22 05:30:00+00:00",
+    347.20001220703125
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    345.79998779296875
+   ],
+   [
+    "2026-12-22 07:30:00+00:00",
+    344.20001220703125
+   ],
+   [
+    "2026-12-22 08:10:00+00:00",
+    344.6000061035156
+   ],
+   [
+    "2026-12-23 02:30:00+00:00",
+    360.0
+   ],
+   [
+    "2026-12-23 03:30:00+00:00",
+    360.79998779296875
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    361.6000061035156
+   ],
+   [
+    "2026-12-23 05:30:00+00:00",
+    361.3999938964844
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    360.20001220703125
+   ],
+   [
+    "2026-12-23 07:30:00+00:00",
+    363.0
+   ],
+   [
+    "2026-12-23 08:10:00+00:00",
+    360.6000061035156
+   ]
+  ],
+  "9988": [
+   [
+    "2026-12-10 02:30:00+00:00",
+    86.30000305175781
+   ],
+   [
+    "2026-12-10 03:30:00+00:00",
+    85.55000305175781
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    85.44999694824219
+   ],
+   [
+    "2026-12-10 05:30:00+00:00",
+    85.44999694824219
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    85.3499984741211
+   ],
+   [
+    "2026-12-10 07:30:00+00:00",
+    85.55000305175781
+   ],
+   [
+    "2026-12-10 08:10:00+00:00",
+    85.30000305175781
+   ],
+   [
+    "2026-12-11 02:30:00+00:00",
+    83.4000015258789
+   ],
+   [
+    "2026-12-11 03:30:00+00:00",
+    83.25
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    83.5
+   ],
+   [
+    "2026-12-11 05:30:00+00:00",
+    83.5
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    83.94999694824219
+   ],
+   [
+    "2026-12-11 07:30:00+00:00",
+    84.19999694824219
+   ],
+   [
+    "2026-12-11 08:10:00+00:00",
+    84.4000015258789
+   ],
+   [
+    "2026-12-14 02:30:00+00:00",
+    86.19999694824219
+   ],
+   [
+    "2026-12-14 03:30:00+00:00",
+    85.4000015258789
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    85.05000305175781
+   ],
+   [
+    "2026-12-14 05:30:00+00:00",
+    85.25
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    85.3499984741211
+   ],
+   [
+    "2026-12-14 07:30:00+00:00",
+    85.0
+   ],
+   [
+    "2026-12-14 08:10:00+00:00",
+    85.19999694824219
+   ],
+   [
+    "2026-12-15 02:30:00+00:00",
+    83.5
+   ],
+   [
+    "2026-12-15 03:30:00+00:00",
+    83.3499984741211
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    83.3499984741211
+   ],
+   [
+    "2026-12-15 05:30:00+00:00",
+    83.5
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    83.6500015258789
+   ],
+   [
+    "2026-12-15 07:30:00+00:00",
+    84.0
+   ],
+   [
+    "2026-12-15 08:10:00+00:00",
+    83.75
+   ],
+   [
+    "2026-12-16 02:30:00+00:00",
+    80.6500015258789
+   ],
+   [
+    "2026-12-16 03:30:00+00:00",
+    81.25
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    81.69999694824219
+   ],
+   [
+    "2026-12-16 05:30:00+00:00",
+    82.05000305175781
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    82.05000305175781
+   ],
+   [
+    "2026-12-16 07:30:00+00:00",
+    82.0
+   ],
+   [
+    "2026-12-16 08:10:00+00:00",
+    82.0999984741211
+   ],
+   [
+    "2026-12-17 02:30:00+00:00",
+    82.1500015258789
+   ],
+   [
+    "2026-12-17 03:30:00+00:00",
+    81.3499984741211
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    81.44999694824219
+   ],
+   [
+    "2026-12-17 05:30:00+00:00",
+    81.5
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    81.80000305175781
+   ],
+   [
+    "2026-12-17 07:30:00+00:00",
+    81.94999694824219
+   ],
+   [
+    "2026-12-17 08:10:00+00:00",
+    82.0
+   ],
+   [
+    "2026-12-18 02:30:00+00:00",
+    81.69999694824219
+   ],
+   [
+    "2026-12-18 03:30:00+00:00",
+    81.19999694824219
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    81.0
+   ],
+   [
+    "2026-12-18 05:30:00+00:00",
+    80.5999984741211
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    80.8499984741211
+   ],
+   [
+    "2026-12-18 07:30:00+00:00",
+    80.9000015258789
+   ],
+   [
+    "2026-12-18 08:10:00+00:00",
+    81.44999694824219
+   ],
+   [
+    "2026-12-21 02:30:00+00:00",
+    83.9000015258789
+   ],
+   [
+    "2026-12-21 03:30:00+00:00",
+    84.6500015258789
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    84.8499984741211
+   ],
+   [
+    "2026-12-21 05:30:00+00:00",
+    84.25
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    84.5
+   ],
+   [
+    "2026-12-21 07:30:00+00:00",
+    84.5999984741211
+   ],
+   [
+    "2026-12-21 08:10:00+00:00",
+    84.44999694824219
+   ],
+   [
+    "2026-12-22 02:30:00+00:00",
+    82.75
+   ],
+   [
+    "2026-12-22 03:30:00+00:00",
+    82.75
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    82.3499984741211
+   ],
+   [
+    "2026-12-22 05:30:00+00:00",
+    82.5999984741211
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    82.1500015258789
+   ],
+   [
+    "2026-12-22 07:30:00+00:00",
+    81.3499984741211
+   ],
+   [
+    "2026-12-22 08:10:00+00:00",
+    81.5
+   ],
+   [
+    "2026-12-23 02:30:00+00:00",
+    84.55000305175781
+   ],
+   [
+    "2026-12-23 03:30:00+00:00",
+    84.44999694824219
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    84.69999694824219
+   ],
+   [
+    "2026-12-23 05:30:00+00:00",
+    84.0
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    83.80000305175781
+   ],
+   [
+    "2026-12-23 07:30:00+00:00",
+    84.1500015258789
+   ],
+   [
+    "2026-12-23 08:10:00+00:00",
+    83.8499984741211
+   ]
+  ],
+  "1810": [
+   [
+    "2026-12-10 02:30:00+00:00",
+    24.5
+   ],
+   [
+    "2026-12-10 03:30:00+00:00",
+    24.5
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    24.440000534057617
+   ],
+   [
+    "2026-12-10 05:30:00+00:00",
+    24.459999084472656
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    24.420000076293945
+   ],
+   [
+    "2026-12-10 07:30:00+00:00",
+    24.34000015258789
+   ],
+   [
+    "2026-12-10 08:10:00+00:00",
+    24.280000686645508
+   ],
+   [
+    "2026-12-11 02:30:00+00:00",
+    23.959999084472656
+   ],
+   [
+    "2026-12-11 03:30:00+00:00",
+    24.040000915527344
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    24.100000381469727
+   ],
+   [
+    "2026-12-11 05:30:00+00:00",
+    24.239999771118164
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    24.100000381469727
+   ],
+   [
+    "2026-12-11 07:30:00+00:00",
+    24.059999465942383
+   ],
+   [
+    "2026-12-11 08:10:00+00:00",
+    24.100000381469727
+   ],
+   [
+    "2026-12-14 02:30:00+00:00",
+    25.18000030517578
+   ],
+   [
+    "2026-12-14 03:30:00+00:00",
+    24.979999542236328
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    24.799999237060547
+   ],
+   [
+    "2026-12-14 05:30:00+00:00",
+    24.899999618530273
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    24.899999618530273
+   ],
+   [
+    "2026-12-14 07:30:00+00:00",
+    25.260000228881836
+   ],
+   [
+    "2026-12-14 08:10:00+00:00",
+    25.200000762939453
+   ],
+   [
+    "2026-12-15 02:30:00+00:00",
+    25.1200008392334
+   ],
+   [
+    "2026-12-15 03:30:00+00:00",
+    24.979999542236328
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    24.940000534057617
+   ],
+   [
+    "2026-12-15 05:30:00+00:00",
+    25.139999389648438
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    25.18000030517578
+   ],
+   [
+    "2026-12-15 07:30:00+00:00",
+    25.15999984741211
+   ],
+   [
+    "2026-12-15 08:10:00+00:00",
+    25.100000381469727
+   ],
+   [
+    "2026-12-16 02:30:00+00:00",
+    24.579999923706055
+   ],
+   [
+    "2026-12-16 03:30:00+00:00",
+    24.579999923706055
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    24.639999389648438
+   ],
+   [
+    "2026-12-16 05:30:00+00:00",
+    24.739999771118164
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    24.719999313354492
+   ],
+   [
+    "2026-12-16 07:30:00+00:00",
+    24.700000762939453
+   ],
+   [
+    "2026-12-16 08:10:00+00:00",
+    24.639999389648438
+   ],
+   [
+    "2026-12-17 02:30:00+00:00",
+    24.5
+   ],
+   [
+    "2026-12-17 03:30:00+00:00",
+    24.31999969482422
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    24.34000015258789
+   ],
+   [
+    "2026-12-17 05:30:00+00:00",
+    24.280000686645508
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    24.299999237060547
+   ],
+   [
+    "2026-12-17 07:30:00+00:00",
+    24.219999313354492
+   ],
+   [
+    "2026-12-17 08:10:00+00:00",
+    24.15999984741211
+   ],
+   [
+    "2026-12-18 02:30:00+00:00",
+    24.5
+   ],
+   [
+    "2026-12-18 03:30:00+00:00",
+    24.420000076293945
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    24.459999084472656
+   ],
+   [
+    "2026-12-18 05:30:00+00:00",
+    24.34000015258789
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    24.31999969482422
+   ],
+   [
+    "2026-12-18 07:30:00+00:00",
+    24.200000762939453
+   ],
+   [
+    "2026-12-18 08:10:00+00:00",
+    24.219999313354492
+   ],
+   [
+    "2026-12-21 02:30:00+00:00",
+    24.540000915527344
+   ],
+   [
+    "2026-12-21 03:30:00+00:00",
+    24.700000762939453
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    24.739999771118164
+   ],
+   [
+    "2026-12-21 05:30:00+00:00",
+    24.639999389648438
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    24.639999389648438
+   ],
+   [
+    "2026-12-21 07:30:00+00:00",
+    24.719999313354492
+   ],
+   [
+    "2026-12-21 08:10:00+00:00",
+    24.700000762939453
+   ],
+   [
+    "2026-12-22 02:30:00+00:00",
+    24.739999771118164
+   ],
+   [
+    "2026-12-22 03:30:00+00:00",
+    24.760000228881836
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    24.639999389648438
+   ],
+   [
+    "2026-12-22 05:30:00+00:00",
+    24.540000915527344
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    24.5
+   ],
+   [
+    "2026-12-22 07:30:00+00:00",
+    24.520000457763672
+   ],
+   [
+    "2026-12-22 08:10:00+00:00",
+    24.459999084472656
+   ],
+   [
+    "2026-12-23 02:30:00+00:00",
+    25.1200008392334
+   ],
+   [
+    "2026-12-23 03:30:00+00:00",
+    24.799999237060547
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    24.860000610351562
+   ],
+   [
+    "2026-12-23 05:30:00+00:00",
+    24.6200008392334
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    24.700000762939453
+   ],
+   [
+    "2026-12-23 07:30:00+00:00",
+    24.780000686645508
+   ],
+   [
+    "2026-12-23 08:10:00+00:00",
+    24.700000762939453
+   ]
+  ],
+  "3690": [
+   [
+    "2026-12-10 02:30:00+00:00",
+    68.30000305175781
+   ],
+   [
+    "2026-12-10 03:30:00+00:00",
+    67.6500015258789
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    67.5
+   ],
+   [
+    "2026-12-10 05:30:00+00:00",
+    67.25
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    67.30000305175781
+   ],
+   [
+    "2026-12-10 07:30:00+00:00",
+    68.0
+   ],
+   [
+    "2026-12-10 08:10:00+00:00",
+    67.75
+   ],
+   [
+    "2026-12-11 02:30:00+00:00",
+    69.69999694824219
+   ],
+   [
+    "2026-12-11 03:30:00+00:00",
+    70.5999984741211
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    71.0999984741211
+   ],
+   [
+    "2026-12-11 05:30:00+00:00",
+    71.6500015258789
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    71.75
+   ],
+   [
+    "2026-12-11 07:30:00+00:00",
+    71.94999694824219
+   ],
+   [
+    "2026-12-11 08:10:00+00:00",
+    71.9000015258789
+   ],
+   [
+    "2026-12-14 02:30:00+00:00",
+    72.75
+   ],
+   [
+    "2026-12-14 03:30:00+00:00",
+    71.80000305175781
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    71.3499984741211
+   ],
+   [
+    "2026-12-14 05:30:00+00:00",
+    71.5999984741211
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    71.75
+   ],
+   [
+    "2026-12-14 07:30:00+00:00",
+    71.55000305175781
+   ],
+   [
+    "2026-12-14 08:10:00+00:00",
+    71.69999694824219
+   ],
+   [
+    "2026-12-15 02:30:00+00:00",
+    70.75
+   ],
+   [
+    "2026-12-15 03:30:00+00:00",
+    70.1500015258789
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    70.19999694824219
+   ],
+   [
+    "2026-12-15 05:30:00+00:00",
+    70.1500015258789
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    70.0999984741211
+   ],
+   [
+    "2026-12-15 07:30:00+00:00",
+    70.4000015258789
+   ],
+   [
+    "2026-12-15 08:10:00+00:00",
+    70.44999694824219
+   ],
+   [
+    "2026-12-16 02:30:00+00:00",
+    68.19999694824219
+   ],
+   [
+    "2026-12-16 03:30:00+00:00",
+    68.44999694824219
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    68.6500015258789
+   ],
+   [
+    "2026-12-16 05:30:00+00:00",
+    68.6500015258789
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    68.8499984741211
+   ],
+   [
+    "2026-12-16 07:30:00+00:00",
+    68.75
+   ],
+   [
+    "2026-12-16 08:10:00+00:00",
+    68.94999694824219
+   ],
+   [
+    "2026-12-17 02:30:00+00:00",
+    68.80000305175781
+   ],
+   [
+    "2026-12-17 03:30:00+00:00",
+    68.0
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    68.1500015258789
+   ],
+   [
+    "2026-12-17 05:30:00+00:00",
+    68.19999694824219
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    68.30000305175781
+   ],
+   [
+    "2026-12-17 07:30:00+00:00",
+    68.19999694824219
+   ],
+   [
+    "2026-12-17 08:10:00+00:00",
+    68.05000305175781
+   ],
+   [
+    "2026-12-18 02:30:00+00:00",
+    68.05000305175781
+   ],
+   [
+    "2026-12-18 03:30:00+00:00",
+    67.69999694824219
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    67.55000305175781
+   ],
+   [
+    "2026-12-18 05:30:00+00:00",
+    66.80000305175781
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    67.0
+   ],
+   [
+    "2026-12-18 07:30:00+00:00",
+    66.75
+   ],
+   [
+    "2026-12-18 08:10:00+00:00",
+    67.3499984741211
+   ],
+   [
+    "2026-12-21 02:30:00+00:00",
+    68.94999694824219
+   ],
+   [
+    "2026-12-21 03:30:00+00:00",
+    69.75
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    70.0
+   ],
+   [
+    "2026-12-21 05:30:00+00:00",
+    69.4000015258789
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    69.44999694824219
+   ],
+   [
+    "2026-12-21 07:30:00+00:00",
+    69.44999694824219
+   ],
+   [
+    "2026-12-21 08:10:00+00:00",
+    69.25
+   ],
+   [
+    "2026-12-22 02:30:00+00:00",
+    68.80000305175781
+   ],
+   [
+    "2026-12-22 03:30:00+00:00",
+    69.0999984741211
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    68.9000015258789
+   ],
+   [
+    "2026-12-22 05:30:00+00:00",
+    68.4000015258789
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    68.6500015258789
+   ],
+   [
+    "2026-12-22 07:30:00+00:00",
+    68.69999694824219
+   ],
+   [
+    "2026-12-22 08:10:00+00:00",
+    68.3499984741211
+   ],
+   [
+    "2026-12-23 02:30:00+00:00",
+    71.1500015258789
+   ],
+   [
+    "2026-12-23 03:30:00+00:00",
+    70.80000305175781
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    70.8499984741211
+   ],
+   [
+    "2026-12-23 05:30:00+00:00",
+    70.80000305175781
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    70.69999694824219
+   ],
+   [
+    "2026-12-23 07:30:00+00:00",
+    71.25
+   ],
+   [
+    "2026-12-23 08:10:00+00:00",
+    70.94999694824219
+   ]
+  ],
+  "1211": [
+   [
+    "2026-12-10 02:30:00+00:00",
+    54.349998474121094
+   ],
+   [
+    "2026-12-10 03:30:00+00:00",
+    54.45000076293945
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    54.29999923706055
+   ],
+   [
+    "2026-12-10 05:30:00+00:00",
+    54.900001525878906
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    55.04999923706055
+   ],
+   [
+    "2026-12-10 07:30:00+00:00",
+    55.20000076293945
+   ],
+   [
+    "2026-12-10 08:10:00+00:00",
+    55.25
+   ],
+   [
+    "2026-12-11 02:30:00+00:00",
+    55.75
+   ],
+   [
+    "2026-12-11 03:30:00+00:00",
+    55.79999923706055
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    55.95000076293945
+   ],
+   [
+    "2026-12-11 05:30:00+00:00",
+    56.400001525878906
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    56.29999923706055
+   ],
+   [
+    "2026-12-11 07:30:00+00:00",
+    56.099998474121094
+   ],
+   [
+    "2026-12-11 08:10:00+00:00",
+    56.150001525878906
+   ],
+   [
+    "2026-12-14 02:30:00+00:00",
+    59.650001525878906
+   ],
+   [
+    "2026-12-14 03:30:00+00:00",
+    59.20000076293945
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    59.25
+   ],
+   [
+    "2026-12-14 05:30:00+00:00",
+    59.150001525878906
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    59.400001525878906
+   ],
+   [
+    "2026-12-14 07:30:00+00:00",
+    59.400001525878906
+   ],
+   [
+    "2026-12-14 08:10:00+00:00",
+    59.400001525878906
+   ],
+   [
+    "2026-12-15 02:30:00+00:00",
+    57.349998474121094
+   ],
+   [
+    "2026-12-15 03:30:00+00:00",
+    57.25
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    57.150001525878906
+   ],
+   [
+    "2026-12-15 05:30:00+00:00",
+    57.54999923706055
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    57.5
+   ],
+   [
+    "2026-12-15 07:30:00+00:00",
+    57.900001525878906
+   ],
+   [
+    "2026-12-15 08:10:00+00:00",
+    58.150001525878906
+   ],
+   [
+    "2026-12-16 02:30:00+00:00",
+    54.79999923706055
+   ],
+   [
+    "2026-12-16 03:30:00+00:00",
+    55.099998474121094
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    55.45000076293945
+   ],
+   [
+    "2026-12-16 05:30:00+00:00",
+    55.70000076293945
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    55.599998474121094
+   ],
+   [
+    "2026-12-16 07:30:00+00:00",
+    55.5
+   ],
+   [
+    "2026-12-16 08:10:00+00:00",
+    55.54999923706055
+   ],
+   [
+    "2026-12-17 02:30:00+00:00",
+    56.099998474121094
+   ],
+   [
+    "2026-12-17 03:30:00+00:00",
+    55.5
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    55.45000076293945
+   ],
+   [
+    "2026-12-17 05:30:00+00:00",
+    55.04999923706055
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    55.150001525878906
+   ],
+   [
+    "2026-12-17 07:30:00+00:00",
+    55.29999923706055
+   ],
+   [
+    "2026-12-17 08:10:00+00:00",
+    55.29999923706055
+   ],
+   [
+    "2026-12-18 02:30:00+00:00",
+    55.5
+   ],
+   [
+    "2026-12-18 03:30:00+00:00",
+    55.5
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    55.150001525878906
+   ],
+   [
+    "2026-12-18 05:30:00+00:00",
+    54.79999923706055
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    54.75
+   ],
+   [
+    "2026-12-18 07:30:00+00:00",
+    54.599998474121094
+   ],
+   [
+    "2026-12-18 08:10:00+00:00",
+    54.95000076293945
+   ],
+   [
+    "2026-12-21 02:30:00+00:00",
+    56.04999923706055
+   ],
+   [
+    "2026-12-21 03:30:00+00:00",
+    56.45000076293945
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    56.5
+   ],
+   [
+    "2026-12-21 05:30:00+00:00",
+    56.349998474121094
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    56.400001525878906
+   ],
+   [
+    "2026-12-21 07:30:00+00:00",
+    56.349998474121094
+   ],
+   [
+    "2026-12-21 08:10:00+00:00",
+    56.29999923706055
+   ],
+   [
+    "2026-12-22 02:30:00+00:00",
+    56.650001525878906
+   ],
+   [
+    "2026-12-22 03:30:00+00:00",
+    56.70000076293945
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    56.45000076293945
+   ],
+   [
+    "2026-12-22 05:30:00+00:00",
+    56.20000076293945
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    56.099998474121094
+   ],
+   [
+    "2026-12-22 07:30:00+00:00",
+    56.099998474121094
+   ],
+   [
+    "2026-12-22 08:10:00+00:00",
+    56.150001525878906
+   ],
+   [
+    "2026-12-23 02:30:00+00:00",
+    57.45000076293945
+   ],
+   [
+    "2026-12-23 03:30:00+00:00",
+    57.150001525878906
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    56.95000076293945
+   ],
+   [
+    "2026-12-23 05:30:00+00:00",
+    56.75
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    56.599998474121094
+   ],
+   [
+    "2026-12-23 07:30:00+00:00",
+    56.75
+   ],
+   [
+    "2026-12-23 08:10:00+00:00",
+    56.54999923706055
+   ]
+  ],
+  "005930": [
+   [
+    "2026-12-10 01:00:00+00:00",
+    187400.0
+   ],
+   [
+    "2026-12-10 02:00:00+00:00",
+    185500.0
+   ],
+   [
+    "2026-12-10 03:00:00+00:00",
+    187000.0
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    188500.0
+   ],
+   [
+    "2026-12-10 05:00:00+00:00",
+    188200.0
+   ],
+   [
+    "2026-12-10 06:00:00+00:00",
+    188300.0
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    186900.0
+   ],
+   [
+    "2026-12-11 01:00:00+00:00",
+    178600.0
+   ],
+   [
+    "2026-12-11 02:00:00+00:00",
+    177000.0
+   ],
+   [
+    "2026-12-11 03:00:00+00:00",
+    176600.0
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    177100.0
+   ],
+   [
+    "2026-12-11 05:00:00+00:00",
+    176900.0
+   ],
+   [
+    "2026-12-11 06:00:00+00:00",
+    176800.0
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    175900.0
+   ],
+   [
+    "2026-12-14 01:00:00+00:00",
+    178000.0
+   ],
+   [
+    "2026-12-14 02:00:00+00:00",
+    176300.0
+   ],
+   [
+    "2026-12-14 03:00:00+00:00",
+    176900.0
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    177100.0
+   ],
+   [
+    "2026-12-14 05:00:00+00:00",
+    176300.0
+   ],
+   [
+    "2026-12-14 06:00:00+00:00",
+    175000.0
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    175500.0
+   ],
+   [
+    "2026-12-15 01:00:00+00:00",
+    174500.0
+   ],
+   [
+    "2026-12-15 02:00:00+00:00",
+    171700.0
+   ],
+   [
+    "2026-12-15 03:00:00+00:00",
+    171600.0
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    170800.0
+   ],
+   [
+    "2026-12-15 05:00:00+00:00",
+    169900.0
+   ],
+   [
+    "2026-12-15 06:00:00+00:00",
+    171100.0
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    171700.0
+   ],
+   [
+    "2026-12-16 01:00:00+00:00",
+    170700.0
+   ],
+   [
+    "2026-12-16 02:00:00+00:00",
+    169700.0
+   ],
+   [
+    "2026-12-16 03:00:00+00:00",
+    172000.0
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    174200.0
+   ],
+   [
+    "2026-12-16 05:00:00+00:00",
+    174200.0
+   ],
+   [
+    "2026-12-16 06:00:00+00:00",
+    173100.0
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    174000.0
+   ],
+   [
+    "2026-12-17 01:00:00+00:00",
+    178100.0
+   ],
+   [
+    "2026-12-17 02:00:00+00:00",
+    177850.0
+   ],
+   [
+    "2026-12-17 03:00:00+00:00",
+    178050.0
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    177800.0
+   ],
+   [
+    "2026-12-17 05:00:00+00:00",
+    177300.0
+   ],
+   [
+    "2026-12-17 06:00:00+00:00",
+    178600.0
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    179000.0
+   ],
+   [
+    "2026-12-18 01:00:00+00:00",
+    180700.0
+   ],
+   [
+    "2026-12-18 02:00:00+00:00",
+    178800.0
+   ],
+   [
+    "2026-12-18 03:00:00+00:00",
+    178700.0
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    177900.0
+   ],
+   [
+    "2026-12-18 05:00:00+00:00",
+    177900.0
+   ],
+   [
+    "2026-12-18 06:00:00+00:00",
+    176400.0
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    178100.0
+   ],
+   [
+    "2026-12-21 01:00:00+00:00",
+    178000.0
+   ],
+   [
+    "2026-12-21 02:00:00+00:00",
+    178700.0
+   ],
+   [
+    "2026-12-21 03:00:00+00:00",
+    181100.0
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    181400.0
+   ],
+   [
+    "2026-12-21 05:00:00+00:00",
+    185550.0
+   ],
+   [
+    "2026-12-21 06:00:00+00:00",
+    185700.0
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    185600.0
+   ],
+   [
+    "2026-12-22 01:00:00+00:00",
+    180400.0
+   ],
+   [
+    "2026-12-22 02:00:00+00:00",
+    180650.0
+   ],
+   [
+    "2026-12-22 03:00:00+00:00",
+    180700.0
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    180000.0
+   ],
+   [
+    "2026-12-22 05:00:00+00:00",
+    179300.0
+   ],
+   [
+    "2026-12-22 06:00:00+00:00",
+    178600.0
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    178900.0
+   ],
+   [
+    "2026-12-23 01:00:00+00:00",
+    183800.0
+   ],
+   [
+    "2026-12-23 02:00:00+00:00",
+    181400.0
+   ],
+   [
+    "2026-12-23 03:00:00+00:00",
+    180300.0
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    179400.0
+   ],
+   [
+    "2026-12-23 05:00:00+00:00",
+    180500.0
+   ],
+   [
+    "2026-12-23 06:00:00+00:00",
+    180600.0
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    180800.0
+   ]
+  ],
+  "000660": [
+   [
+    "2026-12-10 01:00:00+00:00",
+    1271000.0
+   ],
+   [
+    "2026-12-10 02:00:00+00:00",
+    1265000.0
+   ],
+   [
+    "2026-12-10 03:00:00+00:00",
+    1279000.0
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    1281000.0
+   ],
+   [
+    "2026-12-10 05:00:00+00:00",
+    1281000.0
+   ],
+   [
+    "2026-12-10 06:00:00+00:00",
+    1271000.0
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    1268000.0
+   ],
+   [
+    "2026-12-11 01:00:00+00:00",
+    1191000.0
+   ],
+   [
+    "2026-12-11 02:00:00+00:00",
+    1180000.0
+   ],
+   [
+    "2026-12-11 03:00:00+00:00",
+    1176000.0
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    1176000.0
+   ],
+   [
+    "2026-12-11 05:00:00+00:00",
+    1172000.0
+   ],
+   [
+    "2026-12-11 06:00:00+00:00",
+    1172000.0
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    1165000.0
+   ],
+   [
+    "2026-12-14 01:00:00+00:00",
+    1209000.0
+   ],
+   [
+    "2026-12-14 02:00:00+00:00",
+    1196000.0
+   ],
+   [
+    "2026-12-14 03:00:00+00:00",
+    1213000.0
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    1214000.0
+   ],
+   [
+    "2026-12-14 05:00:00+00:00",
+    1200500.0
+   ],
+   [
+    "2026-12-14 06:00:00+00:00",
+    1188000.0
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    1191000.0
+   ],
+   [
+    "2026-12-15 01:00:00+00:00",
+    1148500.0
+   ],
+   [
+    "2026-12-15 02:00:00+00:00",
+    1135000.0
+   ],
+   [
+    "2026-12-15 03:00:00+00:00",
+    1135000.0
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    1132000.0
+   ],
+   [
+    "2026-12-15 05:00:00+00:00",
+    1124000.0
+   ],
+   [
+    "2026-12-15 06:00:00+00:00",
+    1151000.0
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    1155000.0
+   ],
+   [
+    "2026-12-16 01:00:00+00:00",
+    1133000.0
+   ],
+   [
+    "2026-12-16 02:00:00+00:00",
+    1143000.0
+   ],
+   [
+    "2026-12-16 03:00:00+00:00",
+    1171000.0
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    1186000.0
+   ],
+   [
+    "2026-12-16 05:00:00+00:00",
+    1189500.0
+   ],
+   [
+    "2026-12-16 06:00:00+00:00",
+    1175000.0
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    1176000.0
+   ],
+   [
+    "2026-12-17 01:00:00+00:00",
+    1224500.0
+   ],
+   [
+    "2026-12-17 02:00:00+00:00",
+    1224000.0
+   ],
+   [
+    "2026-12-17 03:00:00+00:00",
+    1227000.0
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    1224000.0
+   ],
+   [
+    "2026-12-17 05:00:00+00:00",
+    1219500.0
+   ],
+   [
+    "2026-12-17 06:00:00+00:00",
+    1222500.0
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    1224000.0
+   ],
+   [
+    "2026-12-18 01:00:00+00:00",
+    1263000.0
+   ],
+   [
+    "2026-12-18 02:00:00+00:00",
+    1230000.0
+   ],
+   [
+    "2026-12-18 03:00:00+00:00",
+    1221000.0
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    1225000.0
+   ],
+   [
+    "2026-12-18 05:00:00+00:00",
+    1225000.0
+   ],
+   [
+    "2026-12-18 06:00:00+00:00",
+    1212000.0
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    1225000.0
+   ],
+   [
+    "2026-12-21 01:00:00+00:00",
+    1209000.0
+   ],
+   [
+    "2026-12-21 02:00:00+00:00",
+    1218000.0
+   ],
+   [
+    "2026-12-21 03:00:00+00:00",
+    1230000.0
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    1239000.0
+   ],
+   [
+    "2026-12-21 05:00:00+00:00",
+    1256000.0
+   ],
+   [
+    "2026-12-21 06:00:00+00:00",
+    1245000.0
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    1247000.0
+   ],
+   [
+    "2026-12-22 01:00:00+00:00",
+    1204000.0
+   ],
+   [
+    "2026-12-22 02:00:00+00:00",
+    1199000.0
+   ],
+   [
+    "2026-12-22 03:00:00+00:00",
+    1194000.0
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    1186000.0
+   ],
+   [
+    "2026-12-22 05:00:00+00:00",
+    1184000.0
+   ],
+   [
+    "2026-12-22 06:00:00+00:00",
+    1177000.0
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    1182000.0
+   ],
+   [
+    "2026-12-23 01:00:00+00:00",
+    1203000.0
+   ],
+   [
+    "2026-12-23 02:00:00+00:00",
+    1191000.0
+   ],
+   [
+    "2026-12-23 03:00:00+00:00",
+    1185000.0
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    1174000.0
+   ],
+   [
+    "2026-12-23 05:00:00+00:00",
+    1179000.0
+   ],
+   [
+    "2026-12-23 06:00:00+00:00",
+    1179000.0
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    1177000.0
+   ]
+  ],
+  "005380": [
+   [
+    "2026-12-10 01:00:00+00:00",
+    276000.0
+   ],
+   [
+    "2026-12-10 02:00:00+00:00",
+    276500.0
+   ],
+   [
+    "2026-12-10 03:00:00+00:00",
+    280500.0
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    278500.0
+   ],
+   [
+    "2026-12-10 05:00:00+00:00",
+    278500.0
+   ],
+   [
+    "2026-12-10 06:00:00+00:00",
+    278500.0
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    278000.0
+   ],
+   [
+    "2026-12-11 01:00:00+00:00",
+    276500.0
+   ],
+   [
+    "2026-12-11 02:00:00+00:00",
+    272500.0
+   ],
+   [
+    "2026-12-11 03:00:00+00:00",
+    271500.0
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    272500.0
+   ],
+   [
+    "2026-12-11 05:00:00+00:00",
+    271500.0
+   ],
+   [
+    "2026-12-11 06:00:00+00:00",
+    271500.0
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    271500.0
+   ],
+   [
+    "2026-12-14 01:00:00+00:00",
+    272000.0
+   ],
+   [
+    "2026-12-14 02:00:00+00:00",
+    268500.0
+   ],
+   [
+    "2026-12-14 03:00:00+00:00",
+    270250.0
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    271750.0
+   ],
+   [
+    "2026-12-14 05:00:00+00:00",
+    271000.0
+   ],
+   [
+    "2026-12-14 06:00:00+00:00",
+    271000.0
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    271000.0
+   ],
+   [
+    "2026-12-15 01:00:00+00:00",
+    268500.0
+   ],
+   [
+    "2026-12-15 02:00:00+00:00",
+    264000.0
+   ],
+   [
+    "2026-12-15 03:00:00+00:00",
+    265500.0
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    266000.0
+   ],
+   [
+    "2026-12-15 05:00:00+00:00",
+    265500.0
+   ],
+   [
+    "2026-12-15 06:00:00+00:00",
+    266500.0
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    269000.0
+   ],
+   [
+    "2026-12-16 01:00:00+00:00",
+    263000.0
+   ],
+   [
+    "2026-12-16 02:00:00+00:00",
+    261500.0
+   ],
+   [
+    "2026-12-16 03:00:00+00:00",
+    263000.0
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    265000.0
+   ],
+   [
+    "2026-12-16 05:00:00+00:00",
+    264500.0
+   ],
+   [
+    "2026-12-16 06:00:00+00:00",
+    264000.0
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    266000.0
+   ],
+   [
+    "2026-12-17 01:00:00+00:00",
+    262500.0
+   ],
+   [
+    "2026-12-17 02:00:00+00:00",
+    264000.0
+   ],
+   [
+    "2026-12-17 03:00:00+00:00",
+    262000.0
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    262500.0
+   ],
+   [
+    "2026-12-17 05:00:00+00:00",
+    260000.0
+   ],
+   [
+    "2026-12-17 06:00:00+00:00",
+    263500.0
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    265000.0
+   ],
+   [
+    "2026-12-18 01:00:00+00:00",
+    272500.0
+   ],
+   [
+    "2026-12-18 02:00:00+00:00",
+    276000.0
+   ],
+   [
+    "2026-12-18 03:00:00+00:00",
+    276500.0
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    275000.0
+   ],
+   [
+    "2026-12-18 05:00:00+00:00",
+    275000.0
+   ],
+   [
+    "2026-12-18 06:00:00+00:00",
+    274000.0
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    272500.0
+   ],
+   [
+    "2026-12-21 01:00:00+00:00",
+    295500.0
+   ],
+   [
+    "2026-12-21 02:00:00+00:00",
+    300500.0
+   ],
+   [
+    "2026-12-21 03:00:00+00:00",
+    308000.0
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    309000.0
+   ],
+   [
+    "2026-12-21 05:00:00+00:00",
+    306000.0
+   ],
+   [
+    "2026-12-21 06:00:00+00:00",
+    312000.0
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    314000.0
+   ],
+   [
+    "2026-12-22 01:00:00+00:00",
+    320500.0
+   ],
+   [
+    "2026-12-22 02:00:00+00:00",
+    316500.0
+   ],
+   [
+    "2026-12-22 03:00:00+00:00",
+    314250.0
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    314000.0
+   ],
+   [
+    "2026-12-22 05:00:00+00:00",
+    315000.0
+   ],
+   [
+    "2026-12-22 06:00:00+00:00",
+    315500.0
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    316000.0
+   ],
+   [
+    "2026-12-23 01:00:00+00:00",
+    322000.0
+   ],
+   [
+    "2026-12-23 02:00:00+00:00",
+    311000.0
+   ],
+   [
+    "2026-12-23 03:00:00+00:00",
+    310000.0
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    313500.0
+   ],
+   [
+    "2026-12-23 05:00:00+00:00",
+    314500.0
+   ],
+   [
+    "2026-12-23 06:00:00+00:00",
+    316000.0
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    316500.0
+   ]
+  ],
+  "012450": [
+   [
+    "2026-12-10 01:00:00+00:00",
+    724000.0
+   ],
+   [
+    "2026-12-10 02:00:00+00:00",
+    730000.0
+   ],
+   [
+    "2026-12-10 03:00:00+00:00",
+    732000.0
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    730000.0
+   ],
+   [
+    "2026-12-10 05:00:00+00:00",
+    728000.0
+   ],
+   [
+    "2026-12-10 06:00:00+00:00",
+    727000.0
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    722000.0
+   ],
+   [
+    "2026-12-11 01:00:00+00:00",
+    712000.0
+   ],
+   [
+    "2026-12-11 02:00:00+00:00",
+    700000.0
+   ],
+   [
+    "2026-12-11 03:00:00+00:00",
+    699000.0
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    699000.0
+   ],
+   [
+    "2026-12-11 05:00:00+00:00",
+    701000.0
+   ],
+   [
+    "2026-12-11 06:00:00+00:00",
+    701000.0
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    700000.0
+   ],
+   [
+    "2026-12-14 01:00:00+00:00",
+    707000.0
+   ],
+   [
+    "2026-12-14 02:00:00+00:00",
+    695000.0
+   ],
+   [
+    "2026-12-14 03:00:00+00:00",
+    700000.0
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    700000.0
+   ],
+   [
+    "2026-12-14 05:00:00+00:00",
+    698000.0
+   ],
+   [
+    "2026-12-14 06:00:00+00:00",
+    695000.0
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    698000.0
+   ],
+   [
+    "2026-12-15 01:00:00+00:00",
+    676000.0
+   ],
+   [
+    "2026-12-15 02:00:00+00:00",
+    661000.0
+   ],
+   [
+    "2026-12-15 03:00:00+00:00",
+    661000.0
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    663000.0
+   ],
+   [
+    "2026-12-15 05:00:00+00:00",
+    661000.0
+   ],
+   [
+    "2026-12-15 06:00:00+00:00",
+    670000.0
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    675000.0
+   ],
+   [
+    "2026-12-16 01:00:00+00:00",
+    654000.0
+   ],
+   [
+    "2026-12-16 02:00:00+00:00",
+    655000.0
+   ],
+   [
+    "2026-12-16 03:00:00+00:00",
+    656000.0
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    659000.0
+   ],
+   [
+    "2026-12-16 05:00:00+00:00",
+    657000.0
+   ],
+   [
+    "2026-12-16 06:00:00+00:00",
+    654000.0
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    655000.0
+   ],
+   [
+    "2026-12-17 01:00:00+00:00",
+    646000.0
+   ],
+   [
+    "2026-12-17 02:00:00+00:00",
+    640000.0
+   ],
+   [
+    "2026-12-17 03:00:00+00:00",
+    640000.0
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    631000.0
+   ],
+   [
+    "2026-12-17 05:00:00+00:00",
+    632000.0
+   ],
+   [
+    "2026-12-17 06:00:00+00:00",
+    631000.0
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    634000.0
+   ],
+   [
+    "2026-12-18 01:00:00+00:00",
+    647000.0
+   ],
+   [
+    "2026-12-18 02:00:00+00:00",
+    638000.0
+   ],
+   [
+    "2026-12-18 03:00:00+00:00",
+    636000.0
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    636000.0
+   ],
+   [
+    "2026-12-18 05:00:00+00:00",
+    632000.0
+   ],
+   [
+    "2026-12-18 06:00:00+00:00",
+    624000.0
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    627000.0
+   ],
+   [
+    "2026-12-21 01:00:00+00:00",
+    636000.0
+   ],
+   [
+    "2026-12-21 02:00:00+00:00",
+    655000.0
+   ],
+   [
+    "2026-12-21 03:00:00+00:00",
+    686000.0
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    687000.0
+   ],
+   [
+    "2026-12-21 05:00:00+00:00",
+    697000.0
+   ],
+   [
+    "2026-12-21 06:00:00+00:00",
+    695000.0
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    699000.0
+   ],
+   [
+    "2026-12-22 01:00:00+00:00",
+    737000.0
+   ],
+   [
+    "2026-12-22 02:00:00+00:00",
+    733000.0
+   ],
+   [
+    "2026-12-22 03:00:00+00:00",
+    729000.0
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    725000.0
+   ],
+   [
+    "2026-12-22 05:00:00+00:00",
+    727000.0
+   ],
+   [
+    "2026-12-22 06:00:00+00:00",
+    725000.0
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    726000.0
+   ],
+   [
+    "2026-12-23 01:00:00+00:00",
+    756000.0
+   ],
+   [
+    "2026-12-23 02:00:00+00:00",
+    747000.0
+   ],
+   [
+    "2026-12-23 03:00:00+00:00",
+    740000.0
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    738000.0
+   ],
+   [
+    "2026-12-23 05:00:00+00:00",
+    746000.0
+   ],
+   [
+    "2026-12-23 06:00:00+00:00",
+    745000.0
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    742000.0
+   ]
+  ],
+  "373220": [
+   [
+    "2026-12-10 01:00:00+00:00",
+    341500.0
+   ],
+   [
+    "2026-12-10 02:00:00+00:00",
+    340500.0
+   ],
+   [
+    "2026-12-10 03:00:00+00:00",
+    342500.0
+   ],
+   [
+    "2026-12-10 04:00:00+00:00",
+    341000.0
+   ],
+   [
+    "2026-12-10 05:00:00+00:00",
+    341500.0
+   ],
+   [
+    "2026-12-10 06:00:00+00:00",
+    341500.0
+   ],
+   [
+    "2026-12-10 06:30:00+00:00",
+    340000.0
+   ],
+   [
+    "2026-12-11 01:00:00+00:00",
+    341000.0
+   ],
+   [
+    "2026-12-11 02:00:00+00:00",
+    337500.0
+   ],
+   [
+    "2026-12-11 03:00:00+00:00",
+    339000.0
+   ],
+   [
+    "2026-12-11 04:00:00+00:00",
+    337000.0
+   ],
+   [
+    "2026-12-11 05:00:00+00:00",
+    334000.0
+   ],
+   [
+    "2026-12-11 06:00:00+00:00",
+    331500.0
+   ],
+   [
+    "2026-12-11 06:30:00+00:00",
+    330000.0
+   ],
+   [
+    "2026-12-14 01:00:00+00:00",
+    345000.0
+   ],
+   [
+    "2026-12-14 02:00:00+00:00",
+    345000.0
+   ],
+   [
+    "2026-12-14 03:00:00+00:00",
+    345500.0
+   ],
+   [
+    "2026-12-14 04:00:00+00:00",
+    346500.0
+   ],
+   [
+    "2026-12-14 05:00:00+00:00",
+    345000.0
+   ],
+   [
+    "2026-12-14 06:00:00+00:00",
+    345000.0
+   ],
+   [
+    "2026-12-14 06:30:00+00:00",
+    346000.0
+   ],
+   [
+    "2026-12-15 01:00:00+00:00",
+    344500.0
+   ],
+   [
+    "2026-12-15 02:00:00+00:00",
+    342500.0
+   ],
+   [
+    "2026-12-15 03:00:00+00:00",
+    344000.0
+   ],
+   [
+    "2026-12-15 04:00:00+00:00",
+    346500.0
+   ],
+   [
+    "2026-12-15 05:00:00+00:00",
+    346000.0
+   ],
+   [
+    "2026-12-15 06:00:00+00:00",
+    346500.0
+   ],
+   [
+    "2026-12-15 06:30:00+00:00",
+    348500.0
+   ],
+   [
+    "2026-12-16 01:00:00+00:00",
+    351000.0
+   ],
+   [
+    "2026-12-16 02:00:00+00:00",
+    360500.0
+   ],
+   [
+    "2026-12-16 03:00:00+00:00",
+    357000.0
+   ],
+   [
+    "2026-12-16 04:00:00+00:00",
+    359500.0
+   ],
+   [
+    "2026-12-16 05:00:00+00:00",
+    360000.0
+   ],
+   [
+    "2026-12-16 06:00:00+00:00",
+    358500.0
+   ],
+   [
+    "2026-12-16 06:30:00+00:00",
+    359500.0
+   ],
+   [
+    "2026-12-17 01:00:00+00:00",
+    361000.0
+   ],
+   [
+    "2026-12-17 02:00:00+00:00",
+    361500.0
+   ],
+   [
+    "2026-12-17 03:00:00+00:00",
+    357000.0
+   ],
+   [
+    "2026-12-17 04:00:00+00:00",
+    356500.0
+   ],
+   [
+    "2026-12-17 05:00:00+00:00",
+    356500.0
+   ],
+   [
+    "2026-12-17 06:00:00+00:00",
+    357000.0
+   ],
+   [
+    "2026-12-17 06:30:00+00:00",
+    358500.0
+   ],
+   [
+    "2026-12-18 01:00:00+00:00",
+    352500.0
+   ],
+   [
+    "2026-12-18 02:00:00+00:00",
+    353000.0
+   ],
+   [
+    "2026-12-18 03:00:00+00:00",
+    356000.0
+   ],
+   [
+    "2026-12-18 04:00:00+00:00",
+    353000.0
+   ],
+   [
+    "2026-12-18 05:00:00+00:00",
+    354500.0
+   ],
+   [
+    "2026-12-18 06:00:00+00:00",
+    352000.0
+   ],
+   [
+    "2026-12-18 06:30:00+00:00",
+    352500.0
+   ],
+   [
+    "2026-12-21 01:00:00+00:00",
+    356500.0
+   ],
+   [
+    "2026-12-21 02:00:00+00:00",
+    352500.0
+   ],
+   [
+    "2026-12-21 03:00:00+00:00",
+    354000.0
+   ],
+   [
+    "2026-12-21 04:00:00+00:00",
+    352500.0
+   ],
+   [
+    "2026-12-21 05:00:00+00:00",
+    353000.0
+   ],
+   [
+    "2026-12-21 06:00:00+00:00",
+    350500.0
+   ],
+   [
+    "2026-12-21 06:30:00+00:00",
+    352000.0
+   ],
+   [
+    "2026-12-22 01:00:00+00:00",
+    345500.0
+   ],
+   [
+    "2026-12-22 02:00:00+00:00",
+    347500.0
+   ],
+   [
+    "2026-12-22 03:00:00+00:00",
+    350500.0
+   ],
+   [
+    "2026-12-22 04:00:00+00:00",
+    350500.0
+   ],
+   [
+    "2026-12-22 05:00:00+00:00",
+    351500.0
+   ],
+   [
+    "2026-12-22 06:00:00+00:00",
+    350500.0
+   ],
+   [
+    "2026-12-22 06:30:00+00:00",
+    350500.0
+   ],
+   [
+    "2026-12-23 01:00:00+00:00",
+    351500.0
+   ],
+   [
+    "2026-12-23 02:00:00+00:00",
+    347000.0
+   ],
+   [
+    "2026-12-23 03:00:00+00:00",
+    348000.0
+   ],
+   [
+    "2026-12-23 04:00:00+00:00",
+    348000.0
+   ],
+   [
+    "2026-12-23 05:00:00+00:00",
+    350500.0
+   ],
+   [
+    "2026-12-23 06:00:00+00:00",
+    349750.0
+   ],
+   [
+    "2026-12-23 06:30:00+00:00",
+    349500.0
+   ]
+  ]
+ },
+ "base_model": {
+  "HKEX": {
+   "n": 10879,
+   "accuracy": 0.5028954867175291,
+   "accuracy_ci": [
+    0.4908075702938435,
+    0.51381681173817
+   ],
+   "ic": 0.015373486380275764,
+   "r2_vs_random_walk": -0.0028827254009420322,
+   "always_up_accuracy": 0.47348101847596286,
+   "from": "2025-08-06",
+   "to": "2026-12-23",
+   "coverage_80": 0.7921762589928057
+  },
+  "KRX": {
+   "n": 11016,
+   "accuracy": 0.5115286855482933,
+   "accuracy_ci": [
+    0.5008599240033178,
+    0.5224697968901215
+   ],
+   "ic": 0.025703495016325236,
+   "r2_vs_random_walk": -0.00043808445659476725,
+   "always_up_accuracy": 0.49963689179375453,
+   "from": "2025-08-04",
+   "to": "2026-12-23",
+   "coverage_80": 0.7912659902955448
+  }
+ },
+ "long_test": {
+  "from": "2026-08-26T11:12:36+00:00",
+  "days": 83,
+  "headlines": 2817,
+  "price_only": {
+   "n": 2067,
+   "accuracy": 0.4784712143202709,
+   "accuracy_ci": [
+    0.449652231990633,
+    0.5077298427262651
+   ],
+   "ic": -0.05364415368814556,
+   "r2_vs_random_walk": -0.00876445520310809,
+   "always_up_accuracy": 0.47218190614417027
+  },
+  "with_sentiment": {
+   "n": 2067,
+   "accuracy": 0.49443638122883404,
+   "accuracy_ci": [
+    0.46656966181520826,
+    0.5233521134349726
+   ],
+   "ic": -0.032573937286274404,
+   "r2_vs_random_walk": -0.00824373222432806,
+   "always_up_accuracy": 0.47218190614417027
+  },
+  "shift_test": {
+   "ic": 0.01885695377138219,
+   "p": 0.43373493975903615,
+   "p_floor": 0.012048192771084338,
+   "n": 2900,
+   "days": 83
+  },
+  "same_bar_ic": 0.02243338279866706,
+  "next_bar_ic": -0.0057720161739128785
+ },
+ "level_test": {
+  "touched": 505,
+  "held": 0.42178217821782177,
+  "control_touched": 2542,
+  "control_held": 0.4103068450039339
+ },
+ "live": []
+}
