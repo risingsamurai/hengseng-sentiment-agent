@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -9,7 +10,7 @@ from zoneinfo import ZoneInfo
 
 from apify_client import ApifyClient
 
-from ..config import APIFY_ACTORS, ASSETS, Asset, Budget, key
+from ..config import APIFY_ACTORS, ASSETS, RAW, Asset, Budget, key
 from .base import anon, rows, tickers_in
 
 log = logging.getLogger("hengseng")
@@ -22,6 +23,8 @@ def run_actor(name: str, run_input: dict, max_usd: float) -> tuple[list[dict], d
     if run is None:
         raise RuntimeError(f"{APIFY_ACTORS[name]} did not finish")
     items = list(client.dataset(run.default_dataset_id).iterate_items())
+    RAW.mkdir(parents=True, exist_ok=True)  # paid data is kept as received, so a parsing problem never means paying twice
+    (RAW / f"apify_{name}_{run.id}.json").write_text(json.dumps(items, ensure_ascii=False, default=str), encoding="utf8")
     info = {"actor": APIFY_ACTORS[name], "run_id": run.id, "status": str(run.status), "items": len(items), "input": run_input}
     log.info("%s: %s, %d items", info["actor"], info["status"], len(items))
     return items, info
@@ -33,7 +36,11 @@ def _time(v, tz: ZoneInfo) -> datetime | None:
     if isinstance(v, int | float) or str(v).isdigit():
         v = float(v)
         return datetime.fromtimestamp(v / 1000 if v > 1e11 else v, UTC)
-    t = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    try:
+        t = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except ValueError:
+        log.warning("unreadable time %r", v)
+        return None
     return t if t.tzinfo else t.replace(tzinfo=tz)
 
 
