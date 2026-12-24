@@ -76,16 +76,16 @@ EXCHANGES = {
 
 ASSETS = [
     Asset("0700", "0700.HK", "HKEX", "Tencent", "騰訊",
-          rf"(?:騰訊|腾讯)(?!財經|财经|新聞|新闻|網|网|科技訊|科技讯)|\bTencent\b|企鵝股|{_hk_code('0700')}", r"(?:騰訊|腾讯)\s*#?\s*(?:音樂|音乐)|Tencent Music", ("騰訊", "0700")),
+          rf"(?:騰訊|腾讯)(?!財經|财经|新聞|新闻|網|网|科技訊|科技讯)|\bTencent\b|企鵝股|{_hk_code('0700')}", r"(?:騰訊|腾讯)\s*#?\s*(?:音樂|音乐)|Tencent Music", ("騰訊",)),
     Asset("9988", "9988.HK", "HKEX", "Alibaba", "阿里巴巴",
           rf"阿里巴巴|(?<![默穆])阿里(?=系|雲|云|千|升|跌|涨|漲|挫|彈|弹|發|发|股|及|和|、|與|与|將|将|集|[A-Z\s,，:：(（]|$)|\bAlibaba\b|{_hk_code('9988')}|(?<!\d)9988(?!\d)",
-          r"阿里健康|阿里影業|阿里影业", ("阿里巴巴", "9988")),
+          r"阿里健康|阿里影業|阿里影业", ("阿里巴巴",)),
     Asset("1810", "1810.HK", "HKEX", "Xiaomi", "小米",
-          rf"小米(?!粥|椒|飯|饭)|\bXiaomi\b|{_hk_code('1810')}|(?<!\d)1810(?!\d)", "", ("小米", "1810")),
+          rf"小米(?!粥|椒|飯|饭)|\bXiaomi\b|{_hk_code('1810')}|(?<!\d)1810(?!\d)", "", ("小米",)),
     Asset("3690", "3690.HK", "HKEX", "Meituan", "美團",
-          rf"美團|美团|\bMeituan\b|{_hk_code('3690')}|(?<!\d)3690(?!\d)", "", ("美團", "3690")),
+          rf"美團|美团|\bMeituan\b|{_hk_code('3690')}|(?<!\d)3690(?!\d)", "", ("美團",)),
     Asset("1211", "1211.HK", "HKEX", "BYD", "比亞迪",
-          rf"比亞迪|比亚迪|\bBYD\b|{_hk_code('1211')}|(?<!\d)1211(?!\d)", r"比亞迪電子|比亚迪电子|BYD Electronic", ("比亞迪", "1211")),
+          rf"比亞迪|比亚迪|\bBYD\b|{_hk_code('1211')}|(?<!\d)1211(?!\d)", r"比亞迪電子|比亚迪电子|BYD Electronic", ("比亞迪",)),
     Asset("005930", "005930.KS", "KRX", "Samsung Electronics", "삼성전자",
           r"삼성전자(?!서비스|판매|로지텍)|삼전(?!동|역|도)|\d{1,2}\s?만\s?전자|005930|Samsung Electronics", "", ("삼성전자",), "전자"),
     Asset("000660", "000660.KS", "KRX", "SK hynix", "SK하이닉스",
@@ -123,7 +123,7 @@ class Budget:
     naver_posts_per_stock: int = int(_num("NAVER_POSTS_PER_STOCK", 180))
     naver_max_usd: float = _num("NAVER_MAX_USD", 2.4)
     lihkg_threads_per_keyword: int = int(_num("LIHKG_THREADS_PER_KEYWORD", 12))
-    lihkg_threads_opened: int = int(_num("LIHKG_THREADS_OPENED", 40))
-    lihkg_replies_per_thread: int = int(_num("LIHKG_REPLIES_PER_THREAD", 12))
+    lihkg_threads_opened: int = int(_num("LIHKG_THREADS_OPENED", 20))
+    lihkg_replies_per_thread: int = int(_num("LIHKG_REPLIES_PER_THREAD", 25))
     lihkg_max_usd: float = _num("LIHKG_MAX_USD", 2.1)
     exa_results_per_asset: int = int(_num("EXA_RESULTS_PER_ASSET", 10))

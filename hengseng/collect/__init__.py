@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -14,7 +15,7 @@ from . import aastocks, apify, exa, telegram
 from .base import frame
 
 log = logging.getLogger("hengseng")
-STORE = RAW / "posts.pkl"
+STORE, STATUS = RAW / "posts.pkl", RAW / "status.json"
 
 
 def collect(days: int = LOOKBACK_DAYS, only: set[str] | None = None) -> tuple[pd.DataFrame, dict]:
@@ -39,13 +40,22 @@ def collect(days: int = LOOKBACK_DAYS, only: set[str] | None = None) -> tuple[pd
             status[name] = {"state": "failed", "reason": f"{type(e).__name__}: {e}"[:300]}
             return frame([])
         df = frame(records)
-        status[name] = {"state": "ok", "rows": len(df), "runs": runs}
+        status[name] = {"state": "ok", "at": datetime.now(UTC).isoformat(), "rows": len(df), "runs": runs}
+        if any(r.get("incomplete") for r in runs):
+            status[name] |= {"state": "partial", "reason": "the site limited our requests, so many pages are missing"}
         return df
 
     names = [n for n in jobs if not only or n in only]
     with ThreadPoolExecutor(len(names)) as pool:
         new = pd.concat(list(pool.map(run, names)), ignore_index=True)
-    return merge(new), status
+    posts = merge(new)
+    STATUS.write_text(json.dumps(last_status() | status, ensure_ascii=False, indent=1, default=str), encoding="utf8")
+    return posts, last_status()
+
+
+def last_status() -> dict:
+    """The latest result for each source, so a run that refreshes only some of them still reports on all."""
+    return json.loads(STATUS.read_text(encoding="utf8")) if STATUS.exists() else {}
 
 
 def merge(new: pd.DataFrame) -> pd.DataFrame:

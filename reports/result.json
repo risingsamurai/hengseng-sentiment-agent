@@ -1,27 +1,101 @@
 {
- "created_at": "2026-12-24T09:13:16.060785+00:00",
+ "created_at": "2026-12-24T20:41:12.733748+00:00",
  "status": {
   "naver": {
-   "state": "skipped",
-   "reason": "APIFY_TOKEN is not set"
-  },
-  "lihkg": {
-   "state": "skipped",
-   "reason": "APIFY_TOKEN is not set"
-  },
-  "exa": {
-   "state": "skipped",
-   "reason": "EXA_API_KEY is not set"
+   "state": "ok",
+   "at": "2026-12-24T20:37:18.015492+00:00",
+   "rows": 877,
+   "runs": [
+    {
+     "actor": "hgservices/naver-stock-discussion-scraper",
+     "run_id": "cp8XzK6I5IfQfwMLF",
+     "status": "SUCCEEDED",
+     "items": 889,
+     "input": {
+      "stocks": [
+       "005930",
+       "000660",
+       "005380",
+       "012450",
+       "373220"
+      ],
+      "dateFrom": "2026-12-15",
+      "maxResults": 180
+     }
+    }
+   ]
   },
   "aastocks": {
    "state": "ok",
+   "at": "2026-12-24T20:41:20.808123+00:00",
    "rows": 245,
+   "runs": []
+  },
+  "exa": {
+   "state": "ok",
+   "at": "2026-12-24T20:41:24.499223+00:00",
+   "rows": 98,
    "runs": []
   },
   "telegram": {
    "state": "ok",
-   "rows": 493,
+   "at": "2026-12-24T20:43:35.237707+00:00",
+   "rows": 503,
    "runs": []
+  },
+  "lihkg": {
+   "state": "partial",
+   "at": "2026-12-24T20:44:46.639086+00:00",
+   "rows": 1,
+   "runs": [
+    {
+     "actor": "claude_code_reviewer/lihkg-scraper-en",
+     "run_id": "9wv8aADosQjVExo4k",
+     "status": "SUCCEEDED",
+     "items": 4,
+     "input": {
+      "mode": "search",
+      "keywords": [
+       "騰訊",
+       "0700",
+       "700",
+       "阿里巴巴",
+       "阿里",
+       "9988",
+       "小米",
+       "1810",
+       "美團",
+       "3690",
+       "比亞迪",
+       "BYD",
+       "1211",
+       "港股",
+       "恒指",
+       "科技股"
+      ],
+      "order": "desc_reply_time",
+      "dateFrom": "10d",
+      "maxItems": 12
+     },
+     "incomplete": true
+    },
+    {
+     "actor": "claude_code_reviewer/lihkg-scraper-en",
+     "run_id": "2tkHCoUO7Nh5QzIHJ",
+     "status": "SUCCEEDED",
+     "items": 0,
+     "input": {
+      "mode": "thread",
+      "threadIds": [
+       "4192941"
+      ],
+      "maxItems": 1,
+      "maxReplies": 25
+     },
+     "incomplete": true
+    }
+   ],
+   "reason": "the site limited our requests, so many pages are missing"
   }
  },
  "coverage": [
@@ -31,39 +105,69 @@
    "source": "aastocks",
    "posts": 95,
    "authors": 0,
-   "first": "2026-12-14T09:55:00.000Z",
-   "last": "2026-12-24T08:49:00.000Z",
-   "days_covered": 9.9646643519
+   "first": "2026-12-15T01:17:00.000Z",
+   "last": "2026-12-24T10:25:00.000Z",
+   "days_covered": 9.8086042397
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "0700",
+   "source": "exa",
+   "posts": 10,
+   "authors": 0,
+   "first": "2026-12-15T23:59:00.000Z",
+   "last": "2026-12-24T20:41:14.597Z",
+   "days_covered": 8.8627709064
   },
   {
    "exchange": "HKEX",
    "ticker": "0700",
    "source": "telegram",
-   "posts": 75,
+   "posts": 78,
    "authors": 5,
-   "first": "2026-12-14T11:03:23.000Z",
-   "last": "2026-12-24T08:45:14.000Z",
-   "days_covered": 9.9171759259
+   "first": "2026-12-15T05:59:52.000Z",
+   "last": "2026-12-24T13:35:08.000Z",
+   "days_covered": 9.6121690545
   },
   {
    "exchange": "HKEX",
    "ticker": "1211",
    "source": "aastocks",
-   "posts": 33,
+   "posts": 34,
    "authors": 0,
    "first": "2026-12-15T03:34:00.000Z",
-   "last": "2026-12-24T03:01:00.000Z",
-   "days_covered": 9.2292476852
+   "last": "2026-12-24T11:23:00.000Z",
+   "days_covered": 9.7134653508
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "1211",
+   "source": "exa",
+   "posts": 10,
+   "authors": 0,
+   "first": "2026-12-15T23:59:00.000Z",
+   "last": "2026-12-24T20:41:18.963Z",
+   "days_covered": 8.8627709064
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "1211",
+   "source": "lihkg",
+   "posts": 1,
+   "authors": 1,
+   "first": "2026-12-17T11:29:47.000Z",
+   "last": "2026-12-17T11:29:47.000Z",
+   "days_covered": 7.3830602582
   },
   {
    "exchange": "HKEX",
    "ticker": "1211",
    "source": "telegram",
-   "posts": 22,
+   "posts": 23,
    "authors": 5,
-   "first": "2026-12-14T16:46:50.000Z",
-   "last": "2026-12-24T07:01:07.000Z",
-   "days_covered": 9.6786689815
+   "first": "2026-12-14T21:01:36.000Z",
+   "last": "2026-12-24T16:20:04.000Z",
+   "days_covered": 9.9859653508
   },
   {
    "exchange": "HKEX",
@@ -71,29 +175,49 @@
    "source": "aastocks",
    "posts": 28,
    "authors": 0,
-   "first": "2026-12-14T10:25:00.000Z",
-   "last": "2026-12-24T07:56:00.000Z",
-   "days_covered": 9.9438310185
+   "first": "2026-12-15T05:13:00.000Z",
+   "last": "2026-12-24T10:25:00.000Z",
+   "days_covered": 9.6447153508
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "1810",
+   "source": "exa",
+   "posts": 10,
+   "authors": 0,
+   "first": "2026-12-15T02:34:04.000Z",
+   "last": "2026-12-24T20:41:16.939Z",
+   "days_covered": 9.7550857212
   },
   {
    "exchange": "HKEX",
    "ticker": "1810",
    "source": "telegram",
-   "posts": 13,
+   "posts": 16,
    "authors": 4,
    "first": "2026-12-14T21:01:36.000Z",
-   "last": "2026-12-24T07:01:07.000Z",
-   "days_covered": 9.5017476852
+   "last": "2026-12-24T16:20:04.000Z",
+   "days_covered": 9.9859653508
   },
   {
    "exchange": "HKEX",
    "ticker": "3690",
    "source": "aastocks",
-   "posts": 23,
+   "posts": 22,
    "authors": 0,
-   "first": "2026-12-14T13:13:00.000Z",
+   "first": "2026-12-15T01:17:00.000Z",
    "last": "2026-12-24T04:26:00.000Z",
-   "days_covered": 9.8271643519
+   "days_covered": 9.8086042397
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "3690",
+   "source": "exa",
+   "posts": 10,
+   "authors": 0,
+   "first": "2026-12-21T23:59:00.000Z",
+   "last": "2026-12-24T20:41:17.976Z",
+   "days_covered": 2.8627709064
   },
   {
    "exchange": "HKEX",
@@ -101,9 +225,9 @@
    "source": "telegram",
    "posts": 21,
    "authors": 4,
-   "first": "2026-12-14T11:22:48.000Z",
-   "last": "2026-12-23T08:15:21.000Z",
-   "days_covered": 9.9036921296
+   "first": "2026-12-14T21:01:36.000Z",
+   "last": "2026-12-24T10:43:15.000Z",
+   "days_covered": 9.9859653508
   },
   {
    "exchange": "HKEX",
@@ -113,17 +237,47 @@
    "authors": 0,
    "first": "2026-12-14T23:08:00.000Z",
    "last": "2026-12-24T04:26:00.000Z",
-   "days_covered": 9.4139699074
+   "days_covered": 9.898187573
+  },
+  {
+   "exchange": "HKEX",
+   "ticker": "9988",
+   "source": "exa",
+   "posts": 10,
+   "authors": 0,
+   "first": "2026-12-15T23:59:00.000Z",
+   "last": "2026-12-24T20:41:15.716Z",
+   "days_covered": 8.8627709064
   },
   {
    "exchange": "HKEX",
    "ticker": "9988",
    "source": "telegram",
-   "posts": 48,
+   "posts": 55,
    "authors": 5,
    "first": "2026-12-14T21:01:36.000Z",
-   "last": "2026-12-23T07:58:31.000Z",
-   "days_covered": 9.5017476852
+   "last": "2026-12-24T18:03:13.000Z",
+   "days_covered": 9.9859653508
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "000660",
+   "source": "exa",
+   "posts": 9,
+   "authors": 0,
+   "first": "2026-12-17T22:01:32.000Z",
+   "last": "2026-12-24T08:48:02.000Z",
+   "days_covered": 6.9443449805
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "000660",
+   "source": "naver",
+   "posts": 174,
+   "authors": 126,
+   "first": "2026-12-24T11:36:52.000Z",
+   "last": "2026-12-24T20:32:05.000Z",
+   "days_covered": 0.3781412767
   },
   {
    "exchange": "KRX",
@@ -133,7 +287,27 @@
    "authors": 10,
    "first": "2026-12-14T20:57:53.000Z",
    "last": "2026-12-24T09:03:20.000Z",
-   "days_covered": 9.5043287037
+   "days_covered": 9.9885463693
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "005380",
+   "source": "exa",
+   "posts": 10,
+   "authors": 0,
+   "first": "2026-12-15T23:12:00.000Z",
+   "last": "2026-12-24T01:15:00.000Z",
+   "days_covered": 8.8954097953
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "005380",
+   "source": "naver",
+   "posts": 180,
+   "authors": 118,
+   "first": "2026-12-24T01:53:45.000Z",
+   "last": "2026-12-24T18:15:27.000Z",
+   "days_covered": 0.7830834064
   },
   {
    "exchange": "KRX",
@@ -143,27 +317,87 @@
    "authors": 8,
    "first": "2026-12-14T22:36:26.000Z",
    "last": "2026-12-24T07:34:09.000Z",
-   "days_covered": 9.4358912037
+   "days_covered": 9.9201088693
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "005930",
+   "source": "exa",
+   "posts": 10,
+   "authors": 0,
+   "first": "2026-12-17T22:01:32.000Z",
+   "last": "2026-12-24T20:41:20.054Z",
+   "days_covered": 6.9443449805
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "005930",
+   "source": "naver",
+   "posts": 177,
+   "authors": 115,
+   "first": "2026-12-24T12:23:38.000Z",
+   "last": "2026-12-24T20:35:07.000Z",
+   "days_covered": 0.3456644249
   },
   {
    "exchange": "KRX",
    "ticker": "005930",
    "source": "telegram",
-   "posts": 142,
+   "posts": 140,
    "authors": 12,
-   "first": "2026-12-14T12:02:01.000Z",
+   "first": "2026-12-14T22:46:18.000Z",
    "last": "2026-12-24T06:41:11.000Z",
-   "days_covered": 9.8764583333
+   "days_covered": 9.9132570175
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "012450",
+   "source": "exa",
+   "posts": 10,
+   "authors": 0,
+   "first": "2026-12-20T23:59:00.000Z",
+   "last": "2026-12-24T20:41:23.406Z",
+   "days_covered": 3.8627709064
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "012450",
+   "source": "naver",
+   "posts": 178,
+   "authors": 105,
+   "first": "2026-12-17T02:38:57.000Z",
+   "last": "2026-12-24T10:39:20.000Z",
+   "days_covered": 7.7516945175
   },
   {
    "exchange": "KRX",
    "ticker": "012450",
    "source": "telegram",
-   "posts": 45,
+   "posts": 46,
    "authors": 4,
    "first": "2026-12-14T23:31:38.000Z",
-   "last": "2026-12-24T09:04:07.000Z",
-   "days_covered": 9.3975578704
+   "last": "2026-12-24T11:14:31.000Z",
+   "days_covered": 9.881775536
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "373220",
+   "source": "exa",
+   "posts": 9,
+   "authors": 0,
+   "first": "2026-12-18T03:58:00.000Z",
+   "last": "2026-12-23T01:39:19.000Z",
+   "days_covered": 6.6967986842
+  },
+  {
+   "exchange": "KRX",
+   "ticker": "373220",
+   "source": "naver",
+   "posts": 167,
+   "authors": 107,
+   "first": "2026-12-14T22:47:10.000Z",
+   "last": "2026-12-24T19:08:16.000Z",
+   "days_covered": 9.9126551656
   },
   {
    "exchange": "KRX",
@@ -173,7 +407,7 @@
    "authors": 3,
    "first": "2026-12-15T22:54:01.000Z",
    "last": "2026-12-23T22:33:36.000Z",
-   "days_covered": 8.4236805556
+   "days_covered": 8.9078982212
   }
  ],
  "text_model": {
@@ -184,102 +418,98 @@
    "majority_accuracy": 0.5927076859332919
   },
   "chinese": {
-   "n": 884,
-   "n_test": 221,
-   "spearman": 0.4695043127586954,
-   "p": 1.624657827084976e-13,
-   "rules_only_spearman": -0.052300062645435706,
-   "direction_accuracy_on_clear_votes": 0.7692307692307693,
-   "n_clear": 104,
+   "n": 891,
+   "n_test": 223,
+   "spearman": 0.483503899271593,
+   "p": 1.81968303850984e-14,
+   "rules_only_spearman": -0.026762320318591663,
+   "direction_accuracy_on_clear_votes": 0.7647058823529411,
+   "n_clear": 102,
    "crowd_bull_share": 0.65
   }
  },
  "summary": {
   "0700": {
-   "sentiment": 0.20644846120036714,
+   "sentiment": 0.19982369670234973,
    "direction": "Bullish",
-   "mentions": 75,
-   "news": 95,
+   "mentions": 78,
+   "news": 97,
    "mentions_24h": 33,
    "by_source": {
     "aastocks": 95,
-    "telegram": 75
+    "exa": 2,
+    "telegram": 78
    },
-   "bull_share": 0.7452229299363057,
-   "bear_share": 0.11464968152866242,
-   "vote_bull_share": 0.7015220399288397,
-   "votes": 5059,
+   "bull_share": 0.7530864197530864,
+   "bear_share": 0.10493827160493827,
+   "vote_bull_share": 0.702724199642076,
+   "votes": 5029,
    "position": null,
    "daily": [
     {
-     "day": "2026-12-14",
-     "n": 4,
-     "sentiment": 0.24444445867498918
-    },
-    {
      "day": "2026-12-15",
-     "n": 17,
-     "sentiment": 0.1235566131545436
+     "n": 18,
+     "sentiment": 0.13833330955509812
     },
     {
      "day": "2026-12-16",
      "n": 14,
-     "sentiment": 0.11633337976130993
+     "sentiment": 0.11647860683281533
     },
     {
      "day": "2026-12-17",
-     "n": 15,
-     "sentiment": 0.21124601259228637
+     "n": 16,
+     "sentiment": 0.2011671154624955
     },
     {
      "day": "2026-12-18",
      "n": 10,
-     "sentiment": 0.14782011257535582
+     "sentiment": 0.14632010870248785
     },
     {
      "day": "2026-12-20",
      "n": 1,
-     "sentiment": 0.223024391900183
+     "sentiment": 0.22091980611137427
     },
     {
      "day": "2026-12-21",
      "n": 18,
-     "sentiment": 0.19983978171283626
+     "sentiment": 0.19949103335751447
     },
     {
      "day": "2026-12-22",
      "n": 20,
-     "sentiment": 0.16834396079833974
+     "sentiment": 0.16702312084907786
     },
     {
      "day": "2026-12-23",
-     "n": 34,
-     "sentiment": 0.18275336169958764
+     "n": 35,
+     "sentiment": 0.18481005338029022
     },
     {
      "day": "2026-12-24",
-     "n": 24,
-     "sentiment": 0.24916074972480887
+     "n": 30,
+     "sentiment": 0.23014131856380654
     }
    ],
    "examples": [
     {
      "text": "腾讯龙虾今日起停运",
-     "sentiment": 0.46554930509791126,
+     "sentiment": 0.4623416471328542,
      "source": "telegram",
      "url": "https://t.me/jin10light/252618",
      "ts": "2026-12-24T03:25:39+00:00"
     },
     {
      "text": "腾讯云： 随着模型版本升级与迭代，大模型服务平台 TokenHub",
-     "sentiment": 0.5765896336971603,
+     "sentiment": 0.5763683461659749,
      "source": "telegram",
      "url": "https://t.me/jin10data/1521382",
      "ts": "2026-12-21T09:58:16+00:00"
     },
     {
      "text": "腾讯发布混元生图模型Hy Image 3.5：原生直出透明底图，改图可直接画框圈选",
-     "sentiment": 0.3886506861306962,
+     "sentiment": 0.3898345066736306,
      "source": "telegram",
      "url": "https://t.me/jin10light/250956",
      "ts": "2026-12-17T03:53:50+00:00"
@@ -287,95 +517,96 @@
    ]
   },
   "9988": {
-   "sentiment": 0.1980654066187696,
+   "sentiment": 0.21123115234922255,
    "direction": "Bullish",
-   "mentions": 48,
-   "news": 78,
-   "mentions_24h": 7,
+   "mentions": 55,
+   "news": 86,
+   "mentions_24h": 13,
    "by_source": {
     "aastocks": 78,
-    "telegram": 48
+    "exa": 8,
+    "telegram": 55
    },
-   "bull_share": 0.6949152542372882,
-   "bear_share": 0.1271186440677966,
-   "vote_bull_share": 0.7221249270286048,
-   "votes": 5139,
+   "bull_share": 0.7196969696969697,
+   "bear_share": 0.12878787878787878,
+   "vote_bull_share": 0.7216653816499614,
+   "votes": 5188,
    "position": null,
    "daily": [
     {
      "day": "2026-12-14",
      "n": 3,
-     "sentiment": 0.194067538183285
+     "sentiment": 0.19304077376899068
     },
     {
      "day": "2026-12-15",
-     "n": 19,
-     "sentiment": 0.11577893366268716
+     "n": 21,
+     "sentiment": 0.13858644257608554
     },
     {
      "day": "2026-12-16",
-     "n": 14,
-     "sentiment": 0.08519351184369986
+     "n": 16,
+     "sentiment": 0.039360011499189565
     },
     {
      "day": "2026-12-17",
      "n": 19,
-     "sentiment": 0.3312805979313607
+     "sentiment": 0.33217006089104956
     },
     {
      "day": "2026-12-18",
-     "n": 7,
-     "sentiment": 0.2083090527782505
+     "n": 8,
+     "sentiment": 0.22374939671091626
     },
     {
      "day": "2026-12-19",
      "n": 1,
-     "sentiment": 0.2885775134192399
+     "sentiment": 0.2884928929377744
     },
     {
      "day": "2026-12-20",
      "n": 1,
-     "sentiment": 0.054435322963241495
+     "sentiment": 0.053524000284121666
     },
     {
      "day": "2026-12-21",
-     "n": 11,
-     "sentiment": 0.2252209901817924
+     "n": 12,
+     "sentiment": 0.24767957393691942
     },
     {
      "day": "2026-12-22",
      "n": 18,
-     "sentiment": 0.1790652585893072
+     "sentiment": 0.1795713034949911
     },
     {
      "day": "2026-12-23",
-     "n": 20,
-     "sentiment": 0.19797292402288916
+     "n": 22,
+     "sentiment": 0.21652621078570145
     },
     {
      "day": "2026-12-24",
-     "n": 5,
-     "sentiment": 0.19605935948057068
+     "n": 11,
+     "sentiment": 0.2743348424635209
     }
    ],
    "examples": [
     {
      "text": "【HappyWan上线一周， #阿里 MaaS ARR #突破 300亿元】\n#阿里巴巴 MaaS ARR（ #AI 模型与应用服务年化经常性收入）已突破300亿元，提前3个月完成本财年目标（至2027年3月底）",
-     "sentiment": 0.47264106510125875,
+     "sentiment": 0.4773218956419059,
      "source": "telegram",
      "url": "https://t.me/FinanceNewsDaily/497960",
      "ts": "2026-12-17T06:15:08+00:00"
     },
     {
      "text": "并接入阿里巴巴千问大模型",
-     "sentiment": 0.3583694923232023,
+     "sentiment": 0.35815745971231516,
      "source": "telegram",
      "url": "https://t.me/xhqcankao/33738",
      "ts": "2026-12-15T01:25:21+00:00"
     },
     {
      "text": "阿里云HappyWan上线原生4K和HDR直出，仅限Prime版，API每秒最高3.8元",
-     "sentiment": 0.4383061253122263,
+     "sentiment": 0.43839056600168563,
      "source": "telegram",
      "url": "https://t.me/jin10light/251059",
      "ts": "2026-12-17T10:04:48+00:00"
@@ -383,267 +614,276 @@
    ]
   },
   "1810": {
-   "sentiment": 0.09083453122750153,
+   "sentiment": 0.1081941154360149,
    "direction": "Bullish",
-   "mentions": 13,
-   "news": 28,
-   "mentions_24h": 12,
+   "mentions": 16,
+   "news": 31,
+   "mentions_24h": 13,
    "by_source": {
     "aastocks": 28,
-    "telegram": 13
+    "exa": 3,
+    "telegram": 16
    },
-   "bull_share": 0.5526315789473685,
-   "bear_share": 0.15789473684210525,
-   "vote_bull_share": 0.736896197327852,
+   "bull_share": 0.5581395348837209,
+   "bear_share": 0.18604651162790697,
+   "vote_bull_share": 0.7410071942446043,
    "votes": 1946,
    "position": null,
    "daily": [
     {
      "day": "2026-12-14",
-     "n": 2,
-     "sentiment": 0.3551308836032462
+     "n": 1,
+     "sentiment": 0.43244398746104934
     },
     {
      "day": "2026-12-15",
-     "n": 5,
-     "sentiment": 0.02813513576256508
+     "n": 7,
+     "sentiment": 0.015993596497485763
     },
     {
      "day": "2026-12-16",
      "n": 7,
-     "sentiment": 0.128481997956131
+     "sentiment": 0.13062367590212431
     },
     {
      "day": "2026-12-17",
      "n": 3,
-     "sentiment": 0.09080763524146364
+     "sentiment": 0.0909269545451837
     },
     {
      "day": "2026-12-18",
      "n": 2,
-     "sentiment": 0.3058885477512571
+     "sentiment": 0.29989908976064017
+    },
+    {
+     "day": "2026-12-19",
+     "n": 1,
+     "sentiment": -0.17261258345354452
     },
     {
      "day": "2026-12-21",
      "n": 1,
-     "sentiment": 0.22534458439111843
+     "sentiment": 0.22830967621529907
     },
     {
      "day": "2026-12-22",
      "n": 1,
-     "sentiment": -0.14671858654831368
+     "sentiment": -0.15470344699201524
     },
     {
      "day": "2026-12-23",
      "n": 10,
-     "sentiment": 0.11951233224099556
+     "sentiment": 0.12195432960529182
     },
     {
      "day": "2026-12-24",
-     "n": 7,
-     "sentiment": 0.07996032360959918
+     "n": 10,
+     "sentiment": 0.1347092470887988
     }
    ],
    "examples": [
     {
      "text": "#小米 汽车，极狐汽车",
-     "sentiment": 0.3795892244556315,
+     "sentiment": 0.378654451501238,
      "source": "telegram",
      "url": "https://t.me/FinanceNewsDaily/498354",
      "ts": "2026-12-23T00:30:21+00:00"
     },
     {
      "text": "传雷军亲自出马为小米MiMo对外募资，旗舰模型MiMo V3已延期",
-     "sentiment": 0.22534458439111843,
+     "sentiment": 0.22830967621529907,
      "source": "telegram",
      "url": "https://t.me/jin10light/251763",
      "ts": "2026-12-21T03:12:49+00:00"
     },
     {
-     "text": "Michael Burry形容港股「血流成河」建議逢低買入",
-     "sentiment": 0.31948044768882455,
-     "source": "aastocks",
-     "url": "http://www.aastocks.com/tc/stocks/analysis/stock-aafn-con/01810/AAFN/NOW.1559697/hk-stock-news",
-     "ts": "2026-12-15T07:46:00+00:00"
+     "text": "小米7.79亿港元“抄底”中创新航，锁定核心电池供应商",
+     "sentiment": 0.35633748414740374,
+     "source": "telegram",
+     "url": "https://t.me/golden_wind_news/596949",
+     "ts": "2026-12-24T13:32:07+00:00"
     }
    ]
   },
   "3690": {
-   "sentiment": 0.1744521919641075,
+   "sentiment": 0.17689990524028307,
    "direction": "Bullish",
    "mentions": 21,
-   "news": 23,
-   "mentions_24h": 2,
+   "news": 28,
+   "mentions_24h": 4,
    "by_source": {
-    "aastocks": 23,
+    "aastocks": 22,
+    "exa": 6,
     "telegram": 21
    },
-   "bull_share": 0.6829268292682927,
-   "bear_share": 0.14634146341463414,
-   "vote_bull_share": 0.7094972067039106,
-   "votes": 1432,
+   "bull_share": 0.717391304347826,
+   "bear_share": 0.13043478260869565,
+   "vote_bull_share": 0.7108183079056866,
+   "votes": 1442,
    "position": null,
    "daily": [
     {
      "day": "2026-12-14",
-     "n": 3,
-     "sentiment": 0.12562288115966572
+     "n": 1,
+     "sentiment": -0.15470344699201524
     },
     {
      "day": "2026-12-15",
      "n": 9,
-     "sentiment": 0.17177401896226574
+     "sentiment": 0.16399899261025436
     },
     {
      "day": "2026-12-16",
      "n": 4,
-     "sentiment": -0.13603769126202314
+     "sentiment": -0.13604266096486214
     },
     {
      "day": "2026-12-18",
      "n": 3,
-     "sentiment": -0.09272345974947188
+     "sentiment": -0.10741056645156277
     },
     {
      "day": "2026-12-19",
      "n": 1,
-     "sentiment": 0.29456276580453855
+     "sentiment": 0.29201378873196565
     },
     {
      "day": "2026-12-21",
-     "n": 4,
-     "sentiment": 0.22248176210596068
+     "n": 6,
+     "sentiment": 0.25914843707283014
     },
     {
      "day": "2026-12-22",
-     "n": 2,
-     "sentiment": 0.10306486347456033
+     "n": 4,
+     "sentiment": 0.22277938767853414
     },
     {
      "day": "2026-12-23",
-     "n": 13,
-     "sentiment": 0.2693622702397059
+     "n": 15,
+     "sentiment": 0.3111291136486719
     },
     {
      "day": "2026-12-24",
-     "n": 2,
-     "sentiment": 0.23003694815471193
+     "n": 3,
+     "sentiment": 0.19702615410773347
     }
    ],
    "examples": [
     {
      "text": "美团重做独立App「小美」：直连20余项生活业务，推500元封顶AI钱包自动扣款",
-     "sentiment": 0.331654341770785,
+     "sentiment": 0.3295633038078061,
      "source": "telegram",
      "url": "https://t.me/jin10light/251833",
      "ts": "2026-12-21T07:47:48+00:00"
     },
     {
-     "text": "美团AI浏览器Tabbit 2.0定名「页问」，塞进Codex CLI让AI直接干本地活",
-     "sentiment": 0.3104423266688808,
-     "source": "telegram",
-     "url": "https://t.me/jin10light/250058",
-     "ts": "2026-12-14T11:22:48+00:00"
-    },
-    {
      "text": "美团重启Flash系列推出LongCat-2.6-Flash-Preview：支持100万上下文与图文视频输入",
-     "sentiment": 0.29456276580453855,
+     "sentiment": 0.29201378873196565,
      "source": "telegram",
      "url": "https://t.me/jin10light/251559",
      "ts": "2026-12-19T04:52:50+00:00"
+    },
+    {
+     "text": "Binance将上线快手、美团和两倍做多英伟达ETF代币化证券",
+     "sentiment": 0.2620410822503666,
+     "source": "telegram",
+     "url": "https://t.me/jin10light/252149",
+     "ts": "2026-12-22T11:36:51+00:00"
     }
    ]
   },
   "1211": {
-   "sentiment": 0.18202354331145257,
+   "sentiment": 0.17815893782915912,
    "direction": "Bullish",
-   "mentions": 22,
-   "news": 33,
-   "mentions_24h": 4,
+   "mentions": 24,
+   "news": 41,
+   "mentions_24h": 7,
    "by_source": {
-    "aastocks": 33,
-    "telegram": 22
+    "aastocks": 34,
+    "exa": 7,
+    "lihkg": 1,
+    "telegram": 23
    },
-   "bull_share": 0.6538461538461539,
-   "bear_share": 0.17307692307692307,
-   "vote_bull_share": 0.711453744493392,
-   "votes": 1362,
+   "bull_share": 0.6612903225806451,
+   "bear_share": 0.1774193548387097,
+   "vote_bull_share": 0.7081513828238719,
+   "votes": 1374,
    "position": null,
    "daily": [
     {
      "day": "2026-12-14",
-     "n": 2,
-     "sentiment": 0.344409694882499
+     "n": 1,
+     "sentiment": 0.43244398746104934
     },
     {
      "day": "2026-12-15",
-     "n": 15,
-     "sentiment": 0.14904605449164424
+     "n": 19,
+     "sentiment": 0.16204550524532002
     },
     {
      "day": "2026-12-16",
-     "n": 13,
-     "sentiment": 0.04891419576266957
+     "n": 16,
+     "sentiment": 0.014670499443131126
     },
     {
      "day": "2026-12-17",
-     "n": 2,
-     "sentiment": -0.1463170348603411
+     "n": 3,
+     "sentiment": -0.0171404883627498
     },
     {
      "day": "2026-12-18",
      "n": 2,
-     "sentiment": 0.252171849954305
+     "sentiment": 0.252225941353942
     },
     {
      "day": "2026-12-19",
      "n": 1,
-     "sentiment": 0.15447037806910513
+     "sentiment": 0.14928740701027313
     },
     {
      "day": "2026-12-20",
      "n": 1,
-     "sentiment": 0.11625697271166725
+     "sentiment": 0.11146151866725983
     },
     {
      "day": "2026-12-21",
      "n": 3,
-     "sentiment": 0.36571831150291034
+     "sentiment": 0.36362983334009286
     },
     {
      "day": "2026-12-22",
      "n": 4,
-     "sentiment": 0.2908178573371346
+     "sentiment": 0.2844231032962833
     },
     {
      "day": "2026-12-23",
      "n": 6,
-     "sentiment": 0.13129061396402428
+     "sentiment": 0.1307449521138557
     },
     {
      "day": "2026-12-24",
-     "n": 3,
-     "sentiment": 0.15624217206462568
+     "n": 6,
+     "sentiment": 0.17508608248151378
     }
    ],
    "examples": [
     {
      "text": "5. 比亚迪在英国起诉捷豹路虎，请求宣告卫士相关外观设计权无效",
-     "sentiment": 0.35559826111757525,
+     "sentiment": 0.350324691976925,
      "source": "telegram",
      "url": "https://t.me/jin10light/250662",
      "ts": "2026-12-16T06:57:51+00:00"
     },
     {
      "text": "8. 比亚迪首次将兆瓦级闪充引入英国，计划联合当地运营商建设约300座充电站",
-     "sentiment": 0.3162547508805862,
+     "sentiment": 0.3132313097790976,
      "source": "telegram",
      "url": "https://t.me/jin10light/250336",
      "ts": "2026-12-15T06:56:49+00:00"
     },
     {
      "text": "比亚迪汽车工业合计持有的深圳市迪滴新能源汽车科技有限公司100%股权事项",
-     "sentiment": 0.36944115242482056,
+     "sentiment": 0.3672146884195634,
      "source": "telegram",
      "url": "https://t.me/jin10data/1522308",
      "ts": "2026-12-22T09:38:27+00:00"
@@ -651,24 +891,37 @@
    ]
   },
   "005930": {
-   "sentiment": 0.1136895683707525,
-   "direction": "Bullish",
-   "mentions": 142,
-   "news": 0,
-   "mentions_24h": 9,
+   "sentiment": 0.03392159414336052,
+   "direction": "Neutral",
+   "mentions": 317,
+   "news": 9,
+   "mentions_24h": 185,
    "by_source": {
-    "telegram": 142
+    "exa": 9,
+    "naver": 177,
+    "telegram": 140
    },
-   "bull_share": 0.4098360655737705,
-   "bear_share": 0.14754098360655737,
+   "bull_share": 0.3300653594771242,
+   "bear_share": 0.24836601307189543,
    "vote_bull_share": null,
    "votes": 0,
-   "position": null,
+   "position": {
+    "label": "Buying",
+    "net_long": 0.5714285714285714,
+    "n": 14,
+    "of": 177,
+    "share": {
+     "buying": 0.35714285714285715,
+     "holding": 0.21428571428571427,
+     "trapped": 0.21428571428571427,
+     "sold": 0.21428571428571427
+    }
+   },
    "daily": [
     {
      "day": "2026-12-14",
-     "n": 8,
-     "sentiment": -0.028574585806562185
+     "n": 6,
+     "sentiment": -0.06713613331060213
     },
     {
      "day": "2026-12-15",
@@ -682,13 +935,13 @@
     },
     {
      "day": "2026-12-17",
-     "n": 10,
-     "sentiment": 0.03918219859425221
+     "n": 11,
+     "sentiment": 0.022946490603330684
     },
     {
      "day": "2026-12-18",
-     "n": 8,
-     "sentiment": 0.08541137426188908
+     "n": 9,
+     "sentiment": 0.043815591403892414
     },
     {
      "day": "2026-12-19",
@@ -702,23 +955,23 @@
     },
     {
      "day": "2026-12-21",
-     "n": 12,
-     "sentiment": 0.10393741244444343
+     "n": 14,
+     "sentiment": 0.025095885948659552
     },
     {
      "day": "2026-12-22",
-     "n": 9,
-     "sentiment": 0.07759796481962958
+     "n": 12,
+     "sentiment": 0.1289845186264078
     },
     {
      "day": "2026-12-23",
-     "n": 20,
-     "sentiment": 0.19314639763278202
+     "n": 22,
+     "sentiment": 0.16112314449539167
     },
     {
      "day": "2026-12-24",
-     "n": 4,
-     "sentiment": 0.10470409160240338
+     "n": 181,
+     "sentiment": -0.0007272849903869317
     }
    ],
    "examples": [
@@ -746,19 +999,33 @@
    ]
   },
   "000660": {
-   "sentiment": 0.1468537323926225,
-   "direction": "Bullish",
-   "mentions": 79,
-   "news": 0,
-   "mentions_24h": 13,
+   "sentiment": 0.0277864715275082,
+   "direction": "Neutral",
+   "mentions": 253,
+   "news": 9,
+   "mentions_24h": 188,
    "by_source": {
+    "exa": 9,
+    "naver": 174,
     "telegram": 79
    },
-   "bull_share": 0.391304347826087,
-   "bear_share": 0.13043478260869565,
+   "bull_share": 0.2589641434262948,
+   "bear_share": 0.22709163346613545,
    "vote_bull_share": null,
    "votes": 0,
-   "position": null,
+   "position": {
+    "label": "Buying",
+    "net_long": 0.5238095238095237,
+    "n": 21,
+    "of": 174,
+    "share": {
+     "buying": 0.2857142857142857,
+     "holding": 0.23809523809523808,
+     "trapped": 0.23809523809523808,
+     "short": 0.19047619047619047,
+     "sold": 0.047619047619047616
+    }
+   },
    "daily": [
     {
      "day": "2026-12-14",
@@ -777,13 +1044,13 @@
     },
     {
      "day": "2026-12-17",
-     "n": 10,
-     "sentiment": 0.04650906482068244
+     "n": 11,
+     "sentiment": 0.029607278081903634
     },
     {
      "day": "2026-12-18",
-     "n": 2,
-     "sentiment": 0.19898143484423503
+     "n": 5,
+     "sentiment": -0.09004083918172023
     },
     {
      "day": "2026-12-19",
@@ -792,8 +1059,8 @@
     },
     {
      "day": "2026-12-20",
-     "n": 8,
-     "sentiment": -0.00811756031060502
+     "n": 10,
+     "sentiment": -0.10531283768923501
     },
     {
      "day": "2026-12-21",
@@ -802,18 +1069,18 @@
     },
     {
      "day": "2026-12-22",
-     "n": 3,
-     "sentiment": 0.21460049505516732
+     "n": 4,
+     "sentiment": 0.07141757093623753
     },
     {
      "day": "2026-12-23",
-     "n": 12,
-     "sentiment": 0.2878157171674017
+     "n": 13,
+     "sentiment": 0.26650260243080415
     },
     {
      "day": "2026-12-24",
-     "n": 5,
-     "sentiment": 0.12590154498599404
+     "n": 179,
+     "sentiment": -0.0034067288463073176
     }
    ],
    "examples": [
@@ -841,19 +1108,40 @@
    ]
   },
   "005380": {
-   "sentiment": 0.12837650359001135,
-   "direction": "Bullish",
-   "mentions": 64,
-   "news": 0,
-   "mentions_24h": 5,
+   "sentiment": 0.025338975771461318,
+   "direction": "Neutral",
+   "mentions": 244,
+   "news": 10,
+   "mentions_24h": 188,
    "by_source": {
+    "exa": 10,
+    "naver": 180,
     "telegram": 64
    },
-   "bull_share": 0.5686274509803921,
-   "bear_share": 0.09803921568627451,
+   "bull_share": 0.37916666666666665,
+   "bear_share": 0.2375,
    "vote_bull_share": null,
    "votes": 0,
-   "position": null,
+   "position": {
+    "label": "Long and stuck",
+    "net_long": 0.6923076923076923,
+    "n": 26,
+    "of": 180,
+    "share": {
+     "trapped": 0.34615384615384615,
+     "buying": 0.2692307692307692,
+     "holding": 0.23076923076923078,
+     "sold": 0.15384615384615385
+    },
+    "holders": {
+     "n": 15,
+     "sentiment": 0.015306289129576479
+    },
+    "others": {
+     "n": 165,
+     "sentiment": 0.006437632889345649
+    }
+   },
    "daily": [
     {
      "day": "2026-12-14",
@@ -862,13 +1150,13 @@
     },
     {
      "day": "2026-12-15",
-     "n": 6,
-     "sentiment": 0.11188301416924042
+     "n": 7,
+     "sentiment": 0.13943359057376561
     },
     {
      "day": "2026-12-16",
-     "n": 8,
-     "sentiment": 0.06423133431922141
+     "n": 9,
+     "sentiment": 0.07559704344709534
     },
     {
      "day": "2026-12-17",
@@ -886,24 +1174,29 @@
      "sentiment": 0.11318882941404662
     },
     {
+     "day": "2026-12-20",
+     "n": 1,
+     "sentiment": -0.26480684820396627
+    },
+    {
      "day": "2026-12-21",
-     "n": 2,
-     "sentiment": -0.06073555057894228
+     "n": 4,
+     "sentiment": 0.3602310735665451
     },
     {
      "day": "2026-12-22",
-     "n": 4,
-     "sentiment": 0.3410481179907443
+     "n": 6,
+     "sentiment": 0.354944848568212
     },
     {
      "day": "2026-12-23",
-     "n": 3,
-     "sentiment": 0.1323898198214609
+     "n": 4,
+     "sentiment": 0.12241610772597972
     },
     {
      "day": "2026-12-24",
-     "n": 4,
-     "sentiment": 0.11093864089264883
+     "n": 185,
+     "sentiment": 0.013647556968375489
     }
    ],
    "examples": [
@@ -931,19 +1224,40 @@
    ]
   },
   "012450": {
-   "sentiment": 0.09010690584512308,
+   "sentiment": 0.09169509983121486,
    "direction": "Bullish",
-   "mentions": 45,
-   "news": 0,
-   "mentions_24h": 9,
+   "mentions": 224,
+   "news": 9,
+   "mentions_24h": 22,
    "by_source": {
-    "telegram": 45
+    "exa": 9,
+    "naver": 178,
+    "telegram": 46
    },
-   "bull_share": 0.32558139534883723,
-   "bear_share": 0.06976744186046512,
+   "bull_share": 0.44052863436123346,
+   "bear_share": 0.13656387665198239,
    "vote_bull_share": null,
    "votes": 0,
-   "position": null,
+   "position": {
+    "label": "Long and stuck",
+    "net_long": 0.2727272727272727,
+    "n": 11,
+    "of": 178,
+    "share": {
+     "trapped": 0.45454545454545453,
+     "sold": 0.36363636363636365,
+     "holding": 0.09090909090909091,
+     "buying": 0.09090909090909091
+    },
+    "holders": {
+     "n": 18,
+     "sentiment": 0.06955015485877585
+    },
+    "others": {
+     "n": 160,
+     "sentiment": 0.081535053015631
+    }
+   },
    "daily": [
     {
      "day": "2026-12-14",
@@ -962,33 +1276,43 @@
     },
     {
      "day": "2026-12-17",
-     "n": 5,
-     "sentiment": -0.02120563736817679
+     "n": 34,
+     "sentiment": 0.008968654843454209
     },
     {
      "day": "2026-12-18",
+     "n": 31,
+     "sentiment": -0.005802861602755573
+    },
+    {
+     "day": "2026-12-19",
      "n": 3,
-     "sentiment": 0.06829053173382099
+     "sentiment": 0.20403444501693582
+    },
+    {
+     "day": "2026-12-20",
+     "n": 6,
+     "sentiment": 0.1677931068396885
     },
     {
      "day": "2026-12-21",
-     "n": 7,
-     "sentiment": 0.05470465204827761
+     "n": 68,
+     "sentiment": 0.12102834306285618
     },
     {
      "day": "2026-12-22",
-     "n": 3,
-     "sentiment": 0.18427519793251732
+     "n": 30,
+     "sentiment": 0.13166207037947458
     },
     {
      "day": "2026-12-23",
-     "n": 7,
-     "sentiment": 0.029902179782230438
+     "n": 27,
+     "sentiment": 0.15394908676466562
     },
     {
      "day": "2026-12-24",
-     "n": 7,
-     "sentiment": 0.1882563437313343
+     "n": 17,
+     "sentiment": 0.09971425858414289
     }
    ],
    "examples": [
@@ -1000,83 +1324,136 @@
      "ts": "2026-12-24T02:48:13+00:00"
     },
     {
+     "text": "오늘 폭등열차출발\nhttps://n.news.naver.com/article/081/0003710016?sid=100\n이재명 대통령이 17일(현지시간) 게이코 후지모리 페루 대통령과의 정상회담에서 페루 잠수함 등을 공동생산하는 등 방산 협력을 확대키로 했다. 양국 정상은 회담을 계기로 자유무역협정(FTA) 공동위원회 재가동 약속을 포함해 15건의 양해각서(MOU) 및 계약도 체결했다.",
+     "sentiment": 0.5568541307771995,
+     "source": "naver",
+     "url": "https://m.stock.naver.com/domestic/stock/012450/discussion/434028679",
+     "ts": "2026-12-17T20:12:57+00:00"
+    },
+    {
      "text": "한화에어로스페이스, 2024년 위다드 비즈니스 그룹과 천무 공급 협력 MOU 체결 등 현지 파트너십 구축으로 수출 경쟁력 확보",
      "sentiment": 0.36350486655126313,
      "source": "telegram",
      "url": "https://t.me/HI_GS/7892",
      "ts": "2026-12-15T02:47:36+00:00"
-    },
-    {
-     "text": "[방산 한화에어로, 슬로바키아 총리까지 나서 적극 '러브콜'…전차 수주전 힘받나]\n로베르트 피초 슬로바키아 총리, 권기환 주슬로바키아 한국대사 및 서욱 한화에어로스페이스 상근고문과 회동해 현지 투자 및 경제협력 논의\n한화에어로스페이스， 슬로바키아에 중형전차 레드백-120 SK 제안\n❗️ 슬로바키아 정부의 적극적 투자 유치와 고용 창출 요구가 한화에어로스페이스의 현지 전차 수주 경쟁력 강화에 ",
-     "sentiment": 0.3552226808560375,
-     "source": "telegram",
-     "url": "https://t.me/HI_GS/8050",
-     "ts": "2026-12-23T03:43:27+00:00"
     }
    ]
   },
   "373220": {
-   "sentiment": 0.016171033440908766,
+   "sentiment": 0.0262617237853995,
    "direction": "Neutral",
-   "mentions": 9,
-   "news": 0,
-   "mentions_24h": 1,
+   "mentions": 176,
+   "news": 9,
+   "mentions_24h": 34,
    "by_source": {
+    "exa": 9,
+    "naver": 167,
     "telegram": 9
    },
-   "bull_share": 0.5,
-   "bear_share": 0.16666666666666666,
+   "bull_share": 0.3791208791208791,
+   "bear_share": 0.23076923076923078,
    "vote_bull_share": null,
    "votes": 0,
-   "position": null,
+   "position": {
+    "label": "Buying",
+    "net_long": 0.5333333333333334,
+    "n": 15,
+    "of": 167,
+    "share": {
+     "buying": 0.4,
+     "holding": 0.26666666666666666,
+     "short": 0.13333333333333333,
+     "sold": 0.06666666666666667,
+     "trapped": 0.06666666666666667,
+     "watching": 0.06666666666666667
+    },
+    "holders": {
+     "n": 18,
+     "sentiment": 0.02229168882809357
+    },
+    "others": {
+     "n": 149,
+     "sentiment": 0.03471542223848711
+    }
+   },
    "daily": [
     {
-     "day": "2026-12-15",
+     "day": "2026-12-14",
      "n": 2,
-     "sentiment": 0.2541986536946162
+     "sentiment": 0.08218511316919896
+    },
+    {
+     "day": "2026-12-15",
+     "n": 21,
+     "sentiment": -0.030319974130487155
     },
     {
      "day": "2026-12-16",
-     "n": 1,
-     "sentiment": 0.0061413755934034
+     "n": 35,
+     "sentiment": 0.0855422890149082
+    },
+    {
+     "day": "2026-12-17",
+     "n": 21,
+     "sentiment": 0.16869030136825053
+    },
+    {
+     "day": "2026-12-18",
+     "n": 11,
+     "sentiment": 0.2730369675292955
+    },
+    {
+     "day": "2026-12-19",
+     "n": 2,
+     "sentiment": 0.09358806462398316
     },
     {
      "day": "2026-12-20",
-     "n": 1,
-     "sentiment": 0.033684834710003775
+     "n": 10,
+     "sentiment": 0.001727606938834958
     },
     {
      "day": "2026-12-21",
-     "n": 1,
-     "sentiment": -0.15092102517748618
+     "n": 16,
+     "sentiment": 0.02304869268624113
+    },
+    {
+     "day": "2026-12-22",
+     "n": 17,
+     "sentiment": 0.07424555889967478
     },
     {
      "day": "2026-12-23",
-     "n": 1,
-     "sentiment": 0.08753385278429669
+     "n": 16,
+     "sentiment": 0.0063535182403279475
+    },
+    {
+     "day": "2026-12-24",
+     "n": 31,
+     "sentiment": -0.01462501739326722
     }
    ],
    "examples": [
     {
-     "text": "- AI Agent의 확산으로 사이버 해킹과 보안이 새로운 테마를 형성. LG엔솔, 현대캐피탈도 해킹 피해 발생으로 제조업과 현대차그룹도 자유롭지 않음",
-     "sentiment": -0.15092102517748618,
-     "source": "telegram",
-     "url": "https://t.me/YeouidoStory2/121399",
-     "ts": "2026-12-21T22:58:38+00:00"
+     "text": "LG그룹의 로봇관련주들\n내일 상한가가고 12월에 11천원 내년 2만8천원 내후년 5만9천원 2029년 시총50조원 주가 10만원가는 이유?\n작성시점2분 전조회 2\n내일상한가갑니다.주가는 2년선행합니다.낸드와 디램하락으로 칩인플레이션 해소된다.\n공매도 프로그램매도 친 자들 상힌가에 환매수해야 할 것이다.7일간 투신이 155만주 순매수했다.개인주주여 1차로 2만8천원까지 1주도 팔지마세요.10만",
+     "sentiment": 0.6165598196630233,
+     "source": "naver",
+     "url": "https://m.stock.naver.com/domestic/stock/373220/discussion/434015883",
+     "ts": "2026-12-17T10:43:20+00:00"
     },
     {
-     "text": "- 양극전극 습식 외부 조달 전환 가능성에 따라 LG에너지솔루션， 삼성SDI\n언급 종목: LG에너지솔루션, 삼성SDI, 엘앤에프, 포스코퓨처엠, Tesla(TSLA)",
-     "sentiment": 0.12199907746245327,
-     "source": "telegram",
-     "url": "https://t.me/butler_works/35171",
-     "ts": "2026-12-15T23:42:47+00:00"
+     "text": "LG그룹의 로봇관련주들\n내일 상한가갑니다.공매도 프로그램매도 친 자들 상힌가에 환매수해야 할 것이다.7일간 투신이 155만주 순매수했다.개인주주여 1차로 2만8천원까지 1주도 팔지마세요.10만원까지 가져갑시다.다른주식 할 필요가 없습니다.\n아랫 글을 읽어보면 이해가 갈 것입니다.\n삼성&middot;LG, &lsquo;휴머노이드 디스플레이&rsquo; 대전 점화 &hellip; &ldquo;스",
+     "sentiment": 0.5972711070034874,
+     "source": "naver",
+     "url": "https://m.stock.naver.com/domestic/stock/373220/discussion/433954472",
+     "ts": "2026-12-16T13:03:05+00:00"
     },
     {
-     "text": "CATL의 LFP 시장점유율은 41.05%(+4.48%p MoM)로 상승. LG에너지솔루션의 탑재량은 전월 0.21GWh에서 1.39GWh로 회복됐으며",
-     "sentiment": 0.3863982299267791,
-     "source": "telegram",
-     "url": "https://t.me/kiwoom_semibat/19206",
-     "ts": "2026-12-15T22:54:01+00:00"
+     "text": "“내년 만스피 간다” 외국계 증권사가 꼽은 톱9 종목은\n&ldquo;내년 만스피 간다&rdquo; 외국계 증권사가 꼽은 톱9 종목은\n16일 증권 업계에 따르면 맥쿼리증권은 이달 4일 발간한 &lsquo;아시아 2027: 차세대 메가트렌드&rsquo; 보고서에서 삼성전자와 SK하이닉스, 삼성바이오로직스, LG에너지솔루션, 삼성SDI, 효성중공업, HD현대일렉트릭, 삼성전기, 한화에어로스페이스 ",
+     "sentiment": 0.37838251149876523,
+     "source": "naver",
+     "url": "https://m.stock.naver.com/domestic/stock/373220/discussion/433903922",
+     "ts": "2026-12-16T00:09:47+00:00"
     }
    ]
   }
@@ -1089,7 +1466,7 @@
    "overnight": true,
    "mu_price_only": -0.031706395834621565,
    "mu_sentiment": 0.0,
-   "sentiment_signal": 0.17363676270220152,
+   "sentiment_signal": 0.17412882747793726,
    "sigma": 0.024445904643048768,
    "price": 71.3,
    "low": 69.0,
@@ -1106,7 +1483,7 @@
    "overnight": true,
    "mu_price_only": -0.07330605808438916,
    "mu_sentiment": 0.0,
-   "sentiment_signal": -0.270852537466486,
+   "sentiment_signal": -0.17290012042241557,
    "sigma": 0.023865387791693112,
    "price": 83.6,
    "low": 81.2,
@@ -1123,7 +1500,7 @@
    "overnight": true,
    "mu_price_only": -0.07683006267291241,
    "mu_sentiment": 0.0,
-   "sentiment_signal": 1.4842105335731197,
+   "sentiment_signal": 1.4840551924463463,
    "sigma": 0.019802991137984647,
    "price": 358.4,
    "low": 349.4,
@@ -1140,7 +1517,7 @@
    "overnight": true,
    "mu_price_only": 0.0004854720675379013,
    "mu_sentiment": 0.0,
-   "sentiment_signal": -0.6053457747024183,
+   "sentiment_signal": -0.6006764093413542,
    "sigma": 0.02539417837619238,
    "price": 25.28,
    "low": 24.52,
@@ -1157,7 +1534,7 @@
    "overnight": true,
    "mu_price_only": -0.07857416133160948,
    "mu_sentiment": 0.0,
-   "sentiment_signal": 0.008476034187227177,
+   "sentiment_signal": -0.041432946300898756,
    "sigma": 0.02445498387694671,
    "price": 56.95,
    "low": 55.0,
@@ -1174,7 +1551,7 @@
    "overnight": true,
    "mu_price_only": 0.1436381016726189,
    "mu_sentiment": 0.0,
-   "sentiment_signal": 0.37598113283854256,
+   "sentiment_signal": 0.33893916692436316,
    "sigma": 0.04469794805127833,
    "price": 1186000,
    "low": 1121000,
@@ -1191,7 +1568,7 @@
    "overnight": true,
    "mu_price_only": 0.11632412474833174,
    "mu_sentiment": 0.0,
-   "sentiment_signal": -0.7467883523387622,
+   "sentiment_signal": -0.6132292104427592,
    "sigma": 0.02904588093218284,
    "price": 327500,
    "low": 316000,
@@ -1208,7 +1585,7 @@
    "overnight": true,
    "mu_price_only": 0.07468530447085872,
    "mu_sentiment": 0.0,
-   "sentiment_signal": 0.8640002752287321,
+   "sentiment_signal": 0.09761080737341708,
    "sigma": 0.03559420028752848,
    "price": 739000,
    "low": 706000,
@@ -1225,7 +1602,7 @@
    "overnight": true,
    "mu_price_only": 0.1304419142927504,
    "mu_sentiment": 0.0,
-   "sentiment_signal": 0.241611964463218,
+   "sentiment_signal": 0.16916761518457882,
    "sigma": 0.03345632102373426,
    "price": 184500,
    "low": 177500,
@@ -1242,7 +1619,7 @@
    "overnight": true,
    "mu_price_only": -0.03016736351555377,
    "mu_sentiment": 0.0,
-   "sentiment_signal": 0.25137978071557826,
+   "sentiment_signal": -0.014714490326279259,
    "sigma": 0.02354550265647244,
    "price": 338500,
    "low": 329000,
@@ -1278,14 +1655,6 @@
    ],
    "resistance": [
     {
-     "price": 368.0,
-     "strength": 0.7828022974836364,
-     "why": [
-      "turned"
-     ],
-     "distance_atr": 0.9077812592550412
-    },
-    {
      "price": 384.20001220703125,
      "strength": 1.5935278424951158,
      "why": [
@@ -1293,14 +1662,23 @@
       "turned"
      ],
      "distance_atr": 2.5417887571712483
+    },
+    {
+     "price": 393.2665456136067,
+     "strength": 1.872926405016294,
+     "why": [
+      "crowd",
+      "turned"
+     ],
+     "distance_atr": 3.456280880826688
     }
    ],
    "atr": 9.914282662527901,
    "price": 359.0,
    "crowd": {
     "call": {
-     "n": 1,
-     "median": 350.0
+     "n": 18,
+     "median": 470.0
     }
    }
   },
@@ -1316,16 +1694,25 @@
      "distance_atr": -0.9661717367559275
     },
     {
-     "price": 80.30000305175781,
-     "strength": 1.969133214382257,
+     "price": 80.0583267211914,
+     "strength": 2.2691332143822573,
      "why": [
       "crowd",
       "turned"
      ],
-     "distance_atr": -1.3071708055361122
+     "distance_atr": -1.3987396528263862
     }
    ],
    "resistance": [
+    {
+     "price": 84.45713588169643,
+     "strength": 2.2248225700005824,
+     "why": [
+      "crowd",
+      "turned"
+     ],
+     "distance_atr": 0.26792701384028106
+    },
     {
      "price": 85.65833282470697,
      "strength": 2.9,
@@ -1334,23 +1721,14 @@
       "turned"
      ],
      "distance_atr": 0.723049032543117
-    },
-    {
-     "price": 89.30000305175781,
-     "strength": 1.6132533357004224,
-     "why": [
-      "traded",
-      "turned"
-     ],
-     "distance_atr": 2.102843007901947
     }
    ],
    "atr": 2.6392854963030135,
    "price": 83.75,
    "crowd": {
     "call": {
-     "n": 1,
-     "median": 80.0
+     "n": 6,
+     "median": 83.925
     }
    }
   },
@@ -1358,21 +1736,23 @@
    "support": [
     {
      "price": 24.736428601401197,
-     "strength": 2.615663541516583,
+     "strength": 3.665663541516583,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
      "distance_atr": -0.6930788292220204
     },
     {
-     "price": 24.213571207863946,
-     "strength": 2.810788055293391,
+     "price": 24.182154451097762,
+     "strength": 4.310788055293391,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
-     "distance_atr": -1.3597454958886896
+     "distance_atr": -1.3998032721957148
     }
    ],
    "resistance": [
@@ -1399,8 +1779,8 @@
    "price": 25.280000686645508,
    "crowd": {
     "call": {
-     "n": 1,
-     "median": 25.0
+     "n": 21,
+     "median": 24.14
     },
     "target": {
      "n": 1,
@@ -1412,8 +1792,9 @@
    "support": [
     {
      "price": 70.19999694824219,
-     "strength": 1.5,
+     "strength": 2.55,
      "why": [
+      "crowd",
       "turned"
      ],
      "distance_atr": -0.4287621851884511
@@ -1431,8 +1812,9 @@
    "resistance": [
     {
      "price": 71.77857153756281,
-     "strength": 2.096963250923991,
+     "strength": 3.1469632509239913,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
@@ -1449,7 +1831,12 @@
    ],
    "atr": 2.682143075125558,
    "price": 71.3499984741211,
-   "crowd": {}
+   "crowd": {
+    "call": {
+     "n": 4,
+     "median": 70.975
+    }
+   }
   },
   "1211": {
    "support": [
@@ -1473,14 +1860,6 @@
    ],
    "resistance": [
     {
-     "price": 57.900001525878906,
-     "strength": 0.9809243441979134,
-     "why": [
-      "turned"
-     ],
-     "distance_atr": 0.3633597993760203
-    },
-    {
      "price": 59.599998474121094,
      "strength": 2.2931780982866137,
      "why": [
@@ -1488,22 +1867,40 @@
       "turned"
      ],
      "distance_atr": 1.0900761367071181
-    }
-   ],
-   "atr": 2.339285441807338,
-   "price": 57.04999923706055,
-   "crowd": {}
-  },
-  "005930": {
-   "support": [
+    },
     {
-     "price": 180900.0,
-     "strength": 2.186029810697322,
+     "price": 62.849998474121094,
+     "strength": 1.9149970960274416,
      "why": [
       "crowd",
       "turned"
      ],
-     "distance_atr": -0.37511961722488035
+     "distance_atr": 2.4793892756325846
+    }
+   ],
+   "atr": 2.339285441807338,
+   "price": 57.04999923706055,
+   "crowd": {
+    "call": {
+     "n": 4,
+     "median": 65.94
+    },
+    "cost": {
+     "n": 1,
+     "median": 63.0
+    }
+   }
+  },
+  "005930": {
+   "support": [
+    {
+     "price": 180386.90476190476,
+     "strength": 2.586029810697322,
+     "why": [
+      "crowd",
+      "turned"
+     ],
+     "distance_atr": -0.4438596491228068
     },
     {
      "price": 177896.4285714287,
@@ -1518,30 +1915,35 @@
    ],
    "resistance": [
     {
-     "price": 192825.0000000003,
-     "strength": 2.368836239186427,
+     "price": 187200.0,
+     "strength": 2.107094094008461,
      "why": [
-      "traded",
+      "crowd",
       "turned"
      ],
-     "distance_atr": 1.222488038277551
+     "distance_atr": 0.4688995215311004
     },
     {
-     "price": 199045.23809523846,
-     "strength": 1.7176875405232153,
+     "price": 200291.66666666666,
+     "strength": 3.317687540523215,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
-     "distance_atr": 2.0558213716108935
+     "distance_atr": 2.2228070175438583
     }
    ],
    "atr": 7464.285714285715,
    "price": 183700.0,
    "crowd": {
     "call": {
+     "n": 20,
+     "median": 183150.0
+    },
+    "target": {
      "n": 5,
-     "median": 178900.0
+     "median": 230000.0
     }
    }
   },
@@ -1549,22 +1951,33 @@
    "support": [
     {
      "price": 1101000.0,
-     "strength": 1.21253684583281,
+     "strength": 2.26253684583281,
      "why": [
+      "crowd",
       "turned"
      ],
      "distance_atr": -1.1062083119548487
     },
     {
-     "price": 1022000.0,
-     "strength": 0.6847204357365765,
+     "price": 1055708.3333333333,
+     "strength": 2.0550163757128668,
      "why": [
+      "crowd",
       "turned"
      ],
-     "distance_atr": -2.241149307337096
+     "distance_atr": -1.7568838720711488
     }
    ],
    "resistance": [
+    {
+     "price": 1194922.619047619,
+     "strength": 1.986029810697322,
+     "why": [
+      "crowd",
+      "turned"
+     ],
+     "distance_atr": 0.24311612792885082
+    },
     {
      "price": 1219220.238095239,
      "strength": 2.7415881608914874,
@@ -1573,66 +1986,79 @@
       "turned"
      ],
      "distance_atr": 0.592184025996251
-    },
-    {
-     "price": 1288827.3809523822,
-     "strength": 2.219849211685348,
-     "why": [
-      "traded",
-      "turned"
-     ],
-     "distance_atr": 1.5921840259962559
     }
    ],
    "atr": 69607.14285714286,
    "price": 1178000.0,
-   "crowd": {}
+   "crowd": {
+    "call": {
+     "n": 5,
+     "median": 1200000.0
+    },
+    "cost": {
+     "n": 2,
+     "median": 1200000.0
+    },
+    "target": {
+     "n": 4,
+     "median": 1050000.0
+    }
+   }
   },
   "005380": {
    "support": [
     {
-     "price": 296000.0,
-     "strength": 2.011996091496912,
+     "price": 314732.14285714284,
+     "strength": 3.027993222222568,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
-     "distance_atr": -2.0189125295508275
+     "distance_atr": -0.7789598108747056
     },
     {
-     "price": 273232.1428571427,
-     "strength": 2.9,
+     "price": 299625.0,
+     "strength": 3.7119960914969123,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
-     "distance_atr": -3.5260047281323965
+     "distance_atr": -1.7789598108747045
     }
    ],
    "resistance": [
     {
-     "price": 338000.0,
-     "strength": 0.7865777860346859,
+     "price": 329839.2857142857,
+     "strength": 3.465995055835446,
      "why": [
+      "crowd",
+      "traded",
+      "turned"
+     ],
+     "distance_atr": 0.2210401891252933
+    },
+    {
+     "price": 338000.0,
+     "strength": 2.1365777860346857,
+     "why": [
+      "crowd",
       "turned"
      ],
      "distance_atr": 0.7612293144208038
-    },
-    {
-     "price": 343500.0,
-     "strength": 0.4775948837963352,
-     "why": [
-      "turned"
-     ],
-     "distance_atr": 1.1252955082742317
     }
    ],
    "atr": 15107.142857142857,
    "price": 326500.0,
    "crowd": {
     "call": {
-     "n": 3,
-     "median": 250000.0
+     "n": 73,
+     "median": 314500.0
+    },
+    "cost": {
+     "n": 2,
+     "median": 317500.0
     },
     "target": {
      "n": 1,
@@ -1643,74 +2069,85 @@
   "012450": {
    "support": [
     {
-     "price": 691000.0,
-     "strength": 1.9842622854146503,
+     "price": 700285.7142857142,
+     "strength": 3.343488177663403,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
-     "distance_atr": -1.248062015503876
+     "distance_atr": -0.9961240310077543
     },
     {
-     "price": 659142.8571428574,
-     "strength": 2.5377519014532792,
+     "price": 632714.2857142857,
+     "strength": 3.490244105014172,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
-     "distance_atr": -2.1124031007751873
+     "distance_atr": -2.8294573643410863
     }
    ],
    "resistance": [
     {
      "price": 746000.0,
-     "strength": 2.174876433650774,
+     "strength": 3.224876433650774,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
      "distance_atr": 0.24418604651162792
     },
     {
-     "price": 799000.0,
-     "strength": 1.4525131770852786,
+     "price": 798571.4285714285,
+     "strength": 2.802513177085279,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
-     "distance_atr": 1.682170542635659
+     "distance_atr": 1.6705426356589135
     }
    ],
    "atr": 36857.142857142855,
    "price": 737000.0,
-   "crowd": {}
+   "crowd": {
+    "call": {
+     "n": 25,
+     "median": 700000.0
+    }
+   }
   },
   "373220": {
    "support": [
     {
      "price": 326803.5714285716,
-     "strength": 2.8214576854528723,
+     "strength": 3.8714576854528726,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
      "distance_atr": -0.7166301969365325
     },
     {
-     "price": 304000.0,
-     "strength": 1.6702041464348887,
+     "price": 297000.0,
+     "strength": 2.1985256963872493,
      "why": [
-      "traded",
+      "crowd",
       "turned"
      ],
-     "distance_atr": -2.113785557986871
+     "distance_atr": -2.542669584245077
     }
    ],
    "resistance": [
     {
      "price": 343125.00000000023,
-     "strength": 2.577593793058251,
+     "strength": 3.627593793058251,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
@@ -1718,8 +2155,9 @@
     },
     {
      "price": 356726.19047619076,
-     "strength": 2.4734772789046047,
+     "strength": 3.523477278904605,
      "why": [
+      "crowd",
       "traded",
       "turned"
      ],
@@ -1728,7 +2166,20 @@
    ],
    "atr": 16321.42857142857,
    "price": 338500.0,
-   "crowd": {}
+   "crowd": {
+    "call": {
+     "n": 8,
+     "median": 340000.0
+    },
+    "cost": {
+     "n": 2,
+     "median": 317000.0
+    },
+    "target": {
+     "n": 1,
+     "median": 260000.0
+    }
+   }
   }
  },
  "ten_day": {
@@ -1757,27 +2208,27 @@
    },
    "sentiment_only": {
     "n": 111,
-    "accuracy": 0.4774774774774775,
+    "accuracy": 0.46846846846846846,
     "accuracy_ci": [
      0.4,
-     0.553030303030303
+     0.5303030303030303
     ],
-    "ic": -0.07490347490347489,
-    "r2_vs_random_walk": -0.9223988714198721,
+    "ic": -0.07356967356967357,
+    "r2_vs_random_walk": -0.904839311868338,
     "always_up_accuracy": 0.4774774774774775
    },
    "shift_test": {
-    "ic": -0.035499652616952294,
+    "ic": -0.021819997684113017,
     "p": 0.75,
     "p_floor": 0.125,
     "n": 255,
     "days": 8
    },
-   "same_bar_ic": 0.041073959907758056,
-   "next_bar_ic": -0.03750262748057651,
+   "same_bar_ic": 0.014644073435951924,
+   "next_bar_ic": -0.04969335245411087,
    "overlay": {
-    "beta": -0.020504562453850475,
-    "t": -0.38320507455132247,
+    "beta": -0.011664598127636873,
+    "t": -0.18987979217728213,
     "shrink": 0.0,
     "n": 255
    }
@@ -1801,39 +2252,39 @@
      0.39552238805970147,
      0.6349206349206349
     ],
-    "ic": 0.03938724592565464,
-    "r2_vs_random_walk": 0.009756160949918602,
+    "ic": 0.04426844900201428,
+    "r2_vs_random_walk": 0.010398956595478737,
     "always_up_accuracy": 0.5234375
    },
    "sentiment_only": {
     "n": 128,
-    "accuracy": 0.4140625,
+    "accuracy": 0.46875,
     "accuracy_ci": [
-     0.38235294117647056,
-     0.45
+     0.4393939393939394,
+     0.4852941176470588
     ],
-    "ic": -0.21690738875663798,
-    "r2_vs_random_walk": -1.100863776475689,
+    "ic": -0.13635323200878957,
+    "r2_vs_random_walk": -0.9706323590487411,
     "always_up_accuracy": 0.5234375
    },
    "shift_test": {
-    "ic": -0.10127405441274055,
-    "p": 0.25,
+    "ic": -0.07784022388275007,
+    "p": 0.125,
     "p_floor": 0.125,
     "n": 275,
     "days": 8
    },
-   "same_bar_ic": 0.014630803344458316,
-   "next_bar_ic": -0.10955928950443275,
+   "same_bar_ic": 0.0189675114590321,
+   "next_bar_ic": -0.074684774527032,
    "overlay": {
-    "beta": -0.06322136470048066,
-    "t": -0.9315169991887573,
+    "beta": -0.028821050762895435,
+    "t": -0.38461535803658675,
     "shrink": 0.0,
     "n": 275
    }
   }
  },
- "locked": "20261224T091708Z.json",
+ "locked": null,
  "price_now": {
   "0700": 359.0,
   "9988": 83.75,

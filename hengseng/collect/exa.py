@@ -29,6 +29,7 @@ def parse(results, code: str, exchange: str, pattern) -> list[dict]:
         ts = ts if ts.tzinfo else ts.replace(tzinfo=UTC)
         if (ts.hour, ts.minute, ts.second) == (0, 0, 0):
             ts = ts.replace(hour=23, minute=59)  # date only: treat it as known at the end of that day, never earlier
+        ts = min(ts, datetime.now(UTC))  # we have read it, so it cannot be from later than now
         text = f"{r.title or ''}\n{r.text or ''}"
         if pattern.search(text):
             out += rows(exchange, text, ts, only=code, source="exa", kind="news", post_id=r.url, url=r.url)

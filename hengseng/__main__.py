@@ -14,6 +14,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="collect, validate, forecast, lock and write the report")
     r.add_argument("--no-collect", action="store_true", help="reuse the posts already stored")
+    r.add_argument("--sources", help="refresh only these, for example telegram,aastocks,exa")
     r.add_argument("--fast", action="store_true", help="skip the two slow long-history tests")
     lv = sub.add_parser("live", help="lock a forecast after every hourly close")
     lv.add_argument("--hours", type=float, default=8)
@@ -25,7 +26,7 @@ def main() -> None:
     if a.cmd == "run":
         from . import report
 
-        agent.run(collect_new=not a.no_collect, full=not a.fast)
+        agent.run(collect_new=not a.no_collect, full=not a.fast, sources=set(a.sources.split(",")) if a.sources else None)
         print("Report:", report.build())
     elif a.cmd == "live":
         live.loop(datetime.now(UTC) + timedelta(hours=a.hours))

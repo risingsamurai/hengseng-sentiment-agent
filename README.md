@@ -16,6 +16,7 @@ Reads what Hong Kong and Korean retail traders write in their own language, turn
 - **It uses prices the crowd names.** `20만전자`, `평단 18만` and `見400` become price levels, merged with heavy-volume prices and past turning points.
 - **It scores the right part of a post.** Many Telegram posts list 20 companies. Only the clause about the stock is scored, so Tencent does not inherit NIO's bad day.
 - **It handles the usual name traps.** 700 in "700億" is not Tencent, `(현대차)` is a broker and not the car maker, and 阿里·薩利姆 is an air base.
+- **It keeps shares apart from products.** A LIHKG search for 小米 mostly finds phone reviews, and 阿里 finds footballers. Only threads on the finance board or about shares are read.
 
 ## Results so far
 
@@ -27,15 +28,15 @@ Out of sample, nothing tuned on the test period:
 | Same, Hong Kong | 50.0% of 11,248 bars (48.8 to 51.1) |
 | Next-hour price error against "no change" | No better (R² about 0) |
 | 80% price range holds the real close | 79% |
-| Sentiment, last ten days, Korea | No reliable link (p = 0.25). Following the mood was right 41% of the time, so fading it is worth testing on more data |
+| Sentiment, last ten days, Korea | No reliable link (p = 0.13, the lowest eight trading days allow). Following the mood was right 47% of the time |
 | Sentiment, last ten days, Hong Kong | No reliable link (p = 0.75) |
 | 2,817 Hong Kong headlines over 84 trading days | No link with the next hour (p = 0.54) |
 | Korean text model | 77% correct on 3 classes (always guessing the top class: 59%) |
-| Chinese text model against reader votes on later headlines | 0.47 rank correlation on 221 headlines |
+| Chinese text model against reader votes on later headlines | 0.48 rank correlation on 223 headlines |
 | Support and resistance | Held 42% of touches, random levels 41% |
 | Live: 30 forecasts locked before their bar closed, 24 Dec 2026 | Direction right on 13 of 28 that moved, 26 of 30 closes inside the 80% range, average price error 0.74% against 0.71% for "no change" |
 
-The short version: hourly moves in these large stocks are close to random, Korea shows a very small edge, and channel or headline mood adds nothing dependable so far. The live sample covers only six hourly closes, so it checks the process and says little about skill. The two sentiment figures above come from Telegram and AAStocks. The report states which sources each run used.
+The short version: hourly moves in these large stocks are close to random, Korea shows a very small edge, and channel or headline mood adds nothing dependable so far. The live sample covers only six hourly closes, so it checks the process and says little about skill. This run (25 Dec 2026) read 877 Naver posts, 503 Telegram posts, 245 AAStocks headlines and 98 Exa articles. LIHKG refused most requests (HTTP 429) and gave one usable post, so the Hong Kong social picture rests on Telegram and AAStocks votes. The report states what each source delivered.
 
 ## How forecasts are kept honest
 
@@ -62,6 +63,7 @@ This writes `reports/report.html`. The first run also collects training headline
 | Command | What it does |
 |---|---|
 | `python -m hengseng run` | Collect, validate, forecast, lock, report |
+| `python -m hengseng run --sources telegram,aastocks,exa` | Refresh only these sources and reuse stored posts for the rest |
 | `python -m hengseng run --no-collect --fast` | Reuse stored posts and skip the slow history tests |
 | `python -m hengseng live --hours 7` | Lock a new forecast after every hourly close |
 | `python -m hengseng score` | Compare locked forecasts with what happened |
@@ -72,7 +74,7 @@ This writes `reports/report.html`. The first run also collects training headline
 | Source | Actor | Default cap per run |
 |---|---|---|
 | Naver Finance boards | `hgservices/naver-stock-discussion-scraper` | $2.40, 180 posts per stock |
-| LIHKG | `claude_code_reviewer/lihkg-scraper-en` (search, then threads) | $2.10, 40 threads, 12 replies each |
+| LIHKG | `claude_code_reviewer/lihkg-scraper-en` (search, then threads) | $2.10, 20 threads, 25 replies each |
 
 One run fits in the $5 monthly credit of a free account. Posts are stored between runs, so daily runs build a longer history. Limits can be changed in `.env`.
 
@@ -94,7 +96,8 @@ report.py   one self-contained HTML page
 - Ten days is about 55 hourly bars per stock. It can expose a strong effect, not a small one.
 - Yahoo's prices are delayed 15 to 20 minutes, so a live forecast is locked that long after the bar closes. Korea's 15:00 to 15:30 bar is missing there and is rebuilt from the official close.
 - Hong Kong half days have too few closing bars for their own volatility estimate and borrow one from other hours.
-- The slang list is fixed and has not been scored on labelled forum posts. On formal headlines the rules alone do not help (rank correlation −0.05); the trained model does the work there.
+- LIHKG limits requests heavily. The agent does not work around that; it reports the source as partly available and carries on.
+- The slang list is fixed and has not been scored on labelled forum posts. On formal headlines the rules alone do not help (rank correlation −0.03); the trained model does the work there.
 - AAStocks votes are totals at collection time. They train the text model and appear in today's picture, never in the price backtest.
 - Trading costs are not included. This is research, not investment advice.
 

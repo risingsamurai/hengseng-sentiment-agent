@@ -76,9 +76,9 @@ def long_test(wf: pd.DataFrame, votes: pd.DataFrame) -> dict:
             "next_bar_ic": float(d["impulse"].corr(d["y"], "spearman"))}
 
 
-def run(collect_new: bool = True, full: bool = True) -> dict:
+def run(collect_new: bool = True, full: bool = True, sources: set[str] | None = None) -> dict:
     now = datetime.now(UTC)
-    posts, status = collect.collect() if collect_new else (pd.read_pickle(collect.STORE), {})
+    posts, status = collect.collect(only=sources) if collect_new else (pd.read_pickle(collect.STORE), collect.last_status())
     px = prices.load(now)
     start = pd.Timestamp(now) - pd.Timedelta(days=LOOKBACK_DAYS)
     cov = collect.coverage(posts, start)

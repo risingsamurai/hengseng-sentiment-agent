@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import UTC, datetime
 from decimal import Decimal
 from zoneinfo import ZoneInfo
@@ -14,6 +15,9 @@ from ..config import APIFY_ACTORS, ASSETS, RAW, Asset, Budget, key
 from .base import anon, rows, tickers_in
 
 log = logging.getLogger("hengseng")
+FINANCE_BOARD = "財經台"
+STOCK_TALK = re.compile(r"股|大市|恒指|業績|財報|目標價|估值|止蝕|止賺|沽空|牛熊|入貨|\bIPO\b", re.I)
+MARKET_WORDS = ["港股", "恒指"]  # market threads: most replies there name a stock even when the title does not
 SEOUL, HK = ZoneInfo("Asia/Seoul"), ZoneInfo("Asia/Hong_Kong")
 
 
@@ -25,7 +29,8 @@ def run_actor(name: str, run_input: dict, max_usd: float) -> tuple[list[dict], d
     items = list(client.dataset(run.default_dataset_id).iterate_items())
     RAW.mkdir(parents=True, exist_ok=True)  # paid data is kept as received, so a parsing problem never means paying twice
     (RAW / f"apify_{name}_{run.id}.json").write_text(json.dumps(items, ensure_ascii=False, default=str), encoding="utf8")
-    info = {"actor": APIFY_ACTORS[name], "run_id": run.id, "status": str(run.status), "items": len(items), "input": run_input}
+    info = {"actor": APIFY_ACTORS[name], "run_id": run.id, "status": str(run.status), "items": len(items), "input": run_input,
+            "incomplete": "failed after retries" in (run.status_message or "")}  # the actor reports success even when the site refused some pages
     log.info("%s: %s, %d items", info["actor"], info["status"], len(items))
     return items, info
 
@@ -85,14 +90,22 @@ def parse_lihkg(items: list[dict], topics: dict[str, list[Asset]] | None = None)
     return out
 
 
+def about_stocks(thread: dict) -> bool:
+    """A site-wide search for 小米 also finds phone reviews, and 阿里 finds footballers. Keep threads about shares."""
+    return thread.get("category") == FINANCE_BOARD or bool(STOCK_TALK.search(thread.get("title") or ""))
+
+
 def lihkg(since: datetime, budget: Budget) -> tuple[list[dict], list[dict]]:
     hk = [a for a in ASSETS if a.exchange == "HKEX"]
     days = max(1, (datetime.now(UTC) - since).days)
-    found, i1 = run_actor("lihkg", {"mode": "search", "keywords": [k for a in hk for k in a.search], "order": "desc_reply_time",
-                                    "dateFrom": f"{days}d", "maxItems": budget.lihkg_threads_per_keyword}, budget.lihkg_max_usd * 0.25)
+    search = {"mode": "search", "keywords": [k for a in hk for k in a.search] + MARKET_WORDS, "order": "desc_reply_time",
+              "dateFrom": f"{days}d", "maxItems": budget.lihkg_threads_per_keyword}
+    found, i1 = run_actor("lihkg", search, budget.lihkg_max_usd * 0.25)
+    # Replies are read from the first floor up, so an old thread that is still active would only give old replies.
+    found = [t for t in found if about_stocks(t) and (ts := _time(t.get("created_at"), HK)) and ts >= since]
     topics = {str(t["thread_id"]): a for t in found if (a := tickers_in(t.get("title") or "", "HKEX"))}
-    busiest = sorted((t for t in found if str(t["thread_id"]) in topics), key=lambda t: -(t.get("reply_count") or 0))
-    ids = list(dict.fromkeys(str(t["thread_id"]) for t in busiest))[:budget.lihkg_threads_opened]
+    order = sorted(found, key=lambda t: (str(t["thread_id"]) not in topics, -(t.get("reply_count") or 0)))
+    ids = list(dict.fromkeys(str(t["thread_id"]) for t in order))[:budget.lihkg_threads_opened]
     if not ids:
         return parse_lihkg(found, topics), [i1]
     full, i2 = run_actor("lihkg", {"mode": "thread", "threadIds": ids, "maxItems": len(ids), "maxReplies": budget.lihkg_replies_per_thread},

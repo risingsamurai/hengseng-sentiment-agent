@@ -55,3 +55,15 @@ def test_telegram_page():
 def test_exa_date_only_news_is_never_dated_early():
     r = SimpleNamespace(published_date="2026-12-22T00:00:00.000Z", title="騰訊回購", text="", url="https://x.test/a")
     assert exa.parse([r], "0700", "HKEX", BY_CODE["0700"].pattern)[0]["ts"].hour == 23
+
+
+def test_lihkg_keeps_only_stock_talk():
+    keep = [{"category": "財經台", "title": "小米點睇"}, {"category": "時事台", "title": "港股好慘"}]
+    drop = [{"category": "手機台", "title": "小米賣電話咁有誠意"}, {"category": "體育台", "title": "艾阿里球星"}]
+    assert [apify.about_stocks(t) for t in keep + drop] == [True, True, False, False]
+
+
+def test_news_is_never_dated_in_the_future():
+    today = datetime.now(UTC).strftime("%Y-%m-%dT00:00:00.000Z")
+    r = SimpleNamespace(published_date=today, title="騰訊回購", text="", url="https://x.test/b")
+    assert exa.parse([r], "0700", "HKEX", BY_CODE["0700"].pattern)[0]["ts"] <= datetime.now(UTC)
