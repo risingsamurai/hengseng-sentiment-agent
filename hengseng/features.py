@@ -13,19 +13,36 @@ SENTIMENT_FEATURES = ["impulse", "surprise", "attention_dir"]
 SOURCE_WEIGHT = {"naver": 1.0, "lihkg": 1.0, "telegram": 1.0, "aastocks": 0.8, "exa": 0.8}
 LATENCY = pd.Timedelta(minutes=2)
 HALF_LIFE_H = 6.0
+HALF_DAY = "12:06"  # Hong Kong's closing bar on Christmas Eve and similar days
+
+
+def _vol(r: pd.Series) -> pd.Series:
+    return np.sqrt((r**2).ewm(halflife=20, min_periods=15).mean())
+
+
+def slot_vol(r: pd.Series, slot: pd.Series, first: str) -> tuple[pd.Series, pd.Series, pd.Series]:
+    """Volatility per hour of the day: known before each bar, after each bar, and for a half-day close.
+
+    Half-day closes come about three times a year, too few for an estimate of their own, so they borrow it from every
+    bar that does not open a day. Without this, one half day would leave the features empty for the following week.
+    """
+    after = r.groupby(slot).transform(_vol)
+    half_day = _vol(r.where(slot != first))
+    before = after.groupby(slot).shift(1).where(slot != HALF_DAY, half_day.shift(1))
+    return before, after, half_day
 
 
 def _one(h: pd.DataFrame, idx: pd.Series) -> pd.DataFrame:
     d = h[["ts", "known_at", "slot", "day", "open", "high", "low", "close", "volume"]].copy()
     d["r"] = np.log(d["close"]).diff()
     # Volatility depends strongly on the hour (the first bar holds the overnight gap), so scale per slot, using the past only.
-    d["sigma"] = d.groupby("slot")["r"].transform(lambda s: np.sqrt((s**2).ewm(halflife=20, min_periods=15).mean()).shift(1))
+    first = h["slot"].iloc[0:8].min()
+    d["sigma"], after, half_day = slot_vol(d["r"], d["slot"], first)
     d["z"] = (d["r"] / d["sigma"]).clip(-5, 5)
     d["next_slot"] = d["slot"].shift(-1)
     d["overnight"] = (d["day"] != d["day"].shift(-1)).astype(float)
-    first = h["slot"].iloc[0:8].min()
     d.loc[d.index[-1], ["next_slot", "overnight"]] = _next_slot(d, first)
-    latest = {s: g["r"].pow(2).ewm(halflife=20, min_periods=15).mean().pow(0.5) for s, g in d.groupby("slot")}
+    latest = {s: g for s, g in after.groupby(d["slot"])} | {HALF_DAY: half_day}
     d["sigma_next"] = np.nan
     for s, v in latest.items():  # the newest volatility known for the slot that comes next
         known = v.reindex(d.index).ffill()
@@ -42,7 +59,7 @@ def _one(h: pd.DataFrame, idx: pd.Series) -> pd.DataFrame:
     d["gap"] = np.where(d["day"] != d["day"].shift(1), d["z"], 0.0)
     i = idx.reindex(d["ts"]).to_numpy()
     ir = pd.Series(np.log(i), index=d.index).ffill().diff()
-    isig = ir.pow(2).groupby(d["slot"]).transform(lambda s: np.sqrt(s.ewm(halflife=20, min_periods=15).mean()).shift(1))
+    isig = slot_vol(ir, d["slot"], first)[0]
     iz = (ir / isig).clip(-5, 5).fillna(0)
     d["idx1"], d["idx7"], d["rel1"] = iz, iz.rolling(7).sum() / 7**0.5, d["z"] - iz
     d["z1_overnight"], d["idx1_overnight"] = d["z1"] * d["overnight"], iz * d["overnight"]
@@ -52,7 +69,7 @@ def _one(h: pd.DataFrame, idx: pd.Series) -> pd.DataFrame:
 def _next_slot(d: pd.DataFrame, first: str) -> list:
     """The slot after the newest bar. A normal session is assumed; half days are the only exception."""
     order = sorted(d["slot"].iloc[-200:].unique())
-    order = [s for s in order if s != "12:06"]
+    order = [s for s in order if s != HALF_DAY]
     s = d["slot"].iloc[-1]
     return [first, 1.0] if s == order[-1] or s not in order else [order[order.index(s) + 1], 0.0]
 

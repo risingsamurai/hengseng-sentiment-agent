@@ -23,18 +23,19 @@ Out of sample, nothing tuned on the test period:
 
 | Test | Result |
 |---|---|
-| Next-hour direction, price only, Korea, Aug 2025 to Dec 2026 | 51.2% of 11,016 bars (95% range 50.1 to 52.2) |
-| Same, Hong Kong | 50.3% of 10,879 bars (49.1 to 51.4) |
+| Next-hour direction, price only, Korea, Aug 2025 to Dec 2026 | 51.2% of 11,048 bars (95% range 50.1 to 52.3) |
+| Same, Hong Kong | 50.0% of 11,248 bars (48.8 to 51.1) |
 | Next-hour price error against "no change" | No better (R² about 0) |
 | 80% price range holds the real close | 79% |
-| Sentiment, last ten days, Korea | No reliable link (p = 0.13). Following the mood was right 41% of the time, so fading it is worth testing on more data |
-| Sentiment, last ten days, Hong Kong | No reliable link (p = 0.63) |
-| 2,817 Hong Kong headlines over 83 trading days | No link with the next hour (p = 0.43) |
+| Sentiment, last ten days, Korea | No reliable link (p = 0.25). Following the mood was right 41% of the time, so fading it is worth testing on more data |
+| Sentiment, last ten days, Hong Kong | No reliable link (p = 0.75) |
+| 2,817 Hong Kong headlines over 84 trading days | No link with the next hour (p = 0.54) |
 | Korean text model | 77% correct on 3 classes (always guessing the top class: 59%) |
-| Chinese text model against reader votes on later headlines | 0.50 rank correlation on 207 headlines |
+| Chinese text model against reader votes on later headlines | 0.47 rank correlation on 221 headlines |
 | Support and resistance | Held 42% of touches, random levels 41% |
+| Live: 30 forecasts locked before their bar closed, 24 Dec 2026 | Direction right on 13 of 28 that moved, 26 of 30 closes inside the 80% range, average price error 0.74% against 0.71% for "no change" |
 
-The short version: hourly moves in these large stocks are close to random, Korea shows a very small edge, and channel or headline mood adds nothing dependable so far. The two sentiment figures above come from Telegram and AAStocks. The report states which sources each run used.
+The short version: hourly moves in these large stocks are close to random, Korea shows a very small edge, and channel or headline mood adds nothing dependable so far. The live sample covers only six hourly closes, so it checks the process and says little about skill. The two sentiment figures above come from Telegram and AAStocks. The report states which sources each run used.
 
 ## How forecasts are kept honest
 
@@ -43,7 +44,7 @@ The short version: hourly moves in these large stocks are close to random, Korea
 3. **Sentiment must earn its weight.** It is fitted on what the price model got wrong and shrunk to zero unless its own evidence supports it.
 4. **Shift test.** Sentiment is slid by whole days to see how often chance gives an equally strong link. With 8 trading days, p cannot go below 0.13, and the report says so.
 5. **Baselines.** Coin flip, always up, no change, price only, sentiment only.
-6. **Locked ledger.** Each forecast is saved in [`forecasts/`](forecasts) with a time and a SHA-256 hash before its bar closes. An edited file is refused.
+6. **Locked ledger.** Each forecast is saved in [`forecasts/`](forecasts) with a time and a SHA-256 hash before its bar closes. An edited file is refused. The first forecasts for 24 and 28 December were also pushed here before those markets opened, so the commit time backs them up.
 7. **Capped boards stay out of the backtest.** 180 posts can cover a few hours on Samsung's board. Sources that reach back less than six days feed today's picture only.
 
 ## Run it
@@ -92,7 +93,8 @@ report.py   one self-contained HTML page
 
 - Ten days is about 55 hourly bars per stock. It can expose a strong effect, not a small one.
 - Yahoo's prices are delayed 15 to 20 minutes, so a live forecast is locked that long after the bar closes. Korea's 15:00 to 15:30 bar is missing there and is rebuilt from the official close.
-- The slang list is fixed and has not been scored on labelled forum posts. On formal headlines the rules alone do not help (rank correlation −0.07); the trained model does the work there.
+- Hong Kong half days have too few closing bars for their own volatility estimate and borrow one from other hours.
+- The slang list is fixed and has not been scored on labelled forum posts. On formal headlines the rules alone do not help (rank correlation −0.05); the trained model does the work there.
 - AAStocks votes are totals at collection time. They train the text model and appear in today's picture, never in the price backtest.
 - Trading costs are not included. This is research, not investment advice.
 

@@ -41,6 +41,17 @@ def test_changing_the_future_never_changes_past_features():
     pd.testing.assert_frame_equal(a[F.PRICE_FEATURES + ["sigma_next"]], b[F.PRICE_FEATURES + ["sigma_next"]])
 
 
+def test_a_half_day_does_not_break_the_next_forecast():
+    h = bars()
+    last = h["day"].iloc[-1]
+    h = h[(h["day"] != last) | h["slot"].isin(["09:00", "10:00", "11:00"])].reset_index(drop=True)
+    h.loc[h.index[-1], "slot"] = F.HALF_DAY
+    p = panel(h)
+    assert p[F.PRICE_FEATURES + ["sigma_next"]].iloc[-2:].notna().all().all()
+    assert np.isfinite(p["y"].iloc[-2])
+    assert p["next_slot"].iloc[-1] == "09:00"
+
+
 def test_a_post_counts_only_from_the_bar_that_closes_after_it():
     p = panel(bars())
     t = p["known_at"].iloc[150]
