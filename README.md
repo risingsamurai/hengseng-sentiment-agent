@@ -24,26 +24,27 @@ Out of sample, nothing tuned on the test period:
 
 | Test | Result |
 |---|---|
-| Next-hour direction, price only, Korea, Aug 2025 to Dec 2026 | 51.2% of 11,048 bars (95% range 50.1 to 52.3) |
-| Same, Hong Kong | 50.0% of 11,248 bars (48.8 to 51.1) |
+| Next-hour direction, price only, Korea, Aug 2025 to Dec 2026 | 50.8% of 11,087 bars (95% range 49.6 to 52.0) |
+| Same, Hong Kong | 49.7% of 11,314 bars (48.6 to 51.0) |
 | Next-hour price error against "no change" | No better (R² about 0) |
 | 80% price range holds the real close | 79% |
-| Sentiment, last ten days, Korea | No reliable link (p = 0.13, the lowest eight trading days allow). Following the mood was right 47% of the time |
-| Sentiment, last ten days, Hong Kong | No reliable link (p = 0.75) |
-| 2,817 Hong Kong headlines over 84 trading days | No link with the next hour (p = 0.54) |
+| Sentiment, last ten days, Korea | No reliable link (p = 1.0). Following the mood was right 61% of the time on 97 bars, too few days to rely on |
+| Sentiment, last ten days, Hong Kong | No reliable link (p = 0.86) |
+| 2,817 Hong Kong headlines over 87 trading days | No link with the next hour (p = 0.44) |
 | Korean text model | 77% correct on 3 classes (always guessing the top class: 59%) |
-| Chinese text model against reader votes on later headlines | 0.48 rank correlation on 223 headlines |
-| Support and resistance | Held 42% of touches, random levels 41% |
-| Live: 30 forecasts locked before their bar closed, 24 Dec 2026 | Direction right on 13 of 28 that moved, 26 of 30 closes inside the 80% range, average price error 0.74% against 0.71% for "no change" |
+| Chinese text model against reader votes on later headlines | 0.31 rank correlation on 285 headlines |
+| Support and resistance | Held 47% of touches, random levels 47% |
+| Live: 40 forecasts locked before their bar closed, 24 and 28 Dec 2026 | Direction right on 18 of 38 that moved, 34 of 40 closes inside the 80% range, average price error 1.24% against 1.20% for "no change" |
+| Of these, the 10 locked on 24 Dec for the 28 Dec open | Direction right on 5 of 10 (Hong Kong 4 of 5, Korea 1 of 5), 8 of 10 closes inside the range |
 
-The short version: hourly moves in these large stocks are close to random, Korea shows a very small edge, and channel or headline mood adds nothing dependable so far. The live sample covers only six hourly closes, so it checks the process and says little about skill. This run (25 Dec 2026) read 877 Naver posts, 503 Telegram posts, 245 AAStocks headlines and 98 Exa articles. LIHKG refused most requests (HTTP 429) and gave one usable post, so the Hong Kong social picture rests on Telegram and AAStocks votes. The report states what each source delivered.
+The short version: hourly moves in these large stocks are close to random, neither market shows a dependable edge, and channel or headline mood adds nothing dependable so far. The live sample covers only eight hourly closes, so it checks the process and says little about skill. This run (30 Dec 2026) read 434 Telegram posts, 197 AAStocks headlines and 99 Exa articles, and reused the 877 Naver posts collected on 25 Dec. LIHKG refused most requests (HTTP 429) and gave one usable post, so the Hong Kong social picture rests on Telegram and AAStocks votes. The report states what each source delivered.
 
 ## How forecasts are kept honest
 
 1. **Time order.** A post counts for a bar only if it was written at least two minutes before that bar closed. Views and likes keep growing after posting, so the backtest never uses them.
 2. **Walk-forward.** The price model is refitted every 30 days on outcomes known at least one day earlier. The sentiment weight for each day uses earlier days only.
 3. **Sentiment must earn its weight.** It is fitted on what the price model got wrong and shrunk to zero unless its own evidence supports it.
-4. **Shift test.** Sentiment is slid by whole days to see how often chance gives an equally strong link. With 8 trading days, p cannot go below 0.13, and the report says so.
+4. **Shift test.** Sentiment is slid by whole days to see how often chance gives an equally strong link. With 7 trading days, p cannot go below 0.14, and the report says so.
 5. **Baselines.** Coin flip, always up, no change, price only, sentiment only.
 6. **Locked ledger.** Each forecast is saved in [`forecasts/`](forecasts) with a time and a SHA-256 hash before its bar closes. An edited file is refused. The first forecasts for 24 and 28 December were also pushed here before those markets opened, so the commit time backs them up.
 7. **Capped boards stay out of the backtest.** 180 posts can cover a few hours on Samsung's board. Sources that reach back less than six days feed today's picture only.
